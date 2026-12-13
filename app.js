@@ -56,6 +56,7 @@ const S = [
   { name: 'memory.write_lesson', color: '#E58CFF', l: 88, w: 12, p: 8 }
 ];
 const C = {
+  orchestrator: { name: 'Orchestrator', color: '#B9A8FF' },
   fraud: { name: 'Fraud agent', color: '#FFB547' },
   payments: { name: 'Payments agent', color: '#7CFF9B' },
   query: { name: 'Query agent', color: '#5CC8FF' },
@@ -89,6 +90,7 @@ function setQuiet(q, save) {
   quietBtn.setAttribute('aria-label', q ? 'Wake agents' : 'Pause agents');
   if (save) { try { localStorage.setItem('swarm-quiet', q ? '1' : '0'); } catch (e) {} }
   if (!q) setTimeout(() => retarget(true), 50);
+  else $$('.wp').forEach((w) => w.classList.remove('here'));
 }
 quietBtn.addEventListener('click', () => setQuiet(!quiet, true));
 setQuiet(quiet, false);
@@ -223,8 +225,8 @@ function runTask(i) {
   if (target && target.getBoundingClientRect().width < 4 && t.target === 'run') target = root.querySelector('[data-id="vrun"]');
   if (target) target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
   if (t.target.indexOf('m-') === 0) verify(root.querySelector('[data-id="' + t.target + '"]'));
-  focus = { id: target ? target.getAttribute('data-id') : t.target, say: t.say, until: Date.now() + 6000 };
-  clearTimeout(fT); fT = setTimeout(() => retarget(true), 700);
+  focus = { id: target ? target.getAttribute('data-id') : t.target, say: t.say, until: Date.now() + 7000 };
+  clearTimeout(fT); fT = setTimeout(showFocus, reduced.matches ? 0 : 650);
 }
 startTyping();
 
@@ -253,92 +255,108 @@ function progress() {
   ctxPct.textContent = pct; ctxBar.style.width = pct + '%';
 }
 
-/* ---------- agent cursors ---------- */
+/* ---------- guide agent ----------
+   One agent at a time walks the visitor through the page like a wayfinding sign:
+   it only moves when you arrive in a new section (or give it a task), highlights
+   that section's key block, then rests on the "Next" sign. No timers, no wandering. */
 const layer = $('#cursors');
-const pool = [];
 const ARROW = '<svg width="22" height="27" viewBox="0 0 18 22"><path d="M1 1 L1 18 L6 13.5 L9.5 21 L12.5 19.6 L9 12.3 L16 12.3 Z" fill="currentColor" stroke="#07091A" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-function cursorAt(i) {
-  if (pool[i]) return pool[i];
-  const box = el('div', 'cbox gone'); const cur = el('div', 'cur gone', ARROW + '<div class="pill"><span class="nm"></span><i></i></div>');
-  layer.appendChild(box); layer.appendChild(cur);
-  return (pool[i] = { box, cur, nm: cur.querySelector('.nm'), say: cur.querySelector('i'), id: null, fresh: true });
+const gBox = el('div', 'cbox');
+const gCur = el('div', 'cur', ARROW + '<div class="pill"><span class="nm"></span><i></i></div>');
+layer.appendChild(gBox); layer.appendChild(gCur);
+const gName = gCur.querySelector('.nm'), gSay = gCur.querySelector('i');
+const wps = $$('.wp', root);
+let here = null, dimT = null, placed = false;
+function setAgent(id, say) {
+  const ag = C[id];
+  gCur.style.color = ag.color;
+  gCur.style.setProperty('--c', ag.color); gBox.style.setProperty('--c', ag.color);
+  gName.textContent = ag.name; gSay.textContent = say ? ' · ' + say : '';
 }
-let ticks = 0, prev = [];
-const anchors = $$('[data-anchor]', root);
-const agentsOf = (a) => (a.getAttribute('data-agents') || '').split(',').filter((x) => C[x]);
-function retarget(all) {
+function boxAround(target) {
+  const rr = root.getBoundingClientRect(); const rc = target.getBoundingClientRect();
+  gBox.style.transform = 'translate(' + (rc.left - rr.left - 8) + 'px,' + (rc.top - rr.top - 8) + 'px)';
+  gBox.style.width = (rc.width + 16) + 'px'; gBox.style.height = (rc.height + 16) + 'px';
+  gBox.classList.add('show'); gBox.classList.remove('dim');
+  clearTimeout(dimT); dimT = setTimeout(() => gBox.classList.add('dim'), 2600);
+}
+function moveTo(x, y, flip) {
+  if (!placed) { gCur.style.transition = 'none'; gBox.style.transition = 'none'; }
+  gCur.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  gCur.classList.toggle('flip', !!flip); gCur.classList.add('show');
+  if (!placed) { placed = true; requestAnimationFrame(() => requestAnimationFrame(() => { gCur.style.transition = ''; gBox.style.transition = ''; })); }
+}
+function boxTarget(id) {
+  let t = root.querySelector('[data-id="' + id + '"]');
+  if (t && t.getBoundingClientRect().width < 4 && id === 'run') t = root.querySelector('[data-id="vrun"]');
+  return t;
+}
+function guideTo(wp) {
+  const link = wp.querySelector('.wp-link');
+  const rr = root.getBoundingClientRect(); const lr = link.getBoundingClientRect();
+  const ag = C[wp.dataset.agent]; if (!ag) return;
+  wps.forEach((w) => w.classList.toggle('here', w === wp));
+  wp.style.setProperty('--c', ag.color); wp.style.setProperty('--c15', ag.color + '33');
+  setAgent(wp.dataset.agent, wp.dataset.say);
+  const left = wp.classList.contains('wp-left');
+  const lx = lr.left - rr.left, ly = lr.top - rr.top;
+  if (isMobile()) moveTo(left ? lx + 28 : lx + lr.width - 28, ly + lr.height - 8, !left);
+  else if (left) moveTo(lx + lr.width + 6, ly + 8, false);
+  else moveTo(lx - 8, ly + 8, true);
+  const t = boxTarget(wp.dataset.box); if (t) boxAround(t);
+}
+function currentWp() {
+  const mid = innerHeight * 0.45; let best = null;
+  wps.forEach((w) => { const r = w.closest('section').getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) best = w; });
+  if (!best) best = scrollY < 50 ? wps[0] : wps[wps.length - 1];
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) best = wps[wps.length - 1];
+  return best;
+}
+// While the section's "Next" sign is still below the fold, the guide waits at the
+// top of the section's key block; once the sign scrolls into view it walks to it.
+function signVisible(w) { const r = w.querySelector('.wp-link').getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 40; }
+function waitAt(w) {
+  const t = boxTarget(w.dataset.box); if (!t) return guideTo(w);
+  const ag = C[w.dataset.agent];
+  wps.forEach((x) => x.classList.remove('here'));
+  setAgent(w.dataset.agent, w.dataset.say);
+  const rr = root.getBoundingClientRect(); const rc = t.getBoundingClientRect();
+  moveTo(rc.left - rr.left + 6, rc.top - rr.top - 34, false);
+  boxAround(t);
+}
+function retarget(force) {
   if (idle()) return;
-  ticks += 1;
-  const rr = root.getBoundingClientRect(); const W = root.offsetWidth; const mob = W < 760;
-  const vt = -rr.top - 200, vb = -rr.top + innerHeight + 200; // visible band in root coords (+ margin)
-  const groups = new Map();
-  anchors.forEach((a) => {
-    const rc = a.getBoundingClientRect(); if (rc.width < 4 || rc.height < 4) return;
-    const z = a.closest('section') || root; if (!groups.has(z)) groups.set(z, []);
-    groups.get(z).push({ a, l: rc.left - rr.left, t: rc.top - rr.top, w: rc.width, h: rc.height });
-  });
-  const fc = focus && Date.now() < focus.until ? focus : null;
-  const out = []; let idx = 0;
-  groups.forEach((list) => {
-    const sTop = Math.min(...list.map((o) => o.t)), sBot = Math.max(...list.map((o) => o.t + o.h));
-    const visible = sBot > vt && sTop < vb;
-    const ids = []; list.forEach((o) => agentsOf(o.a).forEach((x) => { if (ids.indexOf(x) < 0) ids.push(x); }));
-    const foc = fc ? list.find((o) => o.a.getAttribute('data-id') === fc.id) : null;
-    const used = new Set();
-    ids.slice(0, mob ? 1 : 2).forEach((id, j) => {
-      const fo = j === 0 ? foc : null; // only the lead agent jumps to the task target
-      const p = prev[idx];
-      if (!visible) { out.push(p && p.id === id ? Object.assign({}, p, { hidden: true }) : { id, hidden: true }); idx += 1; return; }
-      if (!all && !fo && p && p.id === id && !p.hidden && (ticks + idx) % 3) { out.push(p); idx += 1; return; }
-      let o;
-      if (fo) o = fo;
-      else {
-        let pl = list.filter((q) => agentsOf(q.a).indexOf(id) >= 0 && !used.has(q.a));
-        if (!pl.length) pl = list.filter((q) => !used.has(q.a));
-        if (!pl.length) pl = list;
-        o = pl[Math.floor(Math.random() * pl.length)];
-      }
-      const dup = used.has(o.a); used.add(o.a);
-      const did = o.a.getAttribute('data-id') || '';
-      if (did.indexOf('m-') === 0 && id === 'critic') setTimeout(() => verify(o.a), 1100);
-      const x = Math.max(8, Math.min(o.l + o.w * (fo ? 0.3 : 0.15 + Math.random() * 0.7), W - 30));
-      out.push({ id, x, y: o.t + o.h - 10, bl: o.l - 6, bt: o.t - 6, bw: o.w + 12, bh: o.h + 12,
-        say: fo ? fc.say : (o.a.getAttribute('data-say') || 'reading'), dup, flip: x > W - (mob ? 140 : 340) });
-      idx += 1;
-    });
-  });
-  prev = out;
-  out.forEach((k, i) => {
-    const c = cursorAt(i);
-    if (k.hidden || k.x == null) { c.box.classList.add('gone'); c.cur.classList.add('gone'); return; }
-    const ag = C[k.id];
-    if (c.id !== k.id) { c.id = k.id; c.cur.style.color = ag.color; c.cur.style.setProperty('--c', ag.color); c.box.style.setProperty('--c', ag.color); c.box.style.setProperty('--t', ag.color + '08'); c.nm.textContent = ag.name; }
-    c.say.textContent = ' · ' + k.say;
-    if (c.fresh) { // place without a long fly-in the first time
-      c.cur.style.transition = 'none'; c.box.style.transition = 'none';
-      requestAnimationFrame(() => requestAnimationFrame(() => { c.cur.style.transition = ''; c.box.style.transition = ''; }));
-      c.fresh = false;
-    }
-    c.cur.style.transform = 'translate(' + k.x + 'px,' + k.y + 'px)';
-    c.box.style.transform = 'translate(' + k.bl + 'px,' + k.bt + 'px)';
-    c.box.style.width = k.bw + 'px'; c.box.style.height = k.bh + 'px';
-    c.box.classList.toggle('gone', !!k.dup); c.cur.classList.remove('gone');
-    c.cur.classList.toggle('flip', k.flip);
-  });
-  for (let i = out.length; i < pool.length; i++) { pool[i].box.classList.add('gone'); pool[i].cur.classList.add('gone'); }
+  if (focus && Date.now() < focus.until) return;
+  const w = currentWp(); const t = boxTarget(w.dataset.box);
+  const topInView = t && t.getBoundingClientRect().top > 100;
+  const key = w.dataset.box + (signVisible(w) || !topInView ? ':sign' : ':wait');
+  if (!force && key === here) return;
+  here = key;
+  if (key.endsWith(':sign')) guideTo(w); else waitAt(w);
+}
+// a task sends the guide to the evidence; afterwards it returns to the signs
+const TASK_AGENT = { 'm-fraud': 'critic', 'card-bank': 'fraud', 'm-pay': 'payments', 'card-query': 'critic', run: 'ops', vrun: 'ops', contact: 'orchestrator' };
+function showFocus() {
+  if (idle() || !focus) return;
+  const t = boxTarget(focus.id); if (!t) return;
+  const rr = root.getBoundingClientRect(); const rc = t.getBoundingClientRect(); const W = root.offsetWidth;
+  setAgent(TASK_AGENT[focus.id] || 'orchestrator', focus.say);
+  const x = Math.min(rc.left - rr.left + Math.min(rc.width * 0.5, 220), W - 40);
+  moveTo(x, rc.bottom - rr.top - 12, x > W - (isMobile() ? 160 : 320));
+  boxAround(t);
+  clearTimeout(fT); fT = setTimeout(() => { focus = null; retarget(true); }, 6500);
 }
 
 /* ---------- loop wiring ---------- */
 let scT = null, raf = 0;
 addEventListener('scroll', () => {
   if (!raf) raf = requestAnimationFrame(() => { raf = 0; progress(); });
-  clearTimeout(scT); scT = setTimeout(() => retarget(true), 220);
+  clearTimeout(scT); scT = setTimeout(() => retarget(false), 260);
 }, { passive: true });
 let rzT = null;
-addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { progress(); retarget(true); }, 150); });
-setInterval(() => retarget(false), 3800);
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { progress(); if (focus && Date.now() < focus.until) showFocus(); else retarget(true); }, 150); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) retarget(true); });
-reduced.addEventListener && reduced.addEventListener('change', (e) => { if (e.matches) setQuiet(true, false); });
+if (reduced.addEventListener) reduced.addEventListener('change', (e) => { if (e.matches) setQuiet(true, false); });
 progress();
 setTimeout(() => retarget(true), 300);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => retarget(true));

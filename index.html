@@ -43,7 +43,8 @@
       <p class="tag">AI Engineer · fintech systems in production · Pune, India</p>
       <p class="open"><span class="pulse" aria-hidden="true">●</span> Open to AI/ML engineer roles</p>
       <h1>I build the systems<br>AI agents <span class="accent">run on.</span></h1>
-      <p class="lede">I'm a Project Engineer (SDE-2) and my company's AI Initiative Lead. The cursors on this page are agents, standing in for the systems I build. Give them a task and they'll show you the evidence.</p>
+      <p class="lede">I'm a Project Engineer (SDE-2) and my company's AI Initiative Lead. An agent, standing in for the systems I build, will guide you through the page. Give it a task and it'll go and find the evidence.</p>
+      <div class="wp wp-left" data-agent="orchestrator" data-say="start here: pick a task" data-box="console"><a href="#impact" class="wp-link">Next: impact in production ↓</a></div>
     </div>
     <div class="console" data-anchor data-id="console" data-agents="query,fraud" data-say="taking your task">
       <h2 class="label">Give the agents a task</h2>
@@ -56,9 +57,9 @@
     </div>
   </section>
 
-  <section class="wrap impact" aria-labelledby="impact-h">
+  <section id="impact" class="wrap impact" aria-labelledby="impact-h">
     <div class="row-between mono small"><h2 id="impact-h" class="label mint">Impact in production</h2><span class="dim">each claim is fact-checked by the critic agent as you read</span></div>
-    <div class="stats">
+    <div class="stats" data-id="stats">
       <a href="#card-lend" class="tile" data-anchor data-id="m-req" data-agents="critic,payments" data-say="fact-checking" data-src="micro-lending"><span class="big">500K+</span><span class="cap">requests a day, zero lost</span><span class="ver">critic checking…</span></a>
       <a href="#card-bank" class="tile" data-anchor data-id="m-fraud" data-agents="critic,fraud" data-say="fact-checking" data-src="mobile banking"><span class="big">98%</span><span class="cap">automated &amp; spoofed attempts blocked</span><span class="ver">critic checking…</span></a>
       <a href="#card-lend" class="tile" data-anchor data-id="m-pay" data-agents="critic,payments" data-say="fact-checking" data-src="micro-lending"><span class="big">2d → &lt;5m</span><span class="cap">loan disbursement</span><span class="ver">critic checking…</span></a>
@@ -70,6 +71,7 @@
       <li class="dim plain">stack:</li>
       <li>Java 21</li><li>Spring Boot</li><li>Python</li><li>TypeScript</li><li>LLMs · RAG · MCP</li><li>Claude Code</li><li>pgvector</li><li>Kafka · Redis</li><li>Camunda BPMN</li><li>AWS · Docker · K8s</li><li>React · React Native</li>
     </ul>
+    <div class="wp" data-agent="critic" data-say="I fact-checked these" data-box="stats"><a href="#run" class="wp-link">Next: one live request ↓</a></div>
   </section>
 
   <section id="run" class="wrap run" aria-labelledby="run-h">
@@ -100,12 +102,13 @@
       <div class="trace-head mono"><span>trace (illustrative)</span><span>phase <span class="white" id="phaseTitle"></span></span></div>
       <div id="spans"></div>
     </div>
+    <div class="wp" data-agent="ops" data-say="watch one request flow through" data-box="run"><a href="#systems" class="wp-link">Next: the projects ↓</a></div>
   </section>
 
   <section id="systems" class="wrap systems" aria-labelledby="sys-h">
     <p class="label violet">Projects</p>
     <h2 id="sys-h" class="h2">Built and running in production</h2>
-    <div class="cards">
+    <div class="cards" data-id="cards">
       <article id="card-bank" class="card" data-anchor data-id="card-bank" data-agents="fraud,critic" data-say="auditing attestation">
         <p class="kicker" style="color:#FFB547">Regional bank · 2026 – now</p>
         <h3>Mobile banking platform</h3>
@@ -131,33 +134,36 @@
         <p class="tech">Claude Code · MCP · TypeScript</p>
       </article>
     </div>
+    <div class="wp" data-agent="payments" data-say="four systems in production" data-box="cards"><a href="#memory" class="wp-link">Next: how I got here ↓</a></div>
   </section>
 
   <section id="memory" class="memory" aria-labelledby="mem-h">
     <div class="wrap mem-in">
       <p class="label" style="color:#E58CFF">Journey · what the memory agent remembers</p>
       <h2 id="mem-h" class="h2">Training data</h2>
-      <ol class="jour">
+      <ol class="jour" data-id="jour">
         <li style="--c:#E58CFF" data-anchor data-id="j1" data-agents="memory" data-say="recalling 2020"><span class="when">2020 – 2024</span><span class="what">NIT Goa, B.Tech CSE</span><span class="desc">GPA 8.93. An RPG in C, a gesture mouse in OpenCV, a MERN chat app.</span></li>
         <li style="--c:#FFB547" data-anchor data-id="j2" data-agents="memory,critic" data-say="counting trophies"><span class="when">2022 – 2024</span><span class="what">The winning streak</span><span class="desc">HackAI 1st of 500+, CTF 1st, HackRx top 36 of 4,000+, ICPC Asia regionalist (rank 153), LeetCode Knight (1909).</span></li>
         <li style="--c:#5CC8FF" data-anchor data-id="j3" data-agents="query,memory" data-say="reading the research"><span class="when">Jun 2023 – Apr 2024</span><span class="what">Research &amp; adversarial ML</span><span class="desc">BITS Pilani research intern (spatial cognition for workplace automation). Final-year project at NIT Goa: GANs and diffusion that mutate malware to stress-test antivirus detection.</span></li>
         <li style="--c:#7CFF9B" data-anchor data-id="j4" data-agents="payments,ops" data-say="loading Winjit"><span class="when">Jun 2024</span><span class="what">Winjit Technologies</span><span class="desc">Four fintech and banking platforms. Extra Miler award, twice.</span></li>
         <li style="--c:#B9A8FF" data-anchor data-id="j5" data-agents="critic,ops" data-say="confirming promotion"><span class="when">Apr 2026</span><span class="what">Project Engineer (SDE-2) + AI Initiative Lead</span><span class="desc">Promoted, and leading AI adoption across the company.</span></li>
       </ol>
+      <div class="wp" data-agent="memory" data-say="the story so far" data-box="jour"><a href="#contact" class="wp-link">Next: get in touch ↓</a></div>
     </div>
   </section>
 
-  <section id="contact" class="wrap contact" aria-labelledby="contact-h" data-anchor data-id="contact" data-agents="fraud,payments,query" data-say="waiting for your reply">
+  <section id="contact" class="wrap contact" aria-labelledby="contact-h">
     <div>
       <p class="label mint nocaps">open to AI/ML engineer roles · India · on-site, hybrid or remote</p>
       <h2 id="contact-h" class="h2 big-h2">Give me a task.</h2>
     </div>
-    <div class="cta">
+    <div class="cta" data-id="cta">
       <a href="#contact" id="emailBtn" class="btn-primary lg">Email me</a>
       <a href="https://www.linkedin.com/in/aryanshrivastav" class="btn-outline" rel="me noopener" target="_blank">LinkedIn</a>
       <a href="https://github.com/AryanShr" class="btn-outline" rel="me noopener" target="_blank">GitHub</a>
       <a href="Aryan_Shrivastav_Resume.pdf" download class="btn-outline">Résumé ↓</a>
     </div>
+    <div class="wp wp-full" data-agent="orchestrator" data-say="your turn: send me a task" data-box="cta"><a href="#top" class="wp-link">Back to the top ↑</a></div>
   </section>
   </main>
 
