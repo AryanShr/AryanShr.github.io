@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aryan Shrivastav · AI Engineer</title>
+<meta name="description" content="Aryan Shrivastav, AI Engineer in Pune. Project Engineer (SDE-2) and AI Initiative Lead building production fintech systems: mobile banking, micro-lending, an LLM cross-schema query engine and agentic developer tooling. Open to AI/ML engineer roles.">
+<meta name="theme-color" content="#07091A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aryan Shrivastav · AI Engineer">
+<meta property="og:description" content="I build the systems AI agents run on. A portfolio you explore with a swarm of agents.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem('swarm-quiet')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('quiet')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#systems">Skip to projects</a>
+<div id="root">
+
+  <header class="nav">
+    <nav class="wrap nav-in" aria-label="Main">
+      <a href="#top" class="brand">Aryan Shrivastav</a>
+      <span class="ctx hide-m" aria-hidden="true">context loaded: <span id="ctxPct">6</span>%</span>
+      <div class="nav-links">
+        <a href="#run" class="hide-m">Live run</a>
+        <a href="#systems" class="hide-m">Projects</a>
+        <a href="#memory" class="hide-m">Journey</a>
+        <button type="button" id="quietBtn" class="btn-ghost" aria-pressed="false">❚❚ Pause agents</button>
+        <a href="Aryan_Shrivastav_Resume.pdf" download class="btn-primary">Résumé ↓</a>
+      </div>
+    </nav>
+    <div class="ctx-bar" id="ctxBar"></div>
+  </header>
+
+  <main>
+  <section id="top" class="wrap hero">
+    <div class="hero-copy" data-anchor data-id="hero" data-agents="memory,critic" data-say="proofreading">
+      <p class="name">Aryan Shrivastav</p>
+      <p class="tag">AI Engineer · fintech systems in production · Pune, India</p>
+      <p class="open"><span class="pulse" aria-hidden="true">●</span> Open to AI/ML engineer roles</p>
+      <h1>I build the systems<br>AI agents <span class="accent">run on.</span></h1>
+      <p class="lede">I'm a Project Engineer (SDE-2) and my company's AI Initiative Lead. The cursors on this page are agents, standing in for the systems I build. Give them a task and they'll show you the evidence.</p>
+    </div>
+    <div class="console" data-anchor data-id="console" data-agents="query,fraud" data-say="taking your task">
+      <h2 class="label">Give the agents a task</h2>
+      <div class="tasks" id="tasks"></div>
+      <div class="answer">
+        <span class="who" id="replyWho">orchestrator ›</span>
+        <span id="answer" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>
+        <p class="sr" id="answerFull" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap impact" aria-labelledby="impact-h">
+    <div class="row-between mono small"><h2 id="impact-h" class="label mint">Impact in production</h2><span class="dim">each claim is fact-checked by the critic agent as you read</span></div>
+    <div class="stats">
+      <a href="#card-lend" class="tile" data-anchor data-id="m-req" data-agents="critic,payments" data-say="fact-checking" data-src="micro-lending"><span class="big">500K+</span><span class="cap">requests a day, zero lost</span><span class="ver">critic checking…</span></a>
+      <a href="#card-bank" class="tile" data-anchor data-id="m-fraud" data-agents="critic,fraud" data-say="fact-checking" data-src="mobile banking"><span class="big">98%</span><span class="cap">automated &amp; spoofed attempts blocked</span><span class="ver">critic checking…</span></a>
+      <a href="#card-lend" class="tile" data-anchor data-id="m-pay" data-agents="critic,payments" data-say="fact-checking" data-src="micro-lending"><span class="big">2d → &lt;5m</span><span class="cap">loan disbursement</span><span class="ver">critic checking…</span></a>
+      <a href="#card-query" class="tile" data-anchor data-id="m-tables" data-agents="critic,query" data-say="fact-checking" data-src="query engine"><span class="big">1,900+</span><span class="cap">tables queried in English</span><span class="ver">critic checking…</span></a>
+      <a href="#card-dev" class="tile" data-anchor data-id="m-vel" data-agents="critic,ops" data-say="fact-checking" data-src="AI dev suite"><span class="big">+25%</span><span class="cap">delivery velocity from AI tooling</span><span class="ver">critic checking…</span></a>
+      <a href="#card-lend" class="tile" data-anchor data-id="m-up" data-agents="critic,ops" data-say="fact-checking" data-src="platform ops (15+ services)"><span class="big">−40%</span><span class="cap">deployment lead time</span><span class="ver">critic checking…</span></a>
+    </div>
+    <ul class="stack mono" aria-label="Tech stack">
+      <li class="dim plain">stack:</li>
+      <li>Java 21</li><li>Spring Boot</li><li>Python</li><li>TypeScript</li><li>LLMs · RAG · MCP</li><li>Claude Code</li><li>pgvector</li><li>Kafka · Redis</li><li>Camunda BPMN</li><li>AWS · Docker · K8s</li><li>React · React Native</li>
+    </ul>
+  </section>
+
+  <section id="run" class="wrap run" aria-labelledby="run-h">
+    <div class="run-head">
+      <div class="run-intro">
+        <p class="label violet">Live run · POST /loan/apply</p>
+        <h2 id="run-h" class="h2">One loan request, the whole system</h2>
+        <p class="sub">A dramatised run of the micro-lending flow: each agent stands for a system I built. The query engine and the Claude/MCP developer suite are genuinely agentic.</p>
+      </div>
+      <div class="chips hide-m" id="chips" role="group" aria-label="Run phases"></div>
+      <div class="mob-steps show-m">
+        <button type="button" class="step-btn" id="prevBtn" aria-label="Previous phase">‹</button>
+        <span id="phaseTitleM" class="white"></span>
+        <button type="button" class="step-btn" id="nextBtn" aria-label="Next phase">›</button>
+      </div>
+    </div>
+
+    <div class="graph" data-anchor data-id="run" data-agents="ops,critic,payments" data-say="watching the run">
+      <div class="graph-in" id="graph" role="img" aria-label="Pipeline diagram: a loan request goes to an orchestrator, fans out to fraud, payments, query and DevSecOps agents, each calls an MCP tool, a critic checks the results and can send work back for a retry, then the response is returned and a lesson is saved to shared memory.">
+        <div class="loop-note" id="loopNote"></div>
+      </div>
+    </div>
+    <div class="vgraph" id="vgraph" data-anchor data-id="vrun" data-agents="ops,critic,payments" data-say="watching the run" aria-hidden="true">
+      <div class="loop-note-m" id="loopNoteM"></div>
+    </div>
+
+    <div class="trace">
+      <div class="trace-head mono"><span>trace (illustrative)</span><span>phase <span class="white" id="phaseTitle"></span></span></div>
+      <div id="spans"></div>
+    </div>
+  </section>
+
+  <section id="systems" class="wrap systems" aria-labelledby="sys-h">
+    <p class="label violet">Projects</p>
+    <h2 id="sys-h" class="h2">Built and running in production</h2>
+    <div class="cards">
+      <article id="card-bank" class="card" data-anchor data-id="card-bank" data-agents="fraud,critic" data-say="auditing attestation">
+        <p class="kicker" style="color:#FFB547">Regional bank · 2026 – now</p>
+        <h3>Mobile banking platform</h3>
+        <p>I lead the full-stack architecture: a Spring Boot BFF over the core-banking ESB for 50,000+ users. Device attestation and liveness checks bind each session to a real phone, and an Isolation Forest model scores behaviour alongside MFA. Together they block 98% of automated and spoofed attempts.</p>
+        <p class="tech">Java · Spring Boot · React Native · scikit-learn</p>
+      </article>
+      <article id="card-lend" class="card" data-anchor data-id="card-lend" data-agents="payments,ops" data-say="replaying the outbox">
+        <p class="kicker" style="color:#7CFF9B">US student lending · 2025 – 26</p>
+        <h3>Micro-lending engine</h3>
+        <p>A provider-agnostic payment layer so card and payment vendors plug in without code changes. Camunda BPMN, Outbox-Inbox, 100% idempotency, under 120 ms average. Payouts went from 2 days to under 5 minutes.</p>
+        <p class="tech">Spring Boot · Camunda · Kafka · AWS</p>
+      </article>
+      <article id="card-query" class="card" data-anchor data-id="card-query" data-agents="query,memory" data-say="walking the schema graph">
+        <p class="kicker" style="color:#5CC8FF">Applied AI · agentic · 2025 – now</p>
+        <h3>Cross-schema query engine</h3>
+        <p>Ask in plain English, get SQL across 19 databases and 1,900+ tables with no foreign keys. pgvector embeddings plus graph traversal find the joins.</p>
+        <p class="tech">Python · pgvector · LLMs</p>
+      </article>
+      <article id="card-dev" class="card" data-anchor data-id="card-dev" data-agents="critic,ops" data-say="running a VAPT scan">
+        <p class="kicker" style="color:#FF8FA3">AI Initiative Lead · agentic · 2025 – now</p>
+        <h3>Agentic developer suite</h3>
+        <p>Claude plugins, custom MCP servers and VS Code agents I rolled out company-wide: spec-gap analysis, code and test generation, and WinSec pre-push security checks. Delivery up 25%.</p>
+        <p class="tech">Claude Code · MCP · TypeScript</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="memory" class="memory" aria-labelledby="mem-h">
+    <div class="wrap mem-in">
+      <p class="label" style="color:#E58CFF">Journey · what the memory agent remembers</p>
+      <h2 id="mem-h" class="h2">Training data</h2>
+      <ol class="jour">
+        <li style="--c:#E58CFF" data-anchor data-id="j1" data-agents="memory" data-say="recalling 2020"><span class="when">2020 – 2024</span><span class="what">NIT Goa, B.Tech CSE</span><span class="desc">GPA 8.93. An RPG in C, a gesture mouse in OpenCV, a MERN chat app.</span></li>
+        <li style="--c:#FFB547" data-anchor data-id="j2" data-agents="memory,critic" data-say="counting trophies"><span class="when">2022 – 2024</span><span class="what">The winning streak</span><span class="desc">HackAI 1st of 500+, CTF 1st, HackRx top 36 of 4,000+, ICPC Asia regionalist (rank 153), LeetCode Knight (1909).</span></li>
+        <li style="--c:#5CC8FF" data-anchor data-id="j3" data-agents="query,memory" data-say="reading the research"><span class="when">Jun 2023 – Apr 2024</span><span class="what">Research &amp; adversarial ML</span><span class="desc">BITS Pilani research intern (spatial cognition for workplace automation). Final-year project at NIT Goa: GANs and diffusion that mutate malware to stress-test antivirus detection.</span></li>
+        <li style="--c:#7CFF9B" data-anchor data-id="j4" data-agents="payments,ops" data-say="loading Winjit"><span class="when">Jun 2024</span><span class="what">Winjit Technologies</span><span class="desc">Four fintech and banking platforms. Extra Miler award, twice.</span></li>
+        <li style="--c:#B9A8FF" data-anchor data-id="j5" data-agents="critic,ops" data-say="confirming promotion"><span class="when">Apr 2026</span><span class="what">Project Engineer (SDE-2) + AI Initiative Lead</span><span class="desc">Promoted, and leading AI adoption across the company.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap contact" aria-labelledby="contact-h" data-anchor data-id="contact" data-agents="fraud,payments,query" data-say="waiting for your reply">
+    <div>
+      <p class="label mint nocaps">open to AI/ML engineer roles · India · on-site, hybrid or remote</p>
+      <h2 id="contact-h" class="h2 big-h2">Give me a task.</h2>
+    </div>
+    <div class="cta">
+      <a href="#contact" id="emailBtn" class="btn-primary lg">Email me</a>
+      <a href="https://www.linkedin.com/in/aryanshrivastav" class="btn-outline" rel="me noopener" target="_blank">LinkedIn</a>
+      <a href="https://github.com/AryanShr" class="btn-outline" rel="me noopener" target="_blank">GitHub</a>
+      <a href="Aryan_Shrivastav_Resume.pdf" download class="btn-outline">Résumé ↓</a>
+    </div>
+  </section>
+  </main>
+
+  <footer class="wrap foot mono">© 2026 Aryan Shrivastav · built by hand, no frameworks · the agents are dramatised, the numbers are real</footer>
+
+  <div class="cursors" id="cursors" aria-hidden="true"></div>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
