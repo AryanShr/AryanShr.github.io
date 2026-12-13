@@ -90,7 +90,6 @@ function setQuiet(q, save) {
   quietBtn.setAttribute('aria-label', q ? 'Wake agents' : 'Pause agents');
   if (save) { try { localStorage.setItem('swarm-quiet', q ? '1' : '0'); } catch (e) {} }
   if (!q) setTimeout(() => retarget(true), 50);
-  else $$('.wp').forEach((w) => w.classList.remove('here'));
 }
 quietBtn.addEventListener('click', () => setQuiet(!quiet, true));
 setQuiet(quiet, false);
@@ -187,7 +186,7 @@ setPhase(0);
 setInterval(() => {
   if (idle() || !runVisible || Date.now() < hold) return;
   setPhase((phase + 1) % (P.length + 1));
-}, 1900);
+}, 1300);
 const runSec = $('#run');
 new IntersectionObserver((es) => { runVisible = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(runSec);
 
@@ -256,108 +255,98 @@ function progress() {
 }
 
 /* ---------- guide agent ----------
-   One agent at a time walks the visitor through the page like a wayfinding sign:
-   it only moves when you arrive in a new section (or give it a task), highlights
-   that section's key block, then rests on the "Next" sign. No timers, no wandering. */
+   One agent follows your scroll. Whatever block sits on the reading line, it
+   glides there (half a second), outlines it and says one line about it.
+   No timers, no clicks needed. */
 const layer = $('#cursors');
 const ARROW = '<svg width="22" height="27" viewBox="0 0 18 22"><path d="M1 1 L1 18 L6 13.5 L9.5 21 L12.5 19.6 L9 12.3 L16 12.3 Z" fill="currentColor" stroke="#07091A" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const gBox = el('div', 'cbox');
 const gCur = el('div', 'cur', ARROW + '<div class="pill"><span class="nm"></span><i></i></div>');
 layer.appendChild(gBox); layer.appendChild(gCur);
-const gName = gCur.querySelector('.nm'), gSay = gCur.querySelector('i');
-const wps = $$('.wp', root);
-let here = null, dimT = null, placed = false;
+const gPill = gCur.querySelector('.pill'), gName = gCur.querySelector('.nm'), gSay = gCur.querySelector('i');
+const stops = $$('[data-g]', root);
+let cur = null, placed = false, lastLine = '';
 function setAgent(id, say) {
-  const ag = C[id];
+  const ag = C[id] || C.orchestrator;
   gCur.style.color = ag.color;
   gCur.style.setProperty('--c', ag.color); gBox.style.setProperty('--c', ag.color);
-  gName.textContent = ag.name; gSay.textContent = say ? ' · ' + say : '';
+  const line = ag.name + '|' + say;
+  if (line !== lastLine) {
+    lastLine = line; gName.textContent = ag.name; gSay.textContent = say ? ' · ' + say : '';
+    gPill.classList.remove('pop'); void gPill.offsetWidth; gPill.classList.add('pop');
+  }
 }
-function boxAround(target) {
-  const rr = root.getBoundingClientRect(); const rc = target.getBoundingClientRect();
-  gBox.style.transform = 'translate(' + (rc.left - rr.left - 8) + 'px,' + (rc.top - rr.top - 8) + 'px)';
-  gBox.style.width = (rc.width + 16) + 'px'; gBox.style.height = (rc.height + 16) + 'px';
-  gBox.classList.add('show'); gBox.classList.remove('dim');
-  clearTimeout(dimT); dimT = setTimeout(() => gBox.classList.add('dim'), 2600);
-}
-function moveTo(x, y, flip) {
+function pointAt(t, id, say) {
+  const rr = root.getBoundingClientRect(); const rc = t.getBoundingClientRect(); const W = root.offsetWidth;
+  setAgent(id, say);
+  const x = Math.max(6, rc.left - rr.left + 14), y = rc.top - rr.top - 24;
   if (!placed) { gCur.style.transition = 'none'; gBox.style.transition = 'none'; }
   gCur.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-  gCur.classList.toggle('flip', !!flip); gCur.classList.add('show');
+  gCur.classList.toggle('flip', x > W - (isMobile() ? 200 : 320));
+  gCur.classList.add('show');
+  gBox.style.transform = 'translate(' + (rc.left - rr.left - 7) + 'px,' + (rc.top - rr.top - 7) + 'px)';
+  gBox.style.width = (rc.width + 14) + 'px'; gBox.style.height = (rc.height + 14) + 'px';
+  gBox.classList.add('show');
   if (!placed) { placed = true; requestAnimationFrame(() => requestAnimationFrame(() => { gCur.style.transition = ''; gBox.style.transition = ''; })); }
 }
-function boxTarget(id) {
-  let t = root.querySelector('[data-id="' + id + '"]');
-  if (t && t.getBoundingClientRect().width < 4 && id === 'run') t = root.querySelector('[data-id="vrun"]');
-  return t;
-}
-function guideTo(wp) {
-  const link = wp.querySelector('.wp-link');
-  const rr = root.getBoundingClientRect(); const lr = link.getBoundingClientRect();
-  const ag = C[wp.dataset.agent]; if (!ag) return;
-  wps.forEach((w) => w.classList.toggle('here', w === wp));
-  wp.style.setProperty('--c', ag.color); wp.style.setProperty('--c15', ag.color + '33');
-  setAgent(wp.dataset.agent, wp.dataset.say);
-  const left = wp.classList.contains('wp-left');
-  const lx = lr.left - rr.left, ly = lr.top - rr.top;
-  if (isMobile()) moveTo(left ? lx + 28 : lx + lr.width - 28, ly + lr.height - 8, !left);
-  else if (left) moveTo(lx + lr.width + 6, ly + 8, false);
-  else moveTo(lx - 8, ly + 8, true);
-  const t = boxTarget(wp.dataset.box); if (t) boxAround(t);
-}
-function currentWp() {
-  const mid = innerHeight * 0.45; let best = null;
-  wps.forEach((w) => { const r = w.closest('section').getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) best = w; });
-  if (!best) best = scrollY < 50 ? wps[0] : wps[wps.length - 1];
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) best = wps[wps.length - 1];
+function pickStop() {
+  const line = innerHeight * 0.42; let best = null, bd = Infinity;
+  stops.forEach((s) => {
+    const r = s.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
+    const d = r.top <= line && r.bottom >= line ? 0 : Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line));
+    if (d < bd) { bd = d; best = s; }
+  });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) best = stops[stops.length - 1];
   return best;
-}
-// While the section's "Next" sign is still below the fold, the guide waits at the
-// top of the section's key block; once the sign scrolls into view it walks to it.
-function signVisible(w) { const r = w.querySelector('.wp-link').getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 40; }
-function waitAt(w) {
-  const t = boxTarget(w.dataset.box); if (!t) return guideTo(w);
-  const ag = C[w.dataset.agent];
-  wps.forEach((x) => x.classList.remove('here'));
-  setAgent(w.dataset.agent, w.dataset.say);
-  const rr = root.getBoundingClientRect(); const rc = t.getBoundingClientRect();
-  moveTo(rc.left - rr.left + 6, rc.top - rr.top - 34, false);
-  boxAround(t);
 }
 function retarget(force) {
   if (idle()) return;
   if (focus && Date.now() < focus.until) return;
-  const w = currentWp(); const t = boxTarget(w.dataset.box);
-  const topInView = t && t.getBoundingClientRect().top > 100;
-  const key = w.dataset.box + (signVisible(w) || !topInView ? ':sign' : ':wait');
-  if (!force && key === here) return;
-  here = key;
-  if (key.endsWith(':sign')) guideTo(w); else waitAt(w);
+  const s = pickStop(); if (!s) return;
+  if (!force && s === cur) return;
+  cur = s; const [id, say] = s.dataset.g.split('|');
+  pointAt(s, id, say);
 }
-// a task sends the guide to the evidence; afterwards it returns to the signs
+// a task sends the guide straight to the evidence; the next scroll takes it back
 const TASK_AGENT = { 'm-fraud': 'critic', 'card-bank': 'fraud', 'm-pay': 'payments', 'card-query': 'critic', run: 'ops', vrun: 'ops', contact: 'orchestrator' };
 function showFocus() {
   if (idle() || !focus) return;
-  const t = boxTarget(focus.id); if (!t) return;
-  const rr = root.getBoundingClientRect(); const rc = t.getBoundingClientRect(); const W = root.offsetWidth;
-  setAgent(TASK_AGENT[focus.id] || 'orchestrator', focus.say);
-  const x = Math.min(rc.left - rr.left + Math.min(rc.width * 0.5, 220), W - 40);
-  moveTo(x, rc.bottom - rr.top - 12, x > W - (isMobile() ? 160 : 320));
-  boxAround(t);
-  clearTimeout(fT); fT = setTimeout(() => { focus = null; retarget(true); }, 6500);
+  let t = root.querySelector('[data-id="' + focus.id + '"]');
+  if (focus.id === 'contact') t = root.querySelector('[data-id="cta"]');
+  if (!t) return;
+  cur = null; pointAt(t, TASK_AGENT[focus.id] || 'orchestrator', focus.say);
+  clearTimeout(fT); fT = setTimeout(() => { focus = null; retarget(true); }, 4000);
 }
 
+/* ---------- scroll reveals + count-ups ---------- */
+function countUp(el) {
+  const m = el.textContent.match(/^([+−-]?)([\d,]+)(.*)$/); if (!m) return;
+  const end = parseInt(m[2].replace(/,/g, ''), 10), fmt = (n) => m[1] + n.toLocaleString('en-US') + m[3];
+  if (reduced.matches) return;
+  const t0 = performance.now(), dur = 900;
+  const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = fmt(0); requestAnimationFrame(step);
+}
+$$('.rv-group', root).forEach((g) => Array.from(g.children).forEach((c, i) => c.style.setProperty('--d', (i * 0.07) + 's')));
+const revealIO = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  revealIO.unobserve(e.target); e.target.classList.add('in');
+  if (e.target.matches('.graph, .vgraph')) $$('.graph, .vgraph', root).forEach((g) => g.classList.add('in'));
+  if (e.target.classList.contains('stats')) $$('.big', e.target).forEach(countUp);
+}), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+$$('.rv, .rv-group', root).forEach((x) => revealIO.observe(x));
+
 /* ---------- loop wiring ---------- */
-let scT = null, raf = 0;
+let raf = 0;
 addEventListener('scroll', () => {
-  if (!raf) raf = requestAnimationFrame(() => { raf = 0; progress(); });
-  clearTimeout(scT); scT = setTimeout(() => retarget(false), 260);
+  if (raf) return;
+  raf = requestAnimationFrame(() => { raf = 0; progress(); retarget(false); });
 }, { passive: true });
 let rzT = null;
-addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { progress(); if (focus && Date.now() < focus.until) showFocus(); else retarget(true); }, 150); });
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { progress(); retarget(true); }, 120); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) retarget(true); });
 if (reduced.addEventListener) reduced.addEventListener('change', (e) => { if (e.matches) setQuiet(true, false); });
 progress();
-setTimeout(() => retarget(true), 300);
+setTimeout(() => retarget(true), 250);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => retarget(true));
 })();
