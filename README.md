@@ -3,7 +3,7 @@
 **Inside Job**: a résumé you break into. Scrolling lowers a burglar down a cutaway bank, one floor per system I have built, and each floor tries to catch you. Live at https://aryanshr.github.io/
 
 - The plain version is [resume.html](https://aryanshr.github.io/resume.html), and it prints well.
-- The bank is fictional. The systems, numbers and job titles are real. Client names are left out on purpose.
+- The bank is fictional and its demos are toys built for the page. The jobs, numbers and awards are real. Client names are left out on purpose.
 
 ## How it works
 
