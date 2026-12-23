@@ -53,10 +53,10 @@ void main(){
 const VS_FLAT = `#version 300 es
 layout(location=0) in vec3 p; layout(location=4) in vec4 r0; layout(location=5) in vec4 r1; layout(location=6) in vec4 r2; layout(location=7) in vec4 q;
 uniform mat4 VP; uniform vec3 C, S; out vec4 c; void main(){ vec4 l = vec4(p*S + C, 1.); c = q; gl_Position = VP*vec4(dot(r0,l), dot(r1,l), dot(r2,l), 1.); }`;
-// flat silhouettes take the colour of whichever band they stand in; q.a is how much ink to mix in
+// flat silhouettes take the colour of whichever band they stand in; q.a is how much ink to mix in (0 = keep the colour, -1 = only show it in the top band)
 const FS_FLAT = `#version 300 es
 precision highp float; in vec4 c; out vec4 o; uniform float SY[4]; uniform vec3 BG[5], IN[5];
-void main(){ if (c.a <= 0.) { o = vec4(c.rgb, 1.); return; } int i = 0; for (int j = 0; j < 4; j++) if (gl_FragCoord.y < SY[j]) i = j + 1; o = vec4(mix(BG[i], IN[i], c.a), 1.); }`;
+void main(){ if (c.a < -.5 && gl_FragCoord.y < SY[0]) discard; if (c.a <= 0.) { o = vec4(c.rgb, 1.); return; } int i = 0; for (int j = 0; j < 4; j++) if (gl_FragCoord.y < SY[j]) i = j + 1; o = vec4(mix(BG[i], IN[i], c.a), 1.); }`;
 const VS_FX = `#version 300 es
 layout(location=0) in vec2 p; layout(location=4) in vec4 r0; layout(location=5) in vec4 r1; layout(location=6) in vec4 r2; layout(location=7) in vec4 q; layout(location=8) in vec4 k;
 uniform mat4 VP; out vec2 u; flat out vec4 c, z; void main(){ u = p; c = q; z = k; vec4 l = vec4(p, 0., 1.); gl_Position = VP*vec4(dot(r0,l), dot(r1,l), dot(r2,l), 1.); }`;

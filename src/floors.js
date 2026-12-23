@@ -33,7 +33,7 @@ D.desk = (E, c) => {
   const s = S.desk, a = c.t - s.at, [x, , z] = SPOTS.scanner.p, ry = SPOTS.scanner.ry, M = trs(x, 0, z, 0, ry), busy = a < 1.1;
   const y = busy ? 2.42 + Math.cos(a * 11) * 0.85 : 2.42 + Math.sin(c.t * 1.4) * 0.85; E.put('slab', mul(M, trs(0, y, 0.3, 0, 0, 0, 1.55, 0.05, 0.02)), busy ? C.gold : [0.25, 1, 0.8], 1.6);
   E.glow(mul(M, trs(0, y, 0.33, 0, 0, 0, 1.0, 0.45, 1)), busy ? [1, 0.7, 0.2] : [0.2, 1, 0.8], 0, 0, 0, 0, 0.5);
-  if (!busy && a < 6) { const k = backOut((a - 1.1) * 3) * (1 - smooth(5.4, 6, a)); if (!s.ok) { E.put('nope', mul(M, trs(0, 2.45, 0.75, 0, 0, -0.14 + Math.sin(c.t * 30) * 0.03 * (a < 1.6 ? 1 : 0), k * 0.9)), C.white, 0.25); } E.glow(mul(M, trs(0, 2.4, 0.4, 0, 0, 0, 2.4 * k)), s.ok ? [0.2, 1, 0.5] : [1, 0.12, 0.06], 0, 0, 0, 0, 0.8); }
+  if (!busy && a < 6) { const k = backOut((a - 1.1) * 3) * (1 - smooth(5.4, 6, a)); if (!s.ok) { E.put('nope', mul(M, trs(0, 2.45, 0.75, 0, 0, -0.14 + Math.sin(c.t * 30) * 0.03 * (a < 1.6 ? 1 : 0), k * 0.98)), [1, 0.17, 0.1], 0.55); } E.glow(mul(M, trs(0, 2.4, 0.4, 0, 0, 0, 2.4 * k)), s.ok ? [0.2, 1, 0.5] : [1, 0.12, 0.06], 0, 0, 0, 0, 0.8); }
   cctv(E, c, -4.5, 4.3, -4.9);
 };
 const TREES = [[-4.1, -3.5, 0.95], [-3.0, -2.5, 0.9], [-2.0, -4.2, 1.02], [2.0, -4.3, 1.0], [2.9, -2.4, 0.92], [4.1, -3.4, 0.98], [-4.3, -1.2, 0.66], [4.3, -1.3, 0.7], [0.1, -5.0, 0.95]], GROW = new Map();
@@ -49,7 +49,7 @@ D.forest = (E, c) => {
   const f = S.forest; if (f.model) TREES.forEach((T, i) => {
     let L = GROW.get(i); if (!L || L.m !== f.model) GROW.set(i, (L = { m: f.model, t: layout(f.model.forest[i], i) })); const { path } = walk(f.model.forest[i], f.x), lit = path.join(''), g = clamp((c.t - f.born - i * 0.05) / 1.1) * 7, odd = clamp((f.score - 0.5) * 5); blob(E, c.y, T[0], T[1], 0.7 * T[2], 0.45);
     for (const n of L.t) {
-      const k = clamp(g - n.depth); if (k <= 0) continue; const on = lit.startsWith(n.path), h = on ? 1 : 0, col = on ? [mix(0.95, 1, odd), mix(0.75, 0.16, odd), mix(0.22, 0.06, odd)] : [0.2, 0.09, 0.045]; let m = n.m; if (k < 1) { m = m.slice(); m[1] *= k; m[5] *= k; m[9] *= k; } E.put('twig', m, col, h * 0.9 * c.on);
+      const k = clamp(g - n.depth); if (k <= 0) continue; const on = lit.startsWith(n.path), h = on ? 1 : 0, col = on ? [mix(0.95, 1, odd), mix(0.75, 0.04, odd), mix(0.22, 0.02, odd)] : [0.2, 0.09, 0.045]; let m = n.m; if (k < 1) { m = m.slice(); m[1] *= k; m[5] *= k; m[9] *= k; } E.put('twig', m, col, h * 0.9 * c.on);
       if (n.leaf && k > 0.9) { const s = (0.13 + Math.min(n.size, 9) * 0.022) * TREES[i][2] * (on ? 1.35 + Math.sin(c.t * 6) * 0.12 : 1), v = 0.75 + n.k * 0.5; E.put('leaf', trs(n.e[0], n.e[1], n.e[2], 0, n.k * 6, 0, s * 1.15, s * 0.9, s), on ? col : [0.07 * v, 0.46 * v, 0.16 * v], h * 1.1 * c.on); if (on) E.glow(trs(n.e[0], n.e[1], n.e[2] + 0.1, 0, 0, 0, 0.55), col, 0, 0, 0, 0, 0.55 * c.on); }
     }
   });

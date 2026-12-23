@@ -41,7 +41,8 @@ async function main() {
   for (const room of rooms) {
     if (only.length && !only.includes(room.id)) continue;
     const t0 = Date.now(), k = room.build(), n = k.P.length / 3;
-    const probes = []; for (const x of [-3.2, 0, 3.2]) for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) probes.push([x, 2.4, -1.9, ...d]);
+    // three tries per probe, because one of them may land inside a prop
+    const probes = []; for (const [dx, y, z] of [[0, 2.4, -1.9], [-0.5, 3.4, -1.3], [0.2, 1.5, -0.9]]) for (const x of [-3.2, 0, 3.2]) for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) probes.push([x + dx * Math.sign(x), y, z, ...d]);
     const P = Float32Array.from([...k.P, ...probes.flatMap((p) => p.slice(0, 3))]), N = Float32Array.from([...k.N, ...probes.flatMap((p) => p.slice(3))]);
     const lights = k.lights.map((l) => ({ ...l, max: Math.max(...l.on, ...l.off) }));
     const sun = room.sun && (() => { const v = room.sun.dir, l = Math.hypot(...v), pts = []; for (let i = 0; i < 12; i++) { const a = i * 2.399963, r = room.sun.soft * Math.sqrt((i + 0.5) / 12), d = [v[0] / l + r * Math.cos(a), v[1] / l + r * Math.sin(a) * 0.6, v[2] / l + r * Math.sin(a)], q = Math.hypot(...d); pts.push(d[0] / q, d[1] / q, d[2] / q); } return { pts, on: room.sun.on, off: room.sun.off }; })();
@@ -85,7 +86,8 @@ function write(file, k, L, room, n, np) {
   if (n > 65535) throw new Error(`${room.id}: ${n} vertices, the limit is 65535`);
   const ex = room.exposure ?? 1, q = quant(k.P, n), ch = Array.from({ length: 6 }, () => new Int32Array(n));
   for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { ch[c][i] = enc(ex * (k.A[i * 3 + c] * L[i * 6 + c] + k.Eon[i * 3 + c])); ch[3 + c][i] = enc(ex * (k.A[i * 3 + c] * L[i * 6 + 3 + c] + k.Eoff[i * 3 + c])); }
-  const probes = Array.from(L.slice(n * 6, (n + np) * 6), (v) => +(v * ex).toFixed(4));
+  // drop the darkest of the three tries for each of the 3 positions, average the rest
+  const probes = []; for (let x = 0; x < 3; x++) { const tries = [0, 1, 2].map((a) => { const at = (n + a * 18 + x * 6) * 6, v = Array.from(L.slice(at, at + 36)); return { v, sum: v.reduce((p, q) => p + q, 0) }; }).sort((a, b) => b.sum - a.sum); for (let i = 0; i < 36; i++) probes.push(+(((tries[0].v[i] + tries[1].v[i]) / 2) * ex).toFixed(4)); }
   return pack(file, { v: n, i: k.I.length, g: k.G.length, c: q.c, s: q.s, probes }, [...q.out, ...normals(k.N, n), plane8(k.M), ...col3(ch[0], ch[1], ch[2]), ...col3(ch[3], ch[4], ch[5]), ...planes16([...k.I, ...k.G])]);
 }
 function writeParts(file, k, table) {

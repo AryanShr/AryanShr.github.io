@@ -59,7 +59,7 @@ function roof() {
   for (const x of [-2.87, 0, 2.87]) for (const s of [-1, 1]) k.tube([[x - 1.38 * s, 0.2, z - 0.16], [x + 1.38 * s, 2.7, z - 0.16]], 0.035, st, { seg: 5 });
   const L = { curve: 5, bevel: 0.02, tess: 0.6, on: [0.16, 0.09, 0.035], off: [0.26, 0.13, 0.05] };
   k.text('ARYAN', 0, 4.62, z, 2.62, 0.3, '#fff2d2', { ...L, track: 0.04 }); k.text('SHRIVASTAV', 0, 2.9, z, 1.46, 0.28, '#fff2d2', { ...L, track: 0.03 });
-  k.text('LOANS   LEDGERS   LANGUAGE MODELS', 0, 2.3, z, 0.36, 0.08, YE, { font: 'anek', on: [0.5, 0.32, 0.06], off: [0.55, 0.34, 0.06], tess: 0, curve: 3, track: 0.03 });
+  k.box(0, 2.13, z - 0.06, 6.5, 0.64, 0.1, '#0f3a2e', { r: 0.04, tess: 0.4 }); k.text('LOANS   LEDGERS   LANGUAGE MODELS', 0, 2.3, z, 0.36, 0.08, YE, { font: 'anek', on: [0.5, 0.32, 0.06], off: [0.55, 0.34, 0.06], tess: 0, curve: 3, track: 0.03 });
   for (const x of [-3.4, -1.1, 1.1, 3.4]) k.panel(x, 5.4, -3.4, 1.6, 1.6, [0, -0.1, -1], [2.6, 1.9, 1.1], [2.0, 1.2, 0.5], { hidden: true });
   for (const x of [-3, 0, 3]) k.panel(x, 2.6, -3.9, 2.4, 0.5, [0, -1, 0.5], [3, 2, 0.9], [3, 1.8, 0.7], { hidden: true });
   // black water tank, a fixture on every Indian roof
@@ -82,7 +82,7 @@ function roof() {
 
 // ---- ₹2 front desk ---------------------------------------------------------
 function desk() {
-  const k = new Kit('desk', 0.55), R = '#ea5a41', DK = '#8e2015', CR = '#ffe3bd', GO = '#f2b23e', TE = '#14474b';
+  const k = new Kit('desk', 0.38), R = '#ea5a41', DK = '#8e2015', CR = '#ffe3bd', GO = '#f2b23e', TE = '#14474b';
   shell(k, { floor: '#c23a26', wall: R, side: '#dd4a33', ceil: '#d5442e', trim: DK, skin: DK, hatch: DK, letter: '#a3230f' });
   for (let i = 0; i < 9; i++) k.box(-4.4 + i * 1.1, 0.3, -5.44, 0.16, 4.6, 0.1, '#f7745a', { r: 0.03, tess: 0.9 });
   k.box(0, 4.92, -5.4, 10, 0.14, 0.2, GO, { mat: 'metal' });
@@ -107,7 +107,7 @@ function desk() {
 
 // ---- ₹5 the forest: ground, stones and grow lights; the trees are the model --
 function forest() {
-  const k = new Kit('forest', 0.6), G = '#3fae6c', DK = '#125236', CR = '#fdf0cf';
+  const k = new Kit('forest', 0.4), G = '#3fae6c', DK = '#125236', CR = '#fdf0cf';
   shell(k, { floor: '#4fb86f', wall: '#37a068', side: '#2f945e', ceil: '#2c8a58', trim: DK, skin: DK, hatch: '#7a4a2a', letter: '#125236', rim: '#7a4a2a' }, { skirt: false });
   const r = rng(11), trunk = (x, z, w, h, c) => k.poly([[-w, 0], [w, 0], [w * 0.7, h], [-w * 0.7, h]], 0.03, x, 0, z, c, { tess: 1.4 });
   for (let i = 0; i < 13; i++) trunk(-4.7 + i * 0.78 + r() * 0.3, -5.46, 0.09 + r() * 0.14, 5.5, i % 2 ? '#2f945e' : '#48bd7a');
@@ -158,9 +158,9 @@ function counting() {
   S.columns.forEach(([x, name]) => { k.cyl(x, 1.0, S.colZ, 0.6, 0.1, OR); k.text(name, x, 0.36, -3.53, 0.3, 0.03, CR, { font: 'anek', tess: 0 }); k.lathe(x, 1.1, S.colZ, [[0.5, 0], [0.5, 2.7]], '#ffffff', { mat: 'glass', seg: 20 }); k.torus(x, 3.8, S.colZ, 0.5, 0.045, OR, { rx: Math.PI / 2 }); });
   // coin conveyor along the top
   k.box(0, 4.42, S.colZ, 9.8, 0.12, 0.62, DK, { r: 0.04, tess: 0.6 }); k.box(0, 4.54, S.colZ + 0.3, 9.8, 0.1, 0.05, OR, { r: 0.02 }); k.box(0, 4.54, S.colZ - 0.3, 9.8, 0.1, 0.05, OR, { r: 0.02 }); for (let i = 0; i < 11; i++) k.cyl(-4.7 + i * 0.94, 4.36, S.colZ - 0.28, 0.07, 0.56, OR, { rx: Math.PI / 2, seg: 10 });
-  // ledger desk and stacks of books
-  k.at(-3.7, 0, -1.6, () => { k.box(0, 0.86, 0, 1.7, 0.1, 1.0, LT, { r: 0.04 }); for (const a of [-0.7, 0.7]) for (const b of [-0.36, 0.36]) k.box(a, 0, b, 0.1, 0.86, 0.1, DK); k.box(-0.2, 0.96, 0, 0.62, 0.05, 0.6, CR, { ry: 0.12, r: 0.01 }); k.box(0.42, 0.96, 0.02, 0.5, 0.05, 0.6, CR, { ry: 0.12, r: 0.01 }); k.box(0.1, 0.94, 0, 1.3, 0.03, 0.7, '#b5452f', { ry: 0.12, r: 0.01 }); }, { ry: 0.3 });
-  for (const [x, z, n, a] of [[3.9, -1.5, 5, 0.2], [3.1, -0.9, 3, -0.3]]) for (let i = 0; i < n; i++) { const c = ['#b5452f', '#2f7a5a', OR, '#3f6fb0', '#f2c14e'][i % 5]; k.at(x, i * 0.2, z, () => { k.box(0, 0, 0, 1.0, 0.2, 0.7, c, { r: 0.03 }); k.box(0.03, 0.03, 0.02, 0.98, 0.14, 0.68, CR, { r: 0.01 }); }, { ry: a + ((i * 37) % 10) * 0.03 }); }
+  // the open ledger and a short stack of books, low enough to leave the labels readable
+  k.at(-3.3, 0, -1.35, () => { k.box(0, 0, 0, 2.0, 0.05, 1.15, '#b5452f', { r: 0.02 }); for (const q of [-1, 1]) { k.box(q * 0.47, 0.05, 0, 0.9, 0.1, 1.02, CR, { r: 0.03, rz: q * -0.04 }); for (let i = 0; i < 6; i++) k.box(q * 0.47, 0.155, -0.36 + i * 0.14, 0.66 - ((i * 5) % 3) * 0.08, 0.008, 0.03, DK, { r: 0, tess: 0, ghost: true, rz: q * -0.04 }); } }, { ry: 0.28 });
+  for (let i = 0; i < 2; i++) { const c = ['#b5452f', '#2f7a5a'][i]; k.at(3.75, i * 0.2, -1.2, () => { k.box(0, 0, 0, 1.0, 0.2, 0.7, c, { r: 0.03 }); k.box(0.03, 0.03, 0.02, 0.98, 0.14, 0.68, CR, { r: 0.01 }); }, { ry: 0.2 - i * 0.35 }); }
   for (const x of [-2.6, 2.6]) pendant(k, x, -2.2, 0.8, OR, [44, 40, 26], [0.6, 0.6, 0.2], 0.5);
   k.panel(0, H - 0.05, -3.2, 6, 0.4, [0, -1, 0], [8, 7.4, 4.4], [0.1, 0.12, 0.04]);
   return k;
@@ -168,7 +168,7 @@ function counting() {
 
 // ---- ₹50 the archive: 19 cabinets; the 1,900 drawers are instanced ----------
 function archive() {
-  const k = new Kit('archive', 0.6), DK = '#0e5f7d', CR = '#e8fbff', OR = '#ff8a3c';
+  const k = new Kit('archive', 0.36), DK = '#0e5f7d', CR = '#e8fbff', OR = '#ff8a3c';
   shell(k, { floor: '#1a8fb0', wall: '#2aa9ca', side: '#2aa9ca', ceil: '#1f97b8', trim: DK, skin: DK, hatch: DK, letter: '#0b5570', rim: OR }, { skirt: false });
   for (const [x, z, ry, w] of S.cabinets) k.at(x, 0, z, () => { k.box(0, 0, 0, w, 5.1, 0.5, DK, { r: 0.03, tess: 0.7 }); k.box(0, 5.1, 0.02, w, 0.1, 0.56, CR, { r: 0.02, tess: 0.9 }); }, { ry });
   // rolling ladder
@@ -182,7 +182,7 @@ function archive() {
 
 // ---- ₹100 night shift ------------------------------------------------------
 function night() {
-  const k = new Kit('night', 0.55), WL = '#b3a5ea', DK = '#4b3891', LT = '#d6ccfa', YE = '#ffd35a', PK = '#ff7f9f', CR = '#fff4e2';
+  const k = new Kit('night', 0.34), WL = '#b3a5ea', DK = '#4b3891', LT = '#d6ccfa', YE = '#ffd35a', PK = '#ff7f9f', CR = '#fff4e2';
   shell(k, { floor: '#8574cf', wall: WL, side: '#a596e2', ceil: '#9686d8', trim: DK, skin: DK, hatch: DK, letter: '#3d2b82', rim: YE });
   // window with a paper moon
   k.box(0, 1.7, -5.46, 4.3, 3.1, 0.08, DK, { r: 0.04, tess: 0.7 }); k.grid([-2, 1.85, -5.4], [4, 0, 0], [0, 2.8, 0], 0.7, '#2a1c66', { on: [0.012, 0.008, 0.05], off: [0.012, 0.008, 0.05] });
@@ -193,7 +193,7 @@ function night() {
   table(-3.5, -4.2, 2.3, 0.12, () => { screen(0.45, 0.96, -0.22, 1.0, 0.7, [0.35, 0.9, 0.75], -0.1); k.box(0.3, 0.96, 0.22, 0.7, 0.04, 0.24, DK, { r: 0.02 }); k.cyl(1.0, 0.96, 0.2, 0.09, 0.18, PK); });
   table(3.6, -4.3, 2.2, -0.12, () => { screen(-0.5, 0.96, -0.22, 0.95, 0.7, [0.95, 0.6, 0.3], 0.1); for (let i = 0; i < 6; i++) k.box(0.5, 0.96 + i * 0.12, 0, 0.7, 0.12, 0.5, [PK, YE, '#59c3a5'][i % 3], { r: 0.02, ry: (i % 2 ? 1 : -1) * 0.06 }); });
   // the review belt and its gate
-  k.at(S.gate[0], 0, S.gate[2], () => { k.box(0, 0.5, 0, 3.5, 0.16, 0.86, DK, { r: 0.08 }); for (const x of [-1.45, 0, 1.45]) k.box(x, 0, 0, 0.12, 0.5, 0.7, DK); k.box(0, 0.66, 0, 3.4, 0.03, 0.74, '#2a1c66', { r: 0.01 }); for (const z of [-0.5, 0.5]) k.box(0.35, 0.5, z, 0.2, 1.9, 0.14, YE, { r: 0.05 }); k.box(0.35, 2.3, 0, 0.42, 0.5, 1.3, YE, { r: 0.08 }); k.text('WinSec', 0.35, 2.44, 0.66, 0.2, 0.03, DK, { font: 'anek', tess: 0 }); });
+  k.at(S.gate[0], 0, S.gate[2], () => { k.box(0, 0.5, 0, 3.5, 0.16, 0.86, DK, { r: 0.08 }); for (const x of [-1.45, 0, 1.45]) k.box(x, 0, 0, 0.12, 0.5, 0.7, DK); k.box(0, 0.66, 0, 3.4, 0.03, 0.74, '#2a1c66', { r: 0.01 }); for (const z of [-0.5, 0.5]) k.box(0.35, 0.5, z, 0.2, 1.9, 0.14, YE, { r: 0.05 }); k.box(0.35, 2.3, 0, 1.3, 0.5, 1.3, YE, { r: 0.08 }); k.text('WinSec', 0.35, 2.43, 0.65, 0.25, 0.03, DK, { font: 'anek', tess: 0 }); });
   // endless spec scroll
   k.at(-4.0, 0, -1.7, () => { k.box(0, 0, -0.1, 1.0, 1.0, 0.5, DK, { r: 0.06 }); k.box(0, 0.98, 0, 1.2, 0.08, 0.7, LT, { r: 0.03, rx: 0.4 }); for (let i = 0; i < 9; i++) { const a = i / 9; k.box(0, a < 0.2 ? 1.02 : 0.03, 0.34 + (a < 0.2 ? 0 : (i - 2) * 0.22), 0.72, 0.02, 0.24, CR, { r: 0, rx: i < 1 ? 0.4 : Math.sin(i * 1.4) * 0.16, tess: 0 }); } k.box(0, 0.05, 0.36, 0.72, 1.0, 0.02, CR, { r: 0, rx: -0.05, tess: 0.25 }); for (let i = 0; i < 7; i++) k.box(-0.05 + (i % 2) * 0.05, 0.2 + i * 0.11, 0.375, 0.44, 0.03, 0.02, DK, { r: 0, tess: 0, ghost: true }); }, { ry: 0.45 });
   for (const x of [-3.3, 3.3]) pendant(k, x, -2.9, 0.8, YE, [46, 38, 30], [1.6, 1.1, 0.6], 0.5);
@@ -203,7 +203,7 @@ function night() {
 
 // ---- ₹200 engine room ------------------------------------------------------
 function engine() {
-  const k = new Kit('engine', 0.6), YE = '#ffc53a', DK = '#3a2a12', OR = '#f0762b', CR = '#fff3d2', GR = '#6b5a3a';
+  const k = new Kit('engine', 0.42), YE = '#ffc53a', DK = '#3a2a12', OR = '#f0762b', CR = '#fff3d2', GR = '#6b5a3a';
   shell(k, { floor: '#d9932a', wall: YE, side: '#f7b62c', ceil: '#eaa626', trim: DK, skin: '#a86a10', hatch: DK, letter: '#6b430a', rim: DK });
   for (let i = -8; i <= 8; i++) k.poly([[0, 0], [0.24, 0], [0.44, 0.3], [0.2, 0.3]], 0.01, i * 0.58 - 0.2, 0.004, -0.12, DK, { rx: -Math.PI / 2, tess: 0 });
   // racking for fifteen containers
@@ -222,7 +222,7 @@ function engine() {
 
 // ---- ₹500 evidence room ----------------------------------------------------
 function evidence() {
-  const k = new Kit('evidence', 0.55), WL = '#b9b9b0', DK = '#4a4a46', LT = '#dddbd0', RD = '#c8452f', CR = '#f6f1df';
+  const k = new Kit('evidence', 0.42), WL = '#b9b9b0', DK = '#4a4a46', LT = '#dddbd0', RD = '#c8452f', CR = '#f6f1df';
   shell(k, { floor: '#92918a', wall: WL, side: '#acaca3', ceil: '#a0a098', trim: DK, skin: '#77745f', hatch: DK, letter: '#4d4b40', rim: RD });
   // block joints
   for (let j = 1; j < 7; j++) k.box(0, j * 0.8, -5.485, 10, 0.03, 0.03, '#94948c', { r: 0, tess: 1.4, ghost: true });
@@ -241,11 +241,16 @@ function evidence() {
 
 // ---- ₹2000 the vault -------------------------------------------------------
 function vault() {
-  const k = new Kit('vault', 0.6), M = '#d0358c', DK = '#7a1450', LT = '#ee6fb2', GO = '#f7b733', CR = '#fff0df', [cx, cy, wz] = S.door, R = 2.12;
+  const k = new Kit('vault', 0.4), M = '#d0358c', DK = '#7a1450', LT = '#ee6fb2', GO = '#f7b733', CR = '#fff0df', [cx, cy, wz] = S.door, R = 2.12;
   shell(k, { floor: '#b52a78', wall: '#f0a640', side: M, ceil: '#b52a78', trim: DK, skin: DK, hatch: DK, letter: '#7a1450', rim: GO }, { skirt: false });
   // wall with a round opening
-  const s = new THREE.Shape(); s.moveTo(-X, 0); s.lineTo(X, 0); s.lineTo(X, H); s.lineTo(-X, H); const h = new THREE.Path(); h.absarc(cx, cy, R, 0, Math.PI * 2, true); s.holes.push(h);
-  k.extrude(s, 0.5, 0, 0, wz - 0.5, M, { curve: 40, tess: 0.36 }); k.torus(cx, cy, wz + 0.02, R + 0.12, 0.17, GO, { mat: 'metal', seg: 56, ts: 10 }); for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; k.sph(cx + Math.cos(a) * (R + 0.42), cy + Math.sin(a) * (R + 0.42), wz + 0.02, 0.09, GO, { mat: 'metal', seg: 9, ghost: true }); }
+  // meshed in rings around the opening, so the light falls off smoothly
+  { const A = Array.from({ length: 168 }, (_, i) => (i / 168) * Math.PI * 2); for (const [x, y] of [[-X, 0], [X, 0], [X, H], [-X, H]]) A.push((Math.atan2(y - cy, x - cx) + Math.PI * 2) % (Math.PI * 2)); A.sort((a, b) => a - b); const N = 24, pos = [], nor = [], idx = [], q = A.length;
+    for (const a of A) { const c = Math.cos(a), d = Math.sin(a), far = Math.min(c > 0 ? (X - cx) / c : c < 0 ? (-X - cx) / c : 1e9, d > 0 ? (H - cy) / d : d < 0 ? -cy / d : 1e9); for (let n = 0; n <= N; n++) { const r = R + (far - R) * (n / N) ** 1.5; pos.push(cx + c * r, cy + d * r, wz); nor.push(0, 0, 1); } }
+    for (let i = 0; i < q; i++) for (let n = 0; n < N; n++) { const a = i * (N + 1) + n, b = ((i + 1) % q) * (N + 1) + n; idx.push(a, a + 1, b + 1, a, b + 1, b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); k.add(g, M, { tess: 0 });
+    const s = new THREE.Shape(); s.absarc(cx, cy, R + 0.06, 0, Math.PI * 2, false); const h = new THREE.Path(); h.absarc(cx, cy, R, 0, Math.PI * 2, true); s.holes.push(h); k.extrude(s, 0.5, 0, 0, wz - 0.51, M, { curve: 30, tess: 0.5 }); }
+  k.torus(cx, cy, wz + 0.02, R + 0.12, 0.17, GO, { mat: 'metal', seg: 56, ts: 10 }); for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; k.sph(cx + Math.cos(a) * (R + 0.42), cy + Math.sin(a) * (R + 0.42), wz + 0.02, 0.09, GO, { mat: 'metal', seg: 9, ghost: true }); }
   // safe-deposit boxes
   for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) { const x = -4.55 + i * 0.86, y = 0.3 + j * 0.72; k.box(x, y, wz + 0.03, 0.78, 0.64, 0.1, (i * 3 + j) % 5 ? LT : '#f58fc4', { r: 0.04, tess: 0.5 }); k.sph(x + 0.22, y + 0.32, wz + 0.1, 0.05, GO, { mat: 'metal', seg: 8, ghost: true }); }
   // inner chamber: gold, warm, one chair

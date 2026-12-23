@@ -13,7 +13,7 @@ const FOV = 0.42;
 // view: { span, sx, roof, mid, push } push = 0..1 walk towards the vault door
 export function camera(s, view, sway) {
   const i = clamp(Math.floor(s), 0, 8), f = smooth(0, 1, s - i), a = SHOT[i], b = SHOT[i + 1], yaw = mix(a[0], b[0], f) + sway[0], pit = mix(a[1], b[1], f) + sway[1], p = view.push ?? 0;
-  const span = view.span * (1 - 0.16 * p), dist = span / 2 / Math.tan(FOV / 2), y = depthY(s) + (s < 1 ? mix(view.roof, view.mid, s) : view.mid) - 0.1 * p, at = [0.55 * p, y, -2.4];
+  const span = view.span * (1 - 0.11 * p), dist = span / 2 / Math.tan(FOV / 2), y = depthY(s) + (s < 1 ? mix(view.roof, view.mid, s) : view.mid) - 0.1 * p, at = [0.2 * p, y, -2.4];
   return { at, eye: [at[0] + Math.sin(yaw) * Math.cos(pit) * dist, y + Math.sin(pit) * dist, at[2] + Math.cos(yaw) * Math.cos(pit) * dist], fov: FOV, sx: view.sx, sy: 0 };
 }
 // a hanging line with a little slack that lags behind the swing
@@ -25,7 +25,7 @@ export function rope(E, from, to, swing, r = 0.035, c = [0.96, 0.72, 0.32]) {
 const R = ((s) => () => ((s = (s * 16807) % 2147483647) / 2147483647))(4242), G = baseY(GROUND) - 0.8, SHAPES = [], K = [0, 0, 0], NIGHT = [1, 0.86, 0.5];
 const slab = (x, y, z, w, h, d, ink) => SHAPES.push({ m: trs(x, y, z, 0, 0, 0, w, h, d), y0: y - h / 2, y1: y + h / 2, z, p: 'slab', c: K, k: ink });
 for (let l = 0; l < 3; l++) {
-  const z = -15 - l * 10, ink = [0.17, 0.115, 0.07][l];
+  const z = -15 - l * 10, ink = [0.115, 0.08, 0.055][l];
   for (let x = -58 - l * 14; x < 58 + l * 14; ) {
     const w = 2.6 + R() * 3.6, top = (l === 0 ? -9 : l === 1 ? -3.5 : 1.5) - R() * (l === 0 ? 26 : 17), h = Math.max(3, top - G), y = G + h; x += w / 2;
     slab(x, G + h / 2, z, w, h, 2, ink); const q = R();
@@ -39,7 +39,7 @@ for (let i = 0; i < 54; i++) { const r = 0.35 + R() * 1.5, y = G - 1.4 - R() * 2
 // the sun goes down behind the roof sign as you do
 export function skyline(E, eyeY, half, sun) {
   for (const q of SHAPES) { const reach = half * (1 + (-q.z) / 19) + 2; if (q.y0 > eyeY + reach || q.y1 < eyeY - reach) continue; E.put(q.p, q.m, q.c, q.k); }
-  if (sun) E.put('disc', trs(-9.4, 2.2, -46, 0, 0, 0, 7.6), [0.985, 0.71, 0.17], 0);
+  if (sun) E.put('disc', trs(-9.4, 2.2, -46, 0, 0, 0, 7.6), [0.985, 0.71, 0.17], -1);
   E.flush(null, null, true);
 }
 export { W, H };
