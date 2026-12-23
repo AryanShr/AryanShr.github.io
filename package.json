@@ -1,0 +1,21 @@
+{
+  "name": "inside-job",
+  "private": true,
+  "type": "module",
+  "description": "Aryan Shrivastav's portfolio: a résumé you break into",
+  "scripts": {
+    "bake": "node tools/bake.mjs",
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --serve",
+    "shots": "node tools/shots.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource/anek-latin": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "opentype.js": "^2.0.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}
