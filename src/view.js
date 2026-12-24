@@ -13,7 +13,7 @@ const FOV = 0.42;
 // view: { span, sx, roof, mid, lean } lean = { x, y, z: how much closer, k: 0..1 } towards whatever just happened
 export function camera(s, view, sway) {
   const i = clamp(Math.floor(s), 0, 8), f = smooth(0, 1, s - i), a = SHOT[i], b = SHOT[i + 1], yaw = mix(a[0], b[0], f) + sway[0], pit = mix(a[1], b[1], f) + sway[1];
-  const l = view.lean, z = l ? l.z * l.k : 0, span = view.span * (1 - z), dist = span / 2 / Math.tan(FOV / 2), y0 = depthY(s) + (s < 1 ? mix(view.roof, view.mid, s) : view.mid), y = (l ? mix(y0, l.y, z) : y0) + (l ? view.jolt ?? 0 : 0), at = [l ? l.x * z : 0, y, -2.4];
+  const l = view.lean, z = l ? l.z * l.k : 0, span = view.span * (1 - z) * (s < 1 ? mix(view.open, 1, s) : 1), dist = span / 2 / Math.tan(FOV / 2), y0 = depthY(s) + (s < 1 ? mix(view.roof, view.mid, s) : view.mid), y = (l ? mix(y0, l.y, z) : y0) + (l ? view.jolt ?? 0 : 0), at = [l ? l.x * z : 0, y, -2.4];
   return { at, eye: [at[0] + Math.sin(yaw) * Math.cos(pit) * dist, y + Math.sin(pit) * dist, at[2] + Math.cos(yaw) * Math.cos(pit) * dist], fov: FOV, sx: view.sx, sy: 0 };
 }
 // a hanging line with a little slack that lags behind the swing

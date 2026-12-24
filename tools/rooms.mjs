@@ -66,6 +66,8 @@ function roof() {
   for (const y of [2.72, 4.46, 6.9]) k.box(0, y, z - 0.1, 9.4, 0.12, 0.12, st, { tess: 1.2 });
   for (const x of [-2.87, 0, 2.87]) for (const s of [-1, 1]) k.tube([[x - 1.38 * s, 0.2, z - 0.16], [x + 1.38 * s, 2.7, z - 0.16]], 0.035, st, { seg: 5 });
   const L = { curve: 5, bevel: 0.02, tess: 0.6, on: [0.16, 0.09, 0.035], off: [0.26, 0.13, 0.05] };
+  // a sign painter's drop shade behind the letters, so the name reads from across the street
+  k.text('ARYAN', 0.11, 4.62 - 0.1, z - 0.34, 2.62, 0.06, '#c5341f', { curve: 5, tess: 0.6, track: 0.04 }); k.text('SHRIVASTAV', 0.08, 2.9 - 0.07, z - 0.34, 1.46, 0.06, '#c5341f', { curve: 5, tess: 0.6, track: 0.03 });
   k.text('ARYAN', 0, 4.62, z, 2.62, 0.3, '#fff2d2', { ...L, track: 0.04 }); k.text('SHRIVASTAV', 0, 2.9, z, 1.46, 0.28, '#fff2d2', { ...L, track: 0.03 });
   k.box(0, 2.13, z - 0.06, 6.5, 0.64, 0.1, '#0f3a2e', { r: 0.04, tess: 0.4 }); k.text('LOANS   LEDGERS   LANGUAGE MODELS', 0, 2.3, z, 0.36, 0.08, YE, { font: 'anek', on: [0.5, 0.32, 0.06], off: [0.55, 0.34, 0.06], tess: 0, curve: 3, track: 0.03 });
   for (const x of [-3.4, -1.1, 1.1, 3.4]) k.panel(x, 5.4, -3.4, 1.6, 1.6, [0, -0.1, -1], [2.6, 1.9, 1.1], [2.0, 1.2, 0.5], { hidden: true });

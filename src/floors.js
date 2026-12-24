@@ -12,7 +12,7 @@ const len3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 function along(p, u) { let L = 0; const l = []; for (let i = 0; i < p.length - 1; i++) L += l[i] = len3(p[i], p[i + 1]); let d = clamp(u) * L, i = 0; while (i < l.length - 1 && d > l[i]) d -= l[i++]; const k = d / l[i], a = p[i], b = p[i + 1]; return { at: [0, 1, 2].map((n) => mix(a[n], b[n], k)), flat: Math.abs(b[1] - a[1]) < 0.1, axis: Math.abs(b[0] - a[0]) > Math.abs(b[2] - a[2]) ? 'x' : 'z' }; }
 
 export const S = { // demo state, written by demos.js
-  desk: { at: -9, kind: null, ok: false }, forest: { model: null, born: -9, x: [0, 0, 0, 0], score: 0.4, flagAt: -9, solo: 1, bot: false, dash: -9 },
+  desk: { at: -9, kind: null, ok: false }, forest: { model: null, born: -9, x: [0, 0, 0, 0], score: 0.4, flagAt: -9, passAt: -9, solo: 1, bot: false, dash: -9 },
   pay: { caps: [], paidAt: -9, dupAt: -9, press: -9 }, count: { at: -9, col: 4 }, archive: { at: -9, picks: [], names: [], head: '', none: false },
   night: { at: -9, ok: true }, punch: { at: -9, x: 0, y: 2.5, sec: 2 }, pins: [], slip: null, thud: -9, engine: { gone: -9, i: 7, back: -9 }, evidence: { on: -1, k: 0, tips: [], lift: new Float32Array(10) }, vault: { open: 0 },
 };
@@ -62,7 +62,7 @@ D.forest = (E, c) => {
       if (n.leaf && k > 0.9) { const s = (0.13 + Math.min(n.size, 9) * 0.022) * TREES[i][2] * (on ? 1.35 + Math.sin(c.t * 6) * 0.12 : 1), v = 0.75 + n.k * 0.5; E.put('leaf', trs(n.e[0], n.e[1], n.e[2], 0, n.k * 6, 0, s * 1.15, s * 0.9, s), on ? col : [0.045 * v, 0.33 * v, 0.12 * v], h * 1.5 * dim); if (on) E.glow(trs(n.e[0], n.e[1], n.e[2] + 0.1, 0, 0, 0, me ? 1.1 + odd * 0.7 : 0.95), col, 0, 0, 0, 0, 0.85 * dim); if (on && me && c.main) S.pins.push({ at: [n.e[0], n.e[1] + 0.3, n.e[2]], text: f.bot ? 'Bot' : 'You', me: true, bad: odd > 0.5 }); }
     }
   });
-  word(E, c, 'flagged', -0.2, 4.1, -1.4, c.t - f.flagAt, 2.6, BAD); if (odd > 0) E.glow(trs(0, 2.6, -0.6, 0, 0, 0, 7), [0.5, 0.02, 0], 0, 0, 0, 0, 0.35 * odd);
+  word(E, c, 'flagged', -0.2, 4.1, -1.4, c.t - f.flagAt, 2.6, BAD); word(E, c, 'human', -0.2, 4.1, -1.4, c.t - f.passAt, 2.2, GOOD); if (odd > 0) E.glow(trs(0, 2.6, -0.6, 0, 0, 0, 7), [0.5, 0.02, 0], 0, 0, 0, 0, 0.35 * odd);
   for (const s of [-1, 1]) E.glow(trs(s * 3.2, 2.7, -2.6, 0, 0, 0, 1.9, -2.6, 1), [1, 1, 0.75], 0, 1, 0.55, 1.3, 0.1 * c.on * (1 - odd));
   cctv(E, c, 4.6, 4.5, -4.9);
 };
@@ -126,6 +126,7 @@ D.engine = (E, c) => {
   const [hx, , hz] = SPOTS.helm; E.put('helm', trs(hx, 1.62, hz + 0.16, 0, -0.35, Math.sin(c.t * 0.5) * 0.7 + (a < 2 ? a * 3 : 0)));
   const K = trs(-3.0, 0, -1.6, 0, 0.3); [0.5, 0.9, 0.3].forEach((v, i) => E.put('needle', mul(K, trs(-0.58 + i * 0.58, 1.255, 0.075, -0.55, 0, 1.6 - 2.6 * v + Math.sin(c.t * (2 + i)) * 0.14 - (a < 1.7 ? Math.sin(a * 20) * 0.5 : 0)))));
   if (a < 1.6 && b < 0) E.glow(trs(tx, ty + 0.5, tz + 0.9, 0, 0, 0, 1.6), [1, 0.15, 0.04], 0, 0, 0, 0, 0.6 + Math.sin(c.t * 20) * 0.3); cctv(E, c, -4.4, 4.2, -2.4);
+  word(E, c, 'swapped', clamp(tx, -1.7, 1.3), ty > 2.4 ? ty - 0.9 : ty + 1.9, tz + 1.7, b - 0.2, 2.4, GOOD);
 };
 D.evidence = (E, c) => {
   const s = S.evidence, [hx, hz] = c.him; s.k = 0; SPOTS.exhibits.forEach(([part, x, y], i) => {

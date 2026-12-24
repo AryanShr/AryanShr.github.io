@@ -27,6 +27,7 @@ npm install
 node tools/build.mjs --serve     # http://localhost:4173, rebuilds on save
 node tools/bake.mjs --spp 200    # only after changing tools/rooms.mjs or tools/parts.mjs
 node tools/build.mjs             # production build into assets/
+node tools/check.mjs             # clicks through every demo, keyboard, phone and fallback (needs Edge)
 ```
 
 Without WebGL, or with JavaScript off, the page shows the same words beside still pictures. Those come from `node tools/stills.mjs` while the dev server is running.

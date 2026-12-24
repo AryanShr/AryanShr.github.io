@@ -1,6 +1,6 @@
 // Scroll is the rope. The page scrolls natively; this file turns the scroll
 // position into a depth inside the tower and draws it.
-import { FLOORS, GROUND, ROPE_Z, SPOTS, STAND, W } from './layout.js';
+import { FLOORS, GROUND, H, ROPE_Z, SPOTS, STAND, W } from './layout.js';
 import { createEngine } from './engine.js';
 import { hexRgb, mix, clamp, smooth, damp, project, backOut } from './math.js';
 import { camera, baseY, edgeY, rope, skyline } from './view.js';
@@ -15,7 +15,7 @@ const PAL = FLOORS.map((f) => ({ bg: hexRgb(f.bg), ink: hexRgb(f.ink) }));
 const HOLD = [0.3, 0.5, 0.6, 0.5, 0.5, 0.55, 0.55, 0.5, 0.9, 0.5]; // screens of scroll spent on each floor
 
 const st = { paused: calm.matches, clock: 0, wake: 0, s: 0, i: 0, q: 0, speed: 0, react: null, hot: null }, ptr = { x: 0, y: 0, on: false, seen: -9 };
-const view = { span: 8.8, sx: 0.3, roof: 3.1, mid: 2.55, lean: { x: 0, y: 0, z: 0, k: 0 } };
+const view = { span: 8.8, open: 1, sx: 0.3, roof: 3.1, mid: 2.55, lean: { x: 0, y: 0, z: 0, k: 0 } };
 let E = null, vw = 1, vh = 1, cw = 1, ch = 1, cx = 0, dpr = 1, quality = 1, stops = [];
 
 // ---------- email, assembled here so scrapers do not get it for free ----------
@@ -28,8 +28,12 @@ function measure() {
   vh = innerHeight; const desk = wide.matches; vw = root.clientWidth; cw = cv.clientWidth || vw; ch = cv.clientHeight || vh; cx = cv.getBoundingClientRect().left;
   dpr = Math.min(devicePixelRatio || 1, desk ? 2 : 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr));
   if (desk) {
-    const left = panels[1].getBoundingClientRect().right + 42, room = lift.getBoundingClientRect().left - 6 - left; view.span = Math.max(8.6, (11.1 * ch) / room); view.sx = clamp((left + Math.max(room, (11.1 * ch) / view.span) / 2) / vw * 2 - 1, 0, 0.6); view.mid = 2.55; view.roof = 3.15;
-  } else { view.span = Math.max(8, (10.7 * ch) / cw); view.sx = 0; view.mid = view.roof = view.span / 2 - 0.4; for (let n = 0; n < 4; n++) { view.mid += ((edge(4, 4, -0.42) - ch) / ch) * -view.span; } view.roof = view.mid + 0.1; }
+    // the tower fits between the words and the floor menu: its left edge clears the words, and no room ends up behind the menu
+    const left = panels[1].getBoundingClientRect().right + 38 - cx, right = (lift.offsetWidth ? lift.getBoundingClientRect().left : vw) - 5 - cx, xs = (X) => secs.slice(1).flatMap((_, k) => { E.aim({ ...camera(k + 1, { ...view, lean: null }, [0, 0]), torch: [0, 0, 1, 0] }); return [0, H].map((y) => project(E.vp, X, baseY(k + 1) + y, 0, cw, ch)[0]); });
+    view.mid = 2.55; view.roof = 3.15; for (let n = 0; n < 4; n++) { const a = Math.min(...xs(-W / 2 - 0.5)), b = Math.max(...xs(W / 2)); view.span = Math.max(8.6, view.span * (b - a) / (right - left)); view.sx = clamp(view.sx + ((left + right) - (Math.min(...xs(-W / 2 - 0.5)) + Math.max(...xs(W / 2)))) / cw, 0, 0.6); }
+  } else { view.span = Math.max(8, (10.7 * ch) / cw); view.sx = 0; view.mid = view.roof = view.span / 2 - 0.4; for (let n = 0; n < 4; n++) { view.mid += ((edge(4, 4, -0.42) - ch) / ch) * -view.span; } view.roof = view.mid + 0.1; view.open = 1;
+    // short phones: step back on the roof until the whole sign fits between the buttons and the first floor's name
+    const top = $('.bar a[href="resume.html"]').getBoundingClientRect().bottom + 10, low = ch - 8; for (let n = 0; n < 6; n++) { E.aim({ ...camera(0, { ...view, lean: null }, [0, 0]), torch: [0, 0, 1, 0] }); const a = project(E.vp, 0, 7.3, -4.6, cw, ch)[1], b = project(E.vp, 0, -0.8, 0, cw, ch)[1]; view.open = clamp(view.open * (b - a) / (low - top), 1, 1.5); view.roof -= ((a + b - top - low) / 2 / ch) * view.span * view.open; } }
   const T = scrollY;
   if (desk) {
     const pitch = edge(4, 4) - edge(3, 4), mid = (edge(4, 4) + edge(3, 4)) / 2; const geo = panels.map((p, i) => { const h = p.offsetHeight, fits = h < vh - 90, c = i ? mid : vh * 0.5, t = fits ? Math.max(70, c - h / 2) : vh - h - 26; return { h, t, up: Math.max(30, pitch / 2 - (c - t)), down: Math.max(30, pitch / 2 + (c - t) - h) }; });
@@ -94,7 +98,7 @@ function frame(now) {
     if (st.tops && r < 9) b.text = (ch - Math.max(Math.min(y, words(r + 1).top - 2), words(r).bottom + 2)) * dpr; bands.push(b);
   }
   if (st.tops) for (let r = 0; r < 10; r++) { const o = Math.abs(r - L.s) > 1.5 ? 0 : 1 - smooth(0.6, 0.92, Math.abs(r - L.s)), k = o.toFixed(2); if (st.fade[r] !== k) panels[r].style.opacity = st.fade[r] = k; } // only the floor you are on speaks
-  E.begin(bands, st.tops ? (words(near).right + 4) * dpr : 0); skyline(E, cam.at[1], view.span / 2, s < 1.2, st.tops ? Math.max(words(near).right + 12, project(E.vp, -W / 2 - 0.5, cam.at[1], 0, cw, ch)[0]) / cw : 0, st.tops ? smooth(0.1, 0.6, s) : 0);
+  const tall = view.span * (s < 1 ? mix(view.open, 1, s) : 1); E.begin(bands, st.tops ? (words(near).right + 4) * dpr : 0); skyline(E, cam.at[1], tall / 2, s < 1.2, st.tops ? Math.max(words(near).right + 12, project(E.vp, -W / 2 - 0.5, cam.at[1], 0, cw, ch)[0]) / cw : 0, st.tops ? smooth(0.1, 0.6, s) : 0);
 
   // the burglar: down the rope at a steady pace, thin enough to fit through the hatch
   const tight = L.f || Math.abs(s - near) > 0.02 ? smooth(0, 0.16, s - Math.floor(s)) * (1 - smooth(0.84, 1, s - Math.floor(s))) : 0, i = Math.min(9, Math.floor(s + 1e-6)), f = s - i, top = (r) => baseY(r) + (r ? 3.75 : 1.12), low = (r) => baseY(r) + (r === 9 ? 1.02 : r ? 2.05 : 0.72), q = i === L.i || s === near ? (near < L.i ? 1 : near > L.i ? 0 : st.q) : 1;
@@ -111,11 +115,11 @@ function frame(now) {
   const px = mix(Math.sin(swing.a) * 0.9, foot.x, e), py = mix(by, gy, fk ** 1.7) + hop * (want ? 0.5 : 0.25) + drop, pz = mix(ROPE_Z, spot?.[1] ?? ROPE_Z, e);
   const bp = project(E.vp, px, py, pz, cw, ch), aim = ptr.on ? [clamp((tx - cx - bp[0]) / (vw * 0.22), -1, 1), clamp((bp[1] - ty) / (ch * 0.3), -1, 1)] : near === 9 ? [0.9, 0.3] : (fk && spot[4]) || [-0.8, 0.1]; look = [damp(look[0], aim[0], 9, dt), damp(look[1], aim[1], 9, dt)];
   const B = burglar(E, { x: px, y: py, z: pz, yaw: mix(0.12 + look[0] * 0.12, (spot?.[2] ?? 0) + look[0] * 0.2 + clamp(foot.v * 0.4, -1.2, 1.2), e), swing: swing.a * 0.6 * (1 - e), pose, t: st.paused && !awake ? 1 : T, look, fear: Math.max(rk * (R?.fear ?? 0), upp * (1 - smooth(0.94, 1, open))), still: st.paused && !awake });
-  if (drop <= 0) rope(E, [0, s < 0.9 ? 2.02 : Math.min(2.02, by + view.span * 1.3), ROPE_Z], B.ring.map((v, n) => mix(v, [Math.sin(swing.a) * 0.6, baseY(near) + 0.95, ROPE_Z][n], smooth(0, 0.4, fk))), swing.a * 0.4);
+  if (drop <= 0) rope(E, [0, s < 0.9 ? 2.02 : Math.min(2.02, by + tall * 1.3), ROPE_Z], B.ring.map((v, n) => mix(v, [Math.sin(swing.a) * 0.6, baseY(near) + 0.95, ROPE_Z][n], smooth(0, 0.4, fk))), swing.a * 0.4);
   if (fk > 0.3) blob(E, baseY(near), px, pz, 0.62, 0.5 * fk);
   E.flush(FLOORS[near].id, lamps[near]);
 
-  S.pins.length = 0; S.slip = null; const half = view.span / 2 + 0.9; for (let r = 0; r < 10; r++) {
+  S.pins.length = 0; S.slip = null; const half = tall / 2 + 0.9; for (let r = 0; r < 10; r++) {
     const b = baseY(r); if (b > cam.at[1] + half || b + (r ? 5.8 : 9) < cam.at[1] - half) { if (Math.abs(r - s) > 1.4) lamps[r].on = false; continue; }
     if (!E.rooms[FLOORS[r].id]) continue; lamp(lamps[r], Math.abs(r - s) < 0.3 && intro > 0.75, dt); E.static(FLOORS[r].id, b, lamps[r]); E.y = b;
     drawFloor(E, FLOORS[r].id, { t: T, y: 0, q: r === 9 ? open : r === near ? q : r < near ? 1 : 0, dt, him: [px, pz], on: lamps[r].k, look, speed: st.speed, still: st.paused, main: r === near && rest }); E.flush(FLOORS[r].id, lamps[r]); E.static(FLOORS[r].id, b, lamps[r], true); E.y = 0;
@@ -132,7 +136,8 @@ function arrive(i) { here = i; S.punch.at = -9; st.react = null; links.forEach((
 // ---------- words pinned to things in the scene: table names, "You", the answer slip ----------
 const tags = $('#tags'), slip = $('#slip'), pool = [];
 function labels(near) {
-  const at = (p) => { const q = project(E.vp, p[0], p[1] + baseY(near), p[2], cw, ch); return [q[0] + cx, q[1]]; }, pins = ch / view.span > 50 && wide.matches ? S.pins : S.pins.filter((p) => p.good || p.bad || p.me); // small rooms only get the label that matters
+  const at = (p) => { const q = project(E.vp, p[0], p[1] + baseY(near), p[2], cw, ch); return [q[0] + cx, q[1]]; }, px = ch / view.span, main = (p) => !!(p.good || p.bad || p.me), kept = []; // small rooms: the label that matters, then the others that have space
+  const pins = px > 50 && wide.matches ? S.pins : [...S.pins].sort((a, b) => main(b) - main(a)).filter((p) => { const [x, y] = p.at, w = (p.text.length * 3.7 + 9) / px, free = main(p) || (Math.abs(x) + w < W / 2 && kept.every(([u, v, q]) => Math.abs(x - u) > w + q || Math.abs(y - v) > 23 / px)); if (free) kept.push([x, y, w]); return free; });
   pins.forEach((p, i) => { const el = (pool[i] ??= tags.appendChild(document.createElement('span'))), [x, y] = at(p.at), c = p.bad ? 'bad' : p.good ? 'good' : ''; if (el.textContent !== p.text) el.textContent = p.text; if (el.className !== c) el.className = c; el.hidden = false; el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`; });
   for (let i = pins.length; i < pool.length; i++) pool[i].hidden = true;
   const s = S.slip; slip.hidden = !s; if (s) { const [x, y] = at(s.at); if (slip.textContent !== s.text) { slip.textContent = s.text; slip.classList.toggle('side', !!s.side); } const w = slip.offsetWidth / 2 + 8; slip.style.transform = `translate(${clamp(x, cx + w, cx + cw - w).toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) rotate(-2.5deg) scale(${s.k.toFixed(3)})`; }
