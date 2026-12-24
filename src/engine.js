@@ -6,7 +6,7 @@ import { viewProj } from './math.js';
 // Everything stands up only near the walker: flat ink on blank paper just behind the
 // roll, white relief next, full colour once he gets there.
 //   R = [roll line z, gap before anything rises, rise length, z where the near side folds flat again], F = colour front z
-const RISE = `float rise(float z){ float d = clamp((z - R.x - R.y)/R.z, 0., 1.), u = d - 1., e = clamp((R.w - z)/4., 0., 1.); return (1. + 2.4*u*u*u + 1.4*u*u)*e*e*(3. - 2.*e); }
+const RISE = `float rise(float z){ float d = clamp((z - R.x - R.y)/R.z, 0., 1.), u = d - 1., e = clamp((R.w - z)/3., 0., 1.); return (1. + 2.4*u*u*u + 1.4*u*u)*e*e*(3. - 2.*e); }
 float front(vec3 P){ return P.z - F + (sin(P.x*1.3 + P.z*.7)*.5 + sin(P.x*2.9 - P.z*2.1)*.26 + sin(P.x*.55)*.6)*.8; }`;
 const VS_LAND = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec4 n; layout(location=2) in vec3 a; layout(location=3) in vec3 b;
@@ -26,8 +26,8 @@ void main(){
   float s = clamp(r, 0., 1.), e = front(P), f = smoothstep(0., .3, e); vec3 c, w = tone(vec3(.94, .955, .98)*1.62);
   if (M > 5.5) { if (P.z < K) discard; c = A; }
   else if (M > 4.5) c = mix(INK, A, P.y > .02 ? f : 1.);
-  else if (M > 3.5) { vec3 l = texture(LM, U).rgb; l *= l*2.5; float d = texture(LN, U).r; d *= d*2.5; c = mix(tone(vec3(.94, .955, .98)*mix(1.62, d, s)), tone(pow(A, vec3(2.2))*l), f); }
-  else c = mix(mix(w, B, s), A, f);
+  else if (M > 3.5) { vec3 l = texture(LM, U).rgb; l *= l*2.5; float d = texture(LN, U).r; d *= d*2.5; c = mix(tone(vec3(.94, .955, .98)*mix(1.62, d, s)), tone(pow(A, vec3(2.2))*mix(vec3(1.35), l, s)), f); }
+  else { if (r < .07) discard; c = mix(mix(w, B, s), A, f); }
   c *= 1. - .2*smoothstep(0., .12, e)*(1. - smoothstep(.12, .8, e)); // the wet edge of the colour
   o = vec4(c, 1.);
 }`;
@@ -142,4 +142,4 @@ export function createEngine(canvas, force) {
   return E;
 }
 // the same curve on the CPU, for things that stand on the paper
-export const riseAt = (R, z) => { const d = Math.min(1, Math.max(0, (z - R[0] - R[1]) / R[2])), u = d - 1, e = Math.min(1, Math.max(0, (R[3] - z) / 4)); return (1 + 2.4 * u * u * u + 1.4 * u * u) * e * e * (3 - 2 * e); };
+export const riseAt = (R, z) => { const d = Math.min(1, Math.max(0, (z - R[0] - R[1]) / R[2])), u = d - 1, e = Math.min(1, Math.max(0, (R[3] - z) / 3)); return (1 + 2.4 * u * u * u + 1.4 * u * u) * e * e * (3 - 2 * e); };

@@ -3,214 +3,331 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aryan Shrivastav, AI engineer. Rob this bank.</title>
-<meta name="description" content="Aryan Shrivastav is an AI engineer who builds fraud models and payment systems for banks and fintech. This résumé is a bank you break into. The machines inside are small copies of systems he built, and they try to catch you.">
+<title>Here be robots. Aryan Shrivastav, AI engineer</title>
+<meta name="description" content="Aryan Shrivastav is an AI engineer in Pune. This résumé is a paper map that unrolls as you scroll: thirteen chapters, each one a hurdle, what he built to get past it, and what it taught him.">
 <link rel="canonical" href="https://aryanshr.github.io/">
-<meta name="theme-color" content="#f0a3b5">
+<meta name="theme-color" content="#2b3fd6">
 <meta property="og:type" content="website"><meta property="og:url" content="https://aryanshr.github.io/">
-<meta property="og:title" content="Rob this bank. A résumé by Aryan Shrivastav, AI engineer">
-<meta property="og:description" content="Ten floors, one rope, and real systems trying to catch you. You have written permission to break in.">
+<meta property="og:title" content="Here be robots. A résumé by Aryan Shrivastav, AI engineer">
+<meta property="og:description" content="He started out shooting robots in a college game. Now he builds them. Unroll the map and walk through how that happened.">
 <meta property="og:image" content="https://aryanshr.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A small masked burglar on a rope above a cutaway toy bank with Aryan Shrivastav on the roof sign"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="A paper landscape rising from a half unrolled map, with an explorer in a yellow jacket and a small red robot"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/rozha.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=f97c7ddf">
+<link rel="preload" href="assets/fonts/yatra.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=e1f2a136">
 <script>document.documentElement.classList.add('js')</script>
-<script type="module" onerror="document.documentElement.classList.add('flat')" src="assets/app.js?v=83274c27"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aryan Shrivastav","jobTitle":"Project Engineer (SDE-2) and AI Initiative Lead","worksFor":{"@type":"Organization","name":"Winjit Technologies"},"address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"National Institute of Technology Goa"},"url":"https://aryanshr.github.io/","sameAs":["https://www.linkedin.com/in/aryanshrivastav","https://github.com/AryanShr"],"knowsAbout":["Machine learning","Fraud detection","LLM applications","Java","Spring Boot","Distributed systems"]}</script>
+<script type="module" onerror="document.documentElement.classList.add('flat')" src="assets/app.js?v=530c56a6"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aryan Shrivastav","jobTitle":"Project Engineer (SDE-2) and AI Initiative Lead","worksFor":{"@type":"Organization","name":"Winjit Technologies"},"address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"National Institute of Technology Goa"},"url":"https://aryanshr.github.io/","sameAs":["https://www.linkedin.com/in/aryanshrivastav","https://github.com/AryanShr"],"knowsAbout":["Machine learning","LLM applications","Anomaly detection","Java","Spring Boot","Distributed systems"]}</script>
 </head>
 <body>
-<a class="skip" href="#roof">Skip to the story</a>
+<a class="skip" href="#camp">Skip to the story</a>
 <a class="skip" href="resume.html">Skip to the plain résumé</a>
 <canvas id="stage" aria-hidden="true"></canvas>
-<div id="tags" aria-hidden="true"></div><div id="slip" aria-hidden="true" hidden></div><div id="tip" aria-hidden="true"></div>
+<div id="tags" aria-hidden="true"></div><div id="bubble" aria-hidden="true" hidden></div><div id="tip" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="tag name" href="#roof">Aryan Shrivastav</a>
-  <nav aria-label="Quick exits"><a class="tag" href="resume.html"><span class="long">Plain résumé</span><span class="short">Résumé</span></a><a class="tag wide" href="Aryan_Shrivastav_Resume.pdf" download>PDF</a><a class="tag wide" data-mail href="resume.html#contact">Email</a><button class="tag floors" type="button" aria-expanded="false" aria-controls="lift">Floors</button></nav>
+  <a class="tag name" href="#camp">Aryan Shrivastav</a>
+  <nav aria-label="Quick links"><a class="tag" href="resume.html">Résumé</a><a class="tag wide" href="Aryan_Shrivastav_Resume.pdf" download>PDF</a><a class="tag wide" data-mail href="resume.html#contact">Email</a><button class="tag chapters" type="button" aria-expanded="false" aria-controls="trail">Map</button></nav>
 </header>
 
-<nav id="lift" class="lift" aria-label="Floors">
+<nav id="trail" class="trail" aria-label="Chapters">
   <ol>
-    <li><a href="#roof" aria-current="true"><b>₹1</b><span>Start</span></a></li>
-    <li><a href="#desk"><b>₹2</b><span>Anti-spoof</span></a></li>
-    <li><a href="#forest"><b>₹5</b><span>Fraud ML</span></a></li>
-    <li><a href="#payments"><b>₹10</b><span>Payments</span></a></li>
-    <li><a href="#counting"><b>₹20</b><span>Streaming</span></a></li>
-    <li><a href="#archive"><b>₹50</b><span>LLM search</span></a></li>
-    <li><a href="#night"><b>₹100</b><span>AI agents</span></a></li>
-    <li><a href="#engine"><b>₹200</b><span>Cloud</span></a></li>
-    <li><a href="#evidence"><b>₹500</b><span>Wins</span></a></li>
-    <li><a href="#vault"><b>₹2000</b><span>Contact</span></a></li>
+    <li><a href="#camp" aria-current="true"><i aria-hidden="true"></i><span><b>Start</b> Base camp</span></a></li>
+    <li><a href="#beach"><i aria-hidden="true"></i><span><b>RoboSlayer</b> Rust Beach</span></a></li>
+    <li><a href="#machine"><i aria-hidden="true"></i><span><b>SIC assembler</b> The Imaginary Machine</span></a></li>
+    <li><a href="#hands"><i aria-hidden="true"></i><span><b>Hover Pointer</b> The Cave of Hands</span></a></li>
+    <li><a href="#stars"><i aria-hidden="true"></i><span><b>Anime recommender</b> Seventeen Thousand Stars</span></a></li>
+    <li><a href="#swamp"><i aria-hidden="true"></i><span><b>Malware research</b> Shapeshifter Swamp</span></a></li>
+    <li><a href="#ridge"><i aria-hidden="true"></i><span><b>Contests</b> Flag Ridge</span></a></li>
+    <li><a href="#river"><i aria-hidden="true"></i><span><b>Financial planning</b> The River That Never Stops</span></a></li>
+    <li><a href="#canyon"><i aria-hidden="true"></i><span><b>Micro lending</b> Two-Day Canyon</span></a></li>
+    <li><a href="#storm"><i aria-hidden="true"></i><span><b>Payments</b> Storm Pass</span></a></li>
+    <li><a href="#jungle"><i aria-hidden="true"></i><span><b>AI query engine</b> The Jungle With No Signs</span></a></li>
+    <li><a href="#camp4"><i aria-hidden="true"></i><span><b>AI tools</b> Camp Four</span></a></li>
+    <li><a href="#city"><i aria-hidden="true"></i><span><b>Mobile banking</b> The City of 50,000 Lights</span></a></li>
+    <li><a href="#edge"><i aria-hidden="true"></i><span><b>Contact</b> The Edge of the Map</span></a></li>
   </ol>
-  <button id="pause" type="button" aria-label="Pause motion"><b aria-hidden="true"></b><span>Pause</span></button>
+  <button id="pause" type="button" aria-label="Pause motion"><i aria-hidden="true"></i><span>Pause</span></button>
 </nav>
 
 <main id="main">
 
-<section class="floor" id="roof" style="--bg:#f0a3b5;--ink:#0f3a2e">
+<section class="ch" id="camp" style="--bg:#2b3fd6;--ink:#ffffff">
   <div class="panel hero">
     <p class="who">AI engineer in Pune, India<span class="short">. SDE-2, 2.5+ years</span></p>
-    <h1>Rob this bank.</h1>
-    <p class="lead">I build fraud models and payment systems for real banks, and AI tools for the teams behind them. This bank is made up, but its machines are small copies of things I’ve built. You have my written permission to break in.</p>
+    <h1>Here be robots.</h1>
+    <p class="lead">Where maps ran out, the story goes, people wrote “here be dragons”. My unknown was full of robots. I started out shooting them in a college game. Now I build the AI that banks and finance teams work with.</p>
     <p>Project Engineer (SDE-2) and AI Initiative Lead at Winjit, with 2.5+ years in Java, Python and AWS. Open to AI/ML engineer roles.</p>
-    <p class="row"><a class="btn" href="#desk">Climb down</a><a class="btn line" href="resume.html"><span class="long">Take the fire exit: plain résumé</span><span class="short">Résumé</span></a><a class="btn line phone" data-mail href="resume.html#contact">Email</a></p>
-    <p class="cue" aria-hidden="true">Scroll to climb down, one banknote per floor.<span class="mouse"><br>Your pointer is a torch.</span></p>
+    <p class="row"><a class="btn" href="#beach">Start walking</a><a class="btn line" href="resume.html"><span class="long">Plain résumé</span><span class="short">Résumé</span></a><a class="btn line" data-mail href="resume.html#contact">Email</a></p>
+    <p class="cue" aria-hidden="true">Scroll to unroll the map. Every chapter is one hurdle, and one new part for the robot.</p>
   </div>
-  <img class="still" src="assets/stills/roof.webp" width="1100" height="900" loading="lazy" alt="A masked burglar, tagged You, on a rope above the roof hatch of a toy bank. The roof sign reads Aryan Shrivastav.">
+  <img class="still" src="assets/stills/camp.webp" width="1100" height="900" loading="lazy" alt="A paper landscape standing up from a long map sheet that is still half rolled up. An explorer in a yellow jacket and a small red robot stand by a tent.">
 </section>
 
-<section class="floor" id="desk" style="--bg:#c5341f;--ink:#fff0d9">
+<section class="ch" id="beach" style="--bg:#0e7c86;--ink:#ffffff">
   <div class="panel">
-    <p class="eyebrow"><b>₹2</b> <span class="long">Device checks and liveness</span><span class="short">Device checks, 98% of spoofs blocked</span></p>
-    <h2>Your phone gave you away.</h2>
-    <p>Is the phone real? Is the face real? Only then does the app ask who you are. Pick a disguise.</p>
-    <div class="demo" id="d-desk" role="group" aria-label="Try to get past the front desk">
-      <div class="chips"><button type="button" data-k="emulator">Emulator</button><button type="button" data-k="clone">Cloned app</button><button type="button" data-k="photo">Photo of a face</button><button type="button" data-k="real">My own phone</button></div>
-      <output class="say" aria-live="polite">The scanner is waiting.</output>
+    <p class="part">Part one: learning to walk. NIT Goa, 2020 to 2024</p>
+    <p class="eyebrow"><b>1</b> RoboSlayer, a game in C. 2022</p>
+    <h2>Rust Beach</h2>
+    <figure class="film" data-film="roboslayer">
+      <video poster="assets/video/roboslayer.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="RoboSlayer running: a boy runs through a dark forest while yellow robots shoot at him"><source src="assets/video/roboslayer.mp4" type="video/mp4"></video>
+      <figcaption><span>The real game, played by a small bot.</span> <a href="https://github.com/AryanShr/RoboSlayer">Code on GitHub</a> <button type="button" class="big">Full screen</button></figcaption>
+    </figure>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>A blank window. There was no engine, so nothing fell, jumped or fired until I wrote it.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>I wrote the gravity, the bullet arcs and the sprites by hand, in C and SDL2. You get five hearts. The robots get guns.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>A game is one loop that has to finish on time, every time.</dd></div>
+    </dl>
+    <p class="gain"><span>The robot gets</span> <b>a heartbeat</b></p>
+  </div>
+  <img class="still" src="assets/stills/beach.webp" width="1100" height="900" loading="lazy" alt="A beach of cut paper with the rusty head of a giant robot half buried in the sand. The explorer hops over a bullet beside three small robots.">
+</section>
+
+<section class="ch" id="machine" style="--bg:#a93a28;--ink:#fff3e4">
+  <div class="panel">
+    <p class="eyebrow"><b>2</b> SIC assembler, with a classmate. 2022</p>
+    <h2>The Imaginary Machine</h2>
+    <figure class="film" data-film="sic-assembler">
+      <video poster="assets/video/sic-assembler.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="An assembler program being read twice: first every label gets an address, then every line becomes object code"><source src="assets/video/sic-assembler.mp4" type="video/mp4"></video>
+      <figcaption><span>Real output, from the sample program in the repo.</span> <a href="https://github.com/AryanShr/SIC-assembler">Code on GitHub</a> <button type="button" class="big">Full screen</button></figcaption>
+    </figure>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>SIC is a computer that only exists in a textbook. And you can’t translate a jump to a place you haven’t mapped yet.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>We read everything twice. Pass one gives every label an address. Pass two writes the machine code.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>When a step needs something you don’t have yet, note it down and come back. Map first, then move.</dd></div>
+    </dl>
+    <div class="demo" id="d-sic">
+      <label for="asm">Change a line. It assembles as you type.</label>
+      <div class="asm"><textarea id="asm" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">FIRST  LDA   GOLD
+       ADD   ONE
+       STA   GOLD
+       JSUB  CAMP
+GOLD   WORD  16999
+ONE    WORD  1
+CAMP   RSUB</textarea><output aria-live="off"></output></div>
     </div>
-    <p class="real"><b>In real life:</b> I lead the architecture of a regional bank’s mobile app, and I built its device attestation and liveness checks. Java, Spring Boot, React Native. June 2026 to now.</p>
-    <ul class="nums"><li><b>98%</b> of automated and spoofed fraud attempts blocked</li><li><b>50,000+</b> regional users</li><li><b>−15%</b> drop-off during onboarding</li></ul>
+    <p class="gain"><span>The robot gets</span> <b>instructions it can follow</b></p>
   </div>
-  <img class="still" src="assets/stills/desk.webp" width="1100" height="900" loading="lazy" alt="A red bank lobby with a phone as tall as a door. It has scanned the burglar and stamped NOPE.">
+  <img class="still" src="assets/stills/machine.webp" width="1100" height="900" loading="lazy" alt="Terracotta paper terraces with a square stepwell, a giant stone triangle with stairs, and five pillars marked A, X, L, PC and SW.">
 </section>
 
-<section class="floor" id="forest" style="--bg:#1f7a4d;--ink:#fdf3d3">
+<section class="ch" id="hands" style="--bg:#5a1f3d;--ink:#ffeef4">
   <div class="panel">
-    <p class="eyebrow"><b>₹5</b> <span class="long">Machine learning for fraud</span><span class="short">Fraud ML, live beside MFA</span></p>
-    <h2>The trees noticed you.</h2>
-    <p>Nine trees from a real Isolation Forest, grown just now from how you move. The lit path is you. The shorter it is, the odder you look.</p>
-    <div class="demo" id="d-forest" role="group" aria-label="Live anomaly score">
-      <p class="meter"><span>Your anomaly score</span><b id="score">0.40</b><i aria-hidden="true"><i></i></i><small>Flagged above 0.62</small></p>
-      <output class="say" aria-live="polite">Moving like a person so far.</output>
-      <div class="chips"><button type="button" class="btn">Act suspicious</button></div>
-      <p class="fine" id="trained">The model trains in this tab. Nothing is stored or sent.</p>
+    <p class="eyebrow"><b>3</b> Hover Pointer, a mouse made of air. 2022</p>
+    <h2>The Cave of Hands</h2>
+    <figure class="film" data-film="hover-pointer">
+      <video poster="assets/video/hover-pointer.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A hand in front of a webcam steers a mouse pointer across a paper map and clicks by bringing two fingertips together"><source src="assets/video/hover-pointer.mp4" type="video/mp4"></video>
+      <figcaption><span>My program, unchanged. The hand is a stand-in: two photos moved by a script.</span> <a href="https://github.com/AryanShr/hoverPointer">Code on GitHub</a> <button type="button" class="big">Full screen</button></figcaption>
+    </figure>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>A webcam can find your fingertip. But a hand never holds still, so the pointer shook.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>With OpenCV and MediaPipe, one finger moves the mouse and two fingertips together click. Each frame, the pointer goes a seventh of the way to your hand, and the shaking dies out.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>Real signals are noisy. Smooth them before you trust them.</dd></div>
+    </dl>
+    <p class="gain"><span>The robot gets</span> <b>an eye. It follows your pointer, a seventh of the way each frame</b></p>
+  </div>
+  <img class="still" src="assets/stills/hands.webp" width="1100" height="900" loading="lazy" alt="A plum coloured cave made of paper arches covered in hand prints. Giant paper hands point at the sky.">
+</section>
+
+<section class="ch" id="stars" style="--bg:#1b1b4b;--ink:#eef0ff">
+  <div class="panel">
+    <p class="eyebrow"><b>4</b> Anime recommender. 2023</p>
+    <h2>Seventeen Thousand Stars</h2>
+    <figure class="film" data-film="anime-recommender">
+      <video poster="assets/video/anime-recommender.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A night sky where each star is an anime title. Lines join one title to the ones most like it"><source src="assets/video/anime-recommender.mp4" type="video/mp4"></video>
+      <figcaption><span>One star for every title I scraped.</span> <a href="https://github.com/AryanShr/Anime-Recommendation-System">Code on GitHub</a> <button type="button" class="big">Full screen</button></figcaption>
+    </figure>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>I wanted a recommender, but there was no dataset to build it on.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>So I scraped one from MyAnimeList: 22,480 rows, cleaned down to about 17,000 titles. TF-IDF on the genres and nearest neighbours do the matching.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>Most of machine learning is getting the data to behave.</dd></div>
+    </dl>
+    <form class="demo" id="d-sky" autocomplete="off">
+      <label for="title">Name one you like. The sky does the rest.</label>
+      <div class="field"><input id="title" name="q" type="text" maxlength="80" placeholder="Cowboy Bebop" list="titles" enterkeyhint="search"><button class="btn">Find</button></div><datalist id="titles"></datalist>
+      <output class="say" aria-live="polite">The 2,400 best-known titles are loaded here.</output>
+    </form>
+    <p class="gain"><span>The robot gets</span> <b>taste</b></p>
+  </div>
+  <img class="still" src="assets/stills/stars.webp" width="1100" height="900" loading="lazy" alt="Indigo paper mountains at night with an observatory. Gold stars hang above, joined into a constellation.">
+</section>
+
+<section class="ch" id="swamp" style="--bg:#b7d332;--ink:#18230a">
+  <div class="panel">
+    <p class="eyebrow"><b>5</b> Final-year research. 2023 to 2024</p>
+    <h2>Shapeshifter Swamp</h2>
+    <figure class="film" data-film="malware-lab">
+      <video poster="assets/video/malware-lab.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Two training curves. The plain GAN stays at 16 percent caught, the one with diffusion noise falls to almost zero"><source src="assets/video/malware-lab.mp4" type="video/mp4"></video>
+      <figcaption><span>My saved training curves, on training data. No malware was run.</span> <button type="button" class="big">Full screen</button></figcaption>
+    </figure>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>To harden an antivirus you first have to see how it gets fooled. My first model got stuck: the detector still caught 16% of what it made.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>I taught a GAN to change samples until the detector missed them, then added diffusion noise. That took it from 16% to 0.06% on the training data.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>You don’t know how good a defence is until something clever tries to get past it.</dd></div>
+    </dl>
+    <p class="gain"><span>The robot gets</span> <b>a new coat. It changes colour from here on</b></p>
+  </div>
+  <img class="still" src="assets/stills/swamp.webp" width="1100" height="900" loading="lazy" alt="A lime green mangrove swamp of paper. A chameleon on a branch is changing colour.">
+</section>
+
+<section class="ch" id="ridge" style="--bg:#bfe3f2;--ink:#0d2836">
+  <div class="panel">
+    <p class="eyebrow"><b>6</b> Contests. 2022 to 2024</p>
+    <h2>Flag Ridge</h2>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>The clock. You build it in a day or two, and then it has to work in front of judges.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>I kept entering. These flags are still up.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>Decide early. Finish. Then polish.</dd></div>
+    </dl>
+    <ul class="flags" id="d-flags">
+      <li data-tip="HackAI: 1st"><b>1st</b><span><em>HackAI</em>, IIT Bombay Techfest, 2023, with an AI travel assistant. 818 people entered.</span></li>
+      <li data-tip="Capture the flag: 1st"><b>1st</b><span><em>Capture the flag</em>, 14 hours of security puzzles, 2024</span></li>
+      <li data-tip="HackRx: top 36 of 4,000+"><b>Top 36</b><span>of 4,000+ teams at <em>HackRx 4.0</em>, 2023</span></li>
+      <li data-tip="ICPC: rank 153"><b>153rd</b><span>at the <em>ICPC Asia</em> Amritapuri regional, 2024</span></li>
+      <li data-tip="LeetCode Knight: 1909"><b>1909</b><span>on <em>LeetCode</em>, a Knight with 600+ problems solved</span></li>
+      <li data-tip="Two datathons: 3rd, twice"><b>3rd, twice</b><span>at <em>datathons</em> by BITS Pilani and IIT BHU</span></li>
+      <li data-tip="B.Tech, NIT Goa: 8.93"><b>8.93</b><span>GPA, <em>B.Tech in Computer Science</em>, NIT Goa</span></li>
+    </ul>
+    <p class="gain"><span>The robot gets</span> <b>a red scarf</b></p>
+  </div>
+  <img class="still" src="assets/stills/ridge.webp" width="1100" height="900" loading="lazy" alt="Snowy paper peaks, each with a flag. The highest one is yellow.">
+</section>
+
+<section class="ch" id="river" style="--bg:#1f6fb2;--ink:#ffffff">
+  <div class="panel">
+    <p class="part">Part two: the first real expedition. Winjit, from June 2024</p>
+    <p class="eyebrow"><b>7</b> Financial planning platform. 2024 to 2025</p>
+    <h2>The River That Never Stops</h2>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>Finance teams spent 20+ hours a week building reports by hand, while a million accounting rows came in every month.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>I built the services, the Kafka streams and the Redis cache behind a planning platform. Java, Spring Boot, Angular, AWS.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>You can’t catch a river. You dig a channel and let it flow.</dd></div>
+    </dl>
+    <ul class="nums"><li><b>10,000+</b> events a minute</li><li><b>1M+</b> accounting rows a month</li><li><b>20+ hours</b> of manual reporting saved every week</li><li><b>−70%</b> query time</li></ul>
+    <p class="gain"><span>The robot gets</span> <b>a strong back</b></p>
+  </div>
+  <img class="still" src="assets/stills/river.webp" width="1100" height="900" loading="lazy" alt="A paper river winding through green hills, with two water wheels turning and small paper boats.">
+</section>
+
+<section class="ch" id="canyon" style="--bg:#f28aa5;--ink:#37091a">
+  <div class="panel">
+    <p class="eyebrow"><b>8</b> Micro lending. 2025 to 2026</p>
+    <h2>Two-Day Canyon</h2>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>A student who needed $35 to $500 had to wait two days for it.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>I built the lending app and its payout flow, with card and payment vendors that plug in and out. Java, Spring Boot, Camunda, AWS.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>Speed hides in the gaps between the steps, not in the steps.</dd></div>
+    </dl>
+    <ul class="nums"><li><b>Under 5 min</b> from yes to money, down from 2 days</li><li><b>Under 120 ms</b> average response</li></ul>
+    <p class="note">On the map, both trips run at their true speed. The bridge delivers every 2.6 seconds. The old way needs 25 minutes.</p>
+    <p class="gain"><span>The robot gets</span> <b>hands, to shake on it</b></p>
+  </div>
+  <img class="still" src="assets/stills/canyon.webp" width="1100" height="900" loading="lazy" alt="Two pink paper cliffs with a rope bridge between them. A dotted path goes the long way round through the gorge.">
+</section>
+
+<section class="ch" id="storm" style="--bg:#4a4e69;--ink:#ffffff">
+  <div class="panel">
+    <p class="eyebrow"><b>9</b> Payments and cards at Winjit</p>
+    <h2>Storm Pass</h2>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>The line drops halfway, everyone tries again, and the same payment arrives five times.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>I built payment and card modules on the Outbox-Inbox pattern, across three databases that have to agree. Every request carries a key, so a repeat is recognised and ignored.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>Assume every message arrives twice. Or never.</dd></div>
+    </dl>
+    <div class="demo" id="d-pay" role="group" aria-label="Send a payment in a storm">
+      <div class="chips"><button type="button" class="btn" data-k="go">Send ₹500</button><button type="button" data-k="same">Send the same one again</button></div>
+      <dl class="tally"><div><dt>Sent</dt><dd id="p-sent">0</dd></div><div><dt>Paid</dt><dd id="p-paid">0</dd></div><div><dt>Ignored</dt><dd id="p-dup">0</dd></div></dl>
+      <output class="say" aria-live="polite">The cable car is waiting.</output>
     </div>
-    <p class="real"><b>In real life:</b> I built an anomaly-scoring service that sits beside MFA, reads how people behave, and stops fraud while it is happening. Python, scikit-learn.</p>
+    <ul class="nums"><li><b>500,000+</b> API, payment and card requests a day, all idempotent</li></ul>
+    <p class="gain"><span>The robot gets</span> <b>a memory. It counts beads</b></p>
   </div>
-  <img class="still" src="assets/stills/forest.webp" width="1100" height="900" loading="lazy" alt="A green room of small branching trees. One path glows red, tagged Bot, under a stamp that reads FLAGGED.">
+  <img class="still" src="assets/stills/storm.webp" width="1100" height="900" loading="lazy" alt="A dark mountain pass with paper storm clouds. A cable car carries a parcel between two yellow masts as lightning strikes.">
 </section>
 
-<section class="floor" id="payments" style="--bg:#5b3320;--ink:#ffe9c7">
+<section class="ch" id="jungle" style="--bg:#0b6e4f;--ink:#f2fff4">
   <div class="panel">
-    <p class="eyebrow"><b>₹10</b> <span class="long">Payment systems</span><span class="short">Payments, 500,000+ requests a day</span></p>
-    <h2>Asked five times. Paid once.</h2>
-    <p>You press once. A shaky network sends it five times. Every request carries a key, so the repeats go in the bin.</p>
-    <div class="demo" id="d-pay" role="group" aria-label="Withdraw money">
-      <div class="chips"><button type="button" class="btn" data-k="go">Withdraw ₹100</button><button type="button" data-k="same">Resend that request</button></div>
-      <dl class="tally"><div><dt>Requests sent</dt><dd id="p-sent">0</dd></div><div><dt>Paid out</dt><dd id="p-paid">0</dd></div><div><dt>Duplicates binned</dt><dd id="p-dup">0</dd></div></dl>
-      <output class="say" aria-live="polite">The machine is waiting for your thumb.</output>
-    </div>
-    <p class="real"><b>In real life:</b> I built payment and card modules on the Outbox-Inbox pattern, across three databases that have to agree, and designed a lending app for loans of $35 to $500. Java, Spring Boot, Camunda, AWS.</p>
-    <ul class="nums"><li><b>500,000+</b> API, payment and card requests a day, all idempotent</li><li><b>&lt; 5 min</b> to pay out a US student loan, down from 2 days</li></ul>
-  </div>
-  <img class="still" src="assets/stills/payments.webp" width="1100" height="900" loading="lazy" alt="A brown payments hall. A machine labelled Inbox has stamped one request PAID and the repeat DUPLICATE.">
-</section>
-
-<section class="floor" id="counting" style="--bg:#cfd63c;--ink:#23280a">
-  <div class="panel">
-    <p class="eyebrow"><b>₹20</b> <span class="long">Event streaming for finance</span><span class="short">Streaming, 10,000+ events a minute</span></p>
-    <h2>Take a coin. The books will know.</h2>
-    <p>Every change to the accounts is an event, and the books read them all: 10,000 a minute, one every 6 milliseconds.</p>
-    <div class="demo" id="d-count" role="group" aria-label="Take a coin">
-      <div class="chips"><button type="button" class="btn">Take a coin</button></div>
-      <output class="say" aria-live="polite">Nobody is looking. Go on.</output>
-    </div>
-    <p class="real"><b>In real life:</b> I built the microservices, Kafka streams and Redis cache behind a planning and analytics platform for finance teams. Java, Spring Boot, Angular, AWS. October 2024 to August 2025.</p>
-    <ul class="nums"><li><b>1M+</b> accounting rows a month</li><li><b>20+ hours</b> of manual reporting saved every week</li><li><b>−70%</b> query time</li></ul>
-  </div>
-  <img class="still" src="assets/stills/counting.webp" width="1100" height="900" loading="lazy" alt="A lime green room where coins drop into five labelled glass columns. The burglar holds a coin, and a stamp reads minus one rupee.">
-</section>
-
-<section class="floor" id="archive" style="--bg:#2bb9da;--ink:#04283a">
-  <div class="panel">
-    <p class="eyebrow"><b>₹50</b> <span class="long">LLMs and retrieval</span><span class="short">LLM search across 1,900+ tables</span></p>
-    <h2>1,900 drawers. No labels.</h2>
-    <p>Nineteen databases, no foreign keys. My query engine finds tables by meaning, follows links nobody wrote down, and writes the SQL.</p>
+    <p class="part">Part three: leading the way. AI Initiative Lead, and SDE-2 since April 2026</p>
+    <p class="eyebrow"><b>10</b> AI query engine. 2025 to now</p>
+    <h2>The Jungle With No Signs</h2>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>19 databases, 1,900+ tables, no foreign keys. Nobody had a map of how it all joins up.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>I built an engine that turns a plain question into SQL. Embeddings find the right tables by meaning, and graph traversal finds the paths between them.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>A model is only as good as the map you hand it.</dd></div>
+    </dl>
+    <p class="gain"><span>The robot gets</span> <b>a voice. Ask it about me</b></p>
     <form class="demo" id="d-ask" autocomplete="off">
-      <label for="ask">Ask about me</label>
+      <label for="ask">Ask the robot</label>
       <div class="field"><input id="ask" name="q" type="text" maxlength="90" placeholder="What does he do with AI?" enterkeyhint="search"><button class="btn">Ask</button></div>
-      <output class="say" aria-live="polite">1,900 drawers, waiting.</output>
+      <output class="say" aria-live="polite">It only knows short facts about me.</output>
       <code class="sql" hidden></code>
       <div class="chips"><button type="button">What’s his best project?</button><button type="button">Kubernetes?</button><button type="button">Is he looking for work?</button></div>
     </form>
-    <p class="real"><b>In real life:</b> I built it to turn plain questions into SQL across 19 databases and 1,900+ tables, with pgvector embeddings and graph traversal. This page has a small word lookup that only knows me.</p>
   </div>
-  <img class="still" src="assets/stills/archive.webp" width="1100" height="900" loading="lazy" alt="A tall blue room walled with hundreds of identical drawers. A few are open and joined by a glowing line.">
+  <img class="still" src="assets/stills/jungle.webp" width="1100" height="900" loading="lazy" alt="A dense paper jungle with nineteen small huts. A glowing trail links four of them.">
 </section>
 
-<section class="floor" id="night" style="--bg:#a99be0;--ink:#20134a">
+<section class="ch" id="camp4" style="--bg:#c9a7eb;--ink:#26103d">
   <div class="panel">
-    <p class="eyebrow"><b>₹100</b> <span class="long">AI agents and developer tools</span><span class="short">AI agents, delivery 25% faster</span></p>
-    <h2>The night shift is all agents.</h2>
-    <p>One finds holes in specs, one writes code and tests, one keeps the docs honest. WinSec checks every push at the gate. Try to get past it.</p>
+    <p class="eyebrow"><b>11</b> Four AI tools for the teams at work. 2025 to now</p>
+    <h2>Camp Four</h2>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>Teams were losing time to reading specs, checking code and keeping documents true.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>So the robot got four friends. FSD Analyser finds the gaps in a spec, WinSec checks code before every push, WDocSense explains a codebase, and WinConvertX turns out checked PDFs.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>A tool nobody opens is worth nothing. These sit inside the editor people already use.</dd></div>
+    </dl>
     <form class="demo" id="d-push" autocomplete="off">
-      <label for="line">Your line of code</label>
+      <label for="line">Get a line of code past WinSec</label>
       <div class="field"><input id="line" name="line" type="text" maxlength="160" spellcheck="false" autocapitalize="off" value='String apiKey = "sk-hunter2";'><button class="btn">Push</button></div>
-      <div class="chips"><button type="button" data-l='String sql = "SELECT * FROM vault WHERE id=" + id;'>Try unsafe SQL</button><button type="button" data-l="return ledger.balanceOf(account);">Try clean code</button></div>
-      <output class="say" aria-live="polite">The gate is open. For now.</output>
+      <div class="chips"><button type="button" data-l='String sql = "SELECT * FROM camps WHERE id=" + id;'>Try unsafe SQL</button><button type="button" data-l="return camp.lanterns();">Try clean code</button></div>
+      <output class="say" aria-live="polite">The real one runs a full security analysis. This one knows ten patterns.</output>
     </form>
-    <p class="real"><b>In real life:</b> I built VS Code extensions and Claude plugins for Winjit’s teams: FSD Analyser, WinSec, WDocSense and WinConvertX. The real WinSec runs a full security analysis. This one knows ten patterns.</p>
     <ul class="nums"><li><b>+25%</b> delivery velocity from AI adoption across the company</li></ul>
+    <p class="gain"><span>The robot gets</span> <b>four friends</b></p>
   </div>
-  <img class="still" src="assets/stills/night.webp" width="1100" height="900" loading="lazy" alt="A lavender office at night. Small robots type, read and stack papers. The gate is down and the burglar’s code is stamped BLOCKED.">
+  <img class="still" src="assets/stills/camp4.webp" width="1100" height="900" loading="lazy" alt="A camp at dusk. Four small robots in different colours work beside four tents around a fire.">
 </section>
 
-<section class="floor" id="engine" style="--bg:#fbb41c;--ink:#2c1a02">
+<section class="ch" id="city" style="--bg:#0b2545;--ink:#eaf3ff">
   <div class="panel">
-    <p class="eyebrow"><b>₹200</b> <span class="long">Cloud and reliability</span><span class="short">Cloud, 15+ live services</span></p>
-    <h2>Break one. Another takes its place.</h2>
-    <p>Fifteen containers keep this building running. Knock one out and a new one is in place before anyone notices.</p>
-    <div class="demo" id="d-engine" role="group" aria-label="Break a container">
-      <div class="chips"><button type="button" class="btn">Knock one out</button></div>
-      <output class="say" aria-live="polite">15 of 15 running.</output>
+    <p class="eyebrow"><b>12</b> Mobile banking. June 2026 to now</p>
+    <h2>The City of 50,000 Lights</h2>
+    <dl class="steps">
+      <div class="hurdle"><dt>The hurdle</dt><dd>A regional bank in 50,000+ pockets, on every kind of phone.</dd></div>
+      <div class="did"><dt>What I did</dt><dd>I lead the full-stack architecture, with React Native in front and Spring Boot behind. Device checks, a liveness check and a model that notices odd behaviour together stop 98% of automated and spoofed fraud.</dd></div>
+      <div class="learned"><dt>What it taught me</dt><dd>You can’t know 50,000 people. You can notice when something isn’t like them.</dd></div>
+    </dl>
+    <div class="demo" id="d-odd" role="group" aria-label="Live anomaly score">
+      <p class="meter"><span>How odd you look to it</span><b id="score">0.40</b><i aria-hidden="true"><i></i></i><small>Odd above 0.62</small></p>
+      <output class="say" aria-live="polite">Moving like a person so far.</output>
+      <p class="fine" id="trained">A real Isolation Forest, trained in this tab on how you move. Nothing is stored or sent.</p>
     </div>
-    <p class="real"><b>In real life:</b> I run Docker, Kubernetes, Jenkins, Nginx and AWS, with Grafana and Loki keeping watch. Winjit gave me its Extra Miler award twice in 2025 for this.</p>
-    <ul class="nums"><li><b>15+</b> services in production</li><li><b>−40%</b> time from commit to live</li><li><b>−35%</b> time to recover</li></ul>
+    <ul class="nums"><li><b>−15%</b> drop-off during sign-up</li><li><b>−40%</b> time from commit to live, across 15+ services</li><li><b>−35%</b> time to recover</li></ul>
+    <p class="gain"><span>The robot gets</span> <b>a sixth sense</b></p>
   </div>
-  <img class="still" src="assets/stills/engine.webp" width="1100" height="900" loading="lazy" alt="A yellow engine room with fifteen bright containers on racks. The burglar turns a big wheel under a stamp that reads REPLACED.">
+  <img class="still" src="assets/stills/city.webp" width="1100" height="900" loading="lazy" alt="A paper city at night with hundreds of lit windows, a harbour and a lighthouse.">
 </section>
 
-<section class="floor" id="evidence" style="--bg:#a9a695;--ink:#1d1c17">
+<section class="ch" id="edge" style="--bg:#f3f5f7;--ink:#1a2238">
   <div class="panel">
-    <p class="eyebrow"><b>₹500</b> Education and wins</p>
-    <h2>Where I learned all this.</h2>
-    <ul class="shelf" id="d-shelf">
-      <li class="big" data-x="4" data-tip="HackAI: 1st of 500+ teams"><b>1st</b><span>of 500+ teams at <em>HackAI</em>, IIT Bombay, 2023</span></li>
-      <li class="big" data-x="3" data-tip="HackRx: top 36 of 4,000+ teams"><b>Top 36</b><span>of 4,000+ teams at <em>HackRx 4.0</em>, 2023</span></li>
-      <li class="big" data-x="5" data-tip="ICPC Asia regional: 153rd"><b>153rd</b><span>at the <em>ICPC Asia</em> Amritapuri regional, 2024</span></li>
-      <li class="big" data-x="8" data-tip="LeetCode: Knight, 1909"><b>1909</b><span>on LeetCode, a <em>Knight</em> with 600+ solved</span></li>
-      <li data-x="7" data-tip="Capture the flag: 1st"><b>2024</b><span><em>Capture the flag</em>, first place</span></li>
-      <li data-x="6" data-tip="Mutating malware"><b>2024</b><span><em>Mutating malware</em> to harden antivirus</span></li>
-      <li data-x="9" data-tip="Two datathons: 3rd in both"><b>2022–23</b><span><em>Two datathons</em>, third place in both</span></li>
-      <li data-x="2" data-tip="Hover Pointer: a gesture mouse"><b>2022</b><span><em>Hover Pointer</em>, a gesture mouse</span></li>
-      <li data-x="1" data-tip="RoboSlayer: an RPG in C"><b>2022</b><span><em>RoboSlayer</em>, an action RPG in C</span></li>
-      <li data-x="0" data-tip="B.Tech from NIT Goa"><b>2020–24</b><span><em>B.Tech, CSE</em>, NIT Goa, GPA 8.93</span></li>
-    </ul>
-  </div>
-  <img class="still" src="assets/stills/evidence.webp" width="1100" height="900" loading="lazy" alt="A grey evidence room below ground. The burglar holds a gold cup overhead, beside a card that reads HackAI: 1st of 500+ teams.">
-</section>
-
-<section class="floor" id="vault" style="--bg:#a81d6d;--ink:#fff0df">
-  <div class="panel">
-    <p class="eyebrow"><b>₹2000</b> Contact</p>
-    <h2>I’ve been expecting you.</h2>
-    <p class="lead">There’s no cash down here. Take the builder instead. I’m open to AI/ML engineer roles: <span class="nb">on-site</span>, hybrid or remote, anywhere in India.</p>
+    <p class="eyebrow"><b>13</b> The part I haven’t walked yet</p>
+    <h2>What should it learn next?</h2>
+    <p class="lead">This is as far as the map goes. I’m open to AI/ML engineer roles: <span class="nb">on-site</span>, hybrid or remote, anywhere in India.</p>
     <p class="row"><a class="btn" data-mail href="resume.html#contact">Email me</a><a class="btn line" href="https://www.linkedin.com/in/aryanshrivastav" rel="me">LinkedIn</a><a class="btn line" href="https://github.com/AryanShr" rel="me">GitHub</a><a class="btn line" href="Aryan_Shrivastav_Resume.pdf" download>Résumé PDF</a></p>
-    <div class="demo report" id="d-report">
-      <h3>Your heist, itemised</h3>
-      <dl></dl>
-      <button type="button" class="btn line">Copy my report</button>
+    <div class="demo" id="d-draw">
+      <p><b>Draw the next bit.</b> <span class="mouse">Move your pointer over the blank paper.</span><span class="touch">Drag a finger over the blank paper.</span> We’ll follow you.</p>
+      <p class="chips"><button type="button">Rub it out</button></p>
     </div>
   </div>
-  <img class="still" src="assets/stills/vault.webp" width="1100" height="900" loading="lazy" alt="A magenta vault. The round door stands open and someone in an armchair waves from inside.">
+  <img class="still" src="assets/stills/edge.webp" width="1100" height="900" loading="lazy" alt="Blank white paper. A pencil has drawn a red dashed path, and trees and huts have grown beside it. The explorer and his robot follow.">
 </section>
+
 </main>
 
 <footer>
-  <p><b>The bank is fictional, and its demos are toys built for this page.</b> The jobs, numbers and awards are real. Client names are left out on purpose.</p>
-  <p>Ten floors, ten Indian notes. The light in every room was worked out ahead of time and packed into the models, so the page needs no 3D library and no framework. Your moves were scored in this tab and never left it.</p>
-  <p><a href="resume.html">Plain résumé</a> <a href="https://github.com/AryanShr/aryanshr.github.io">How it was made</a> <a href="#roof">Back to the roof</a></p>
+  <p><b>The places are made of paper. The projects, jobs, numbers and awards are real.</b> Client names are left out on purpose.</p>
+  <p>Every landscape is a height map cut into sheets. The light was worked out ahead of time and packed into the models, so the page needs no 3D library and no framework. What you type and how you move stays in this tab.</p>
+  <p><a href="resume.html">Plain résumé</a> <a href="https://github.com/AryanShr/aryanshr.github.io">How it was made</a> <a href="#camp">Back to base camp</a></p>
 </footer>
 </body>
 </html>

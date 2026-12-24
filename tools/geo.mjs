@@ -213,7 +213,7 @@ export class Kit {
   print(str, x, w, size, c, o = {}) {
     const b = this.M.length, f = FONTS[o.font ?? 'yatra'], tw = f.getAdvanceWidth(str, size), path = new THREE.ShapePath();
     for (const q of f.getPath(str, 0, 0, size).commands) { if (q.type === 'M') path.moveTo(q.x, -q.y); else if (q.type === 'L') path.lineTo(q.x, -q.y); else if (q.type === 'Q') path.quadraticCurveTo(q.x1, -q.y1, q.x, -q.y); else if (q.type === 'C') path.bezierCurveTo(q.x1, -q.y1, q.x2, -q.y2, q.x, -q.y); }
-    this.add(new THREE.ShapeGeometry(path.toShapes(false), 5), c, { tess: 0, ghost: true, m: this.tr(x - tw / 2, 0.006, -w, { rx: -Math.PI / 2 }) }); for (let i = b; i < this.M.length; i++) this.M[i] = 5; return this;
+    this.add(new THREE.ShapeGeometry(path.toShapes(false), 5), c, { tess: 0, ghost: true, m: this.tr(o.left ? x : x - tw / 2, 0.006, -w, { rx: -Math.PI / 2 }) }); for (let i = b; i < this.M.length; i++) this.M[i] = 5; return this;
   }
   flatRect(x, w, a, b, c) { const n = this.M.length; this.raw([x - a / 2, 0.006, -w + b / 2, x + a / 2, 0.006, -w + b / 2, x + a / 2, 0.006, -w - b / 2, x - a / 2, 0.006, -w - b / 2], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 2, 0, 2, 3], c, { ghost: true }); for (let i = n; i < this.M.length; i++) this.M[i] = 5; return this; }
   // flat grid: origin o, edges u and v (arrays), cell size step; skip(u,v) in metres

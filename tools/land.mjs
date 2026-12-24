@@ -66,7 +66,7 @@ export function land(k, o) {
 }
 // dashes along a walk, laid on whatever layer is under them; also keeps the walk for the site
 export function trail(k, line, c = '#f0442b') {
-  const ld = k.land, P = [], N = [], I = [], w = 0.05, ys = line.map((p) => ld.y(p[0], p[1])); k.trail = line.filter((_, i) => i % 3 === 0 || i === line.length - 1).map((p) => [+p[0].toFixed(3), +ld.y(p[0], p[1]).toFixed(3), +(-p[1]).toFixed(3)]);
+  const ld = k.land, H = (x, z) => Math.max(ld.y(x, z), ld.deck?.(x, z) ?? 0), P = [], N = [], I = [], w = 0.05, ys = line.map((p) => H(p[0], p[1])); k.trail = line.filter((_, i) => i % 3 === 0 || i === line.length - 1).map((p) => [+p[0].toFixed(3), +H(p[0], p[1]).toFixed(3), +(-p[1]).toFixed(3)]);
   for (let i = 1; i + 4 < line.length; i += 6) { if (new Set(ys.slice(i - 1, i + 6)).size > 1) continue; for (let j = 0; j < 3; j++) { const a = line[i + j], b = line[i + j + 1], dx = b[0] - a[0], dw = b[1] - a[1], q = Math.hypot(dx, dw) || 1, ox = (-dw / q) * w, ow = (dx / q) * w, y = ys[i] + 0.012, s = P.length / 3; P.push(a[0] - ox, y, -(a[1] - ow), b[0] - ox, y, -(b[1] - ow), b[0] + ox, y, -(b[1] + ow), a[0] + ox, y, -(a[1] + ow)); for (let z = 0; z < 4; z++) N.push(0, 1, 0); I.push(s, s + 1, s + 2, s, s + 2, s + 3); } }
   const b = k.M.length; k.raw(P, N, I, c, { ghost: true }); for (let i = b; i < k.M.length; i++) k.M[i] = TRAIL;
 }

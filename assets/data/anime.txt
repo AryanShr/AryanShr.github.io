@@ -1,0 +1,2401 @@
+Action	Comedy	Fantasy	Drama	Shounen	Adventure	School	Romance	Sci-Fi	Supernatural	Mystery	Seinen	Slice of Life	Adult Cast	Historical	Military	Super Power	Psychological	Mecha	Mythology	Sports	Shoujo	Award Winning	Isekai	Gore	Horror	Parody	Music	Suspense	Iyashikei	Gag Humor	CGDCT	Space	Detective	Team Sports	Workplace	Survival	Love Polygon	Vampire	Mahou Shoujo	Martial Arts	Samurai	Reincarnation	Time Travel	Kids	Josei	Otaku Culture	Anthropomorphic	Video Game	Strategy Game	Organized Crime	Romantic Subtext	Boys Love	Childcare	Girls Love	Gourmet	Performing Arts	Idols (Female)	High Stakes Game	Avant Garde	Visual Arts	Combat Sports	Racing	Showbiz	Delinquents	Medical	Pets	Idols (Male)	Educational
+Shingeki no Kyojin	ADEPWYck	8.54	108
+Death Note	EJRch	8.62	76
+Fullmetal Alchemist: Brotherhood	ACDEFP	9.10	1
+One Punch Man	ABLNQa	8.50	125
+Sword Art Online	ACFHlw	7.20	3053
+Boku no Hero Academia	AEGQ	7.89	743
+Kimetsu no Yaiba	ACEOW	8.51	123
+Naruto	ACEFo	7.98	614
+Tokyo Ghoul	ACLRYZ	7.79	945
+Hunter x Hunter (2011)	ACEF	9.04	10
+Kimi no Na wa.	DJWz	8.85	28
+Shingeki no Kyojin Season 2	ADEPYck	8.50	126
+Steins;Gate	DIRcr	9.07	3
+Boku no Hero Academia 2nd Season	AEGQ	8.11	445
+Naruto: Shippuuden	ACEFo	8.26	280
+Jujutsu Kaisen	ACEGW	8.64	69
+Shingeki no Kyojin Season 3	ADEPYk	8.62	80
+Koe no Katachi	DEWz	8.94	18
+One Piece	ACEF	8.69	56
+Code Geass: Hangyaku no Lelouch	ADGIPQSW	8.70	50
+Toradora!	DGHl	8.08	480
+Shigatsu wa Kimi no Uso	DEGHb	8.65	67
+Shingeki no Kyojin Season 3 Part 2	ADEPYk	9.06	4
+Re:Zero kara Hajimeru Isekai Seikatsu	CDRXcr	8.24	304
+Boku no Hero Academia 3rd Season	AEGQ	8.04	529
+Noragami	ACET	7.95	653
+Angel Beats!	DGJ	8.06	509
+Akame ga Kill!	ACEQY	7.47	1790
+Boku dake ga Inai Machi	JKLRcr	8.31	239
+Nanatsu no Taizai	ACEF	7.67	1194
+Mob Psycho 100	ABJQ	8.49	130
+Mirai Nikki (TV)	AEJRYck6	7.42	1990
+Ansatsu Kyoushitsu	ABEG	8.09	469
+Sword Art Online II	ACFHlw	6.70	5338
+Haikyuu!!	EGUi	8.44	152
+Yakusoku no Neverland	CEIKRck	8.51	122
+Kono Subarashii Sekai ni Shukufuku wo!	BCFXaq	8.11	440
+Ao no Exorcist	ACEGT	7.50	1696
+Bleach	ACEF	7.91	707
+Shingeki no Kyojin: The Final Season	ADEPYk	8.80	33
+Kiseijuu: Sei no Kakuritsu	AILRYZ	8.34	210
+Cowboy Bebop	AINWg	8.75	40
+Sen to Chihiro no Kamikakushi	FJTW	8.78	35
+Neon Genesis Evangelion	ADIRSWc7	8.35	209
+Tokyo Ghoul √A	ACLRYZ	7.02	3900
+Code Geass: Hangyaku no Lelouch R2	ADIPQSW	8.91	20
+Death Parade	DJNRc6	8.15	400
+Fairy Tail	ACEF	7.57	1476
+Violet Evergarden	CD	8.67	58
+Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai	DGHJ	8.25	294
+Boku no Hero Academia 4th Season	AEGQ	7.91	708
+Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen	BGLRz	8.41	173
+Dr. Stone	BEFIkr	8.29	256
+Another	GJKYZ	7.48	1780
+One Punch Man 2nd Season	ABLNQa	7.50	1716
+JoJo no Kimyou na Bouken (TV)	AEFJm	7.90	739
+Psycho-Pass	AINRch	8.34	211
+Soul Eater	ABCEG	7.84	839
+Darling in the FranXX	ADHIS	7.21	2982
+Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.	DJ	8.31	238
+Tengen Toppa Gurren Lagann	AFISW	8.63	74
+Black Clover	ABCE	8.14	416
+Charlotte	DGQ	7.75	1022
+Overlord	ACFX	7.92	702
+Hataraku Maou-sama!	BCTjz	7.75	1027
+Tate no Yuusha no Nariagari	ACDFX	7.98	607
+Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka	ACF	7.55	1548
+Elfen Lied	ADHJLRYZ	7.48	1783
+Fate/Zero	ACJ	8.28	261
+Kono Subarashii Sekai ni Shukufuku wo! 2	BCFXaq	8.27	276
+Mob Psycho 100 II	ABJQ	8.80	32
+Fullmetal Alchemist	ACDEFPW	8.11	451
+Kakegurui	DEGKRx6	7.25	2785
+Noragami Aragoto	ACET	8.16	394
+Kimetsu no Yaiba Movie: Mugen Ressha-hen	ACEO	8.62	77
+Clannad	DGHJ	8.00	582
+Yahari Ore no Seishun Love Comedy wa Machigatteiru.	BGHl	8.01	572
+Durarara!!	AJK	8.11	450
+Haikyuu!! Second Season	EGUi	8.63	71
+Ansatsu Kyoushitsu 2nd Season	ABEG	8.49	132
+Bakemonogatari	HJKm	8.33	215
+Vinland Saga	ADFLOY	8.74	42
+Tensei shitara Slime Datta Ken	ABCFXq	8.14	414
+Spy x Family	ABEW1	8.63	73
+Hyouka	GKM	8.08	493
+Chuunibyou demo Koi ga Shitai!	BGH	7.71	1106
+Bungou Stray Dogs	AJKLNQy	7.82	880
+Made in Abyss	CDFIKYk	8.66	61
+Owari no Seraph	ADEJPm	7.49	1728
+Kaguya-sama wa Kokurasetai? Tensai-tachi no Renai Zunousen	BGLRz	8.64	70
+Chainsaw Man	ACEY	8.60	84
+Howl no Ugoku Shiro	CDFHW	8.66	64
+Enen no Shouboutai	AEJ	7.71	1111
+Mahou Shoujo Madoka★Magica	DRWcn	8.36	199
+Horimiya	EGH	8.20	348
+Kimetsu no Yaiba: Yuukaku-hen	ACEO	8.80	31
+Sakura-sou no Pet na Kanojo	DGH8	8.09	466
+Kaichou wa Maid-sama!	BGHV	8.01	570
+Deadman Wonderland	AEIJYZk6	7.15	3308
+Mononoke Hime	ACFW	8.67	60
+Samurai Champloo	ABFOp	8.51	124
+Kobayashi-san Chi no Maid Dragon	CM	7.97	615
+Guilty Crown	ADIQSz	7.42	2010
+Dragon Ball Z	ABCEFQo	8.16	390
+Kuroko no Basket	EGUi	8.06	504
+Clannad: After Story	DHJ	8.93	19
+Tokyo Revengers	ADEJr$	8.00	592
+Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e	DGR	7.86	798
+JoJo no Kimyou na Bouken Part 3: Stardust Crusaders	AEFJ	8.10	455
+Dororo	AEFJOTp	8.24	302
+Haikyuu!! Karasuno Koukou vs. Shiratorizawa Gakuen Koukou	EGUi	8.78	36
+Kuroshitsuji	ABEJKOT	7.67	1191
+Kyoukai no Kanata	ACG	7.73	1052
+Shingeki no Kyojin: The Final Season Part 2	ADEPYk	8.77	38
+Tokyo Ghoul:re	ACLRYZ	6.37	7006
+Zankyou no Terror	KRc	8.10	458
+Boku no Hero Academia 5th Season	AEGQ	7.39	2116
+Log Horizon	ACFNw	7.93	678
+Devilman: Crybaby	AEJTYZ7	7.76	996
+Nanatsu no Taizai: Imashime no Fukkatsu	ACEF	7.59	1407
+Fate/Zero 2nd Season	ACJ	8.55	102
+JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai	AEFJ	8.50	128
+Goblin Slayer	ACFY	7.42	2009
+JoJo no Kimyou na Bouken Part 3: Stardust Crusaders 2nd Season	AEFJ	8.44	153
+Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season	CDRXcr	8.34	212
+Tonari no Kaibutsu-kun	BGHV	7.48	1758
+Saiki Kusuo no Ψ-nan	BEGJQe	8.42	164
+Fate/stay night: Unlimited Blade Works	ACJ	8.19	354
+Gintama	ABEIOaep	8.94	17
+Mahouka Koukou no Rettousei	ACGHI	7.41	2050
+Yahari Ore no Seishun Love Comedy wa Machigatteiru. Zoku	BGHl	8.21	336
+K-On!	BGbf	7.85	827
+Magi: The Labyrinth of Magic	ACEF	8.02	556
+Tonari no Totoro	FJW	8.25	297
+Monster	DKLNRc	8.87	26
+Sword Art Online: Alicization	ACFw	7.56	1526
+Golden Time	BHl	7.74	1036
+ReLIFE	DGH	7.97	621
+Dragon Ball	ABCEFQo	7.96	639
+Overlord II	ACFX	7.76	986
+Black Lagoon	ALNy	8.03	543
+JoJo no Kimyou na Bouken Part 5: Ougon no Kaze	AEFJy	8.58	89
+Dr. Stone: Stone Wars	BEFIkr	8.17	384
+Fairy Tail (2014)	ACEF	7.65	1248
+Sono Bisque Doll wa Koi wo Suru	GHLu	8.24	307
+Tenki no Ko	CDHW	8.29	251
+Wotaku ni Koi wa Muzukashii	HNju	7.94	670
+Kanojo, Okarishimasu	BEH	7.07	3683
+Darker than Black: Kuro no Keiyakusha	AIKQ	8.06	511
+Fate/stay night	ACHJ	7.28	2642
+Byousoku 5 Centimeter	DH	7.58	1433
+Danganronpa: Kibou no Gakuen to Zetsubou no Koukousei The Animation	GKRZk6	7.21	2981
+Plastic Memories	DHI	7.91	705
+Gekkan Shoujo Nozaki-kun	BGHu	7.84	844
+Kimi no Suizou wo Tabetai	DGH	8.56	98
+Suzumiya Haruhi no Yuuutsu	BGIKW	7.83	871
+Kimi ni Todoke	DGHV	8.00	580
+Hellsing Ultimate	AJLNPYZm	8.35	207
+Ao Haru Ride	GHV	7.64	1272
+Baccano!	ABJKOy	8.37	193
+Neon Genesis Evangelion: The End of Evangelion	DIRS7	8.55	99
+Haikyuu!! To the Top	EGUi	8.36	204
+Mahoutsukai no Yome	CDEHT	8.06	506
+Tensei shitara Slime Datta Ken 2nd Season	ABCFXq	8.39	185
+Kami no Tou	ACDFK	7.56	1502
+Youjo Senki	ACPXq	7.96	632
+The God of High School	ACQo	7.07	3685
+Nichijou	BEGe	8.46	142
+Overlord III	ACFX	7.92	703
+Yuri!!! on Ice	UW4	7.90	724
+Kekkai Sensen	ABCEQm	7.60	1374
+Btooom!	AILRk6	7.29	2546
+No Game No Life: Zero	CDHX	8.20	339
+Steins;Gate 0	DIcr	8.53	112
+Boruto: Naruto Next Generations	ACEFo	6.07	8528
+Kotonoha no Niwa	DHW8	7.89	757
+Fate/stay night: Unlimited Blade Works 2nd Season	ACJ	8.32	227
+Kuroko no Basket 2nd Season	EGUi	8.22	319
+Magi: The Kingdom of Magic	ACEF	8.22	320
+Akatsuki no Yona	ACFHV	8.03	542
+Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2	CDRXcr	8.45	149
+Kaguya-sama wa Kokurasetai: Ultra Romantic	BGHL	9.05	7
+Fumetsu no Anata e	DEFJ	8.36	203
+Kokoro Connect	DGHJl	7.75	1009
+Beastars	DEGMRv	7.84	840
+Banana Fish	ADFRVcy$	8.49	133
+Komi-san wa, Comyushou desu.	BEGz	7.93	677
+Akira	AFIJLPYZ	8.16	387
+Bungou Stray Dogs 2nd Season	AJKLNQy	8.19	352
+Mushishi	FJKLMNOd	8.66	62
+Danshi Koukousei no Nichijou	BGe	8.24	300
+Hotarubi no Mori e	DHJVW	8.29	258
+Orange	DGHIVlr	7.62	1339
+Toaru Majutsu no Index	ACIQ	7.36	2219
+Great Teacher Onizuka	BEGj$	8.69	54
+Ookami to Koushinryou	CFHN	8.22	326
+Dragon Ball Super	ABCEFQo	7.43	1958
+FLCL	ABIRSa7	8.03	547
+Ookami Kodomo no Ame to Yuki	CMW1	8.58	91
+Koutetsujou no Kabaneri	ACDOYZk	7.27	2665
+Higurashi no Naku Koro ni	JKRYZc	7.89	748
+Free!	GU	7.33	2395
+Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka II	ACF	7.23	2855
+Gate: Jieitai Kanochi nite, Kaku Tatakaeri	ACFPX	7.69	1171
+Fruits Basket 1st Season	DGHJVl	8.22	316
+Toki wo Kakeru Shoujo	DGHIWr	8.12	436
+InuYasha	ACEFHOTr	7.86	793
+Shinsekai yori	CDIKRZ	8.29	249
+Owari no Seraph: Nagoya Kessen-hen	ADEJPm	7.62	1340
+Haikyuu!! To the Top Part 2	EGUi	8.54	104
+Spy x Family Part 2	ABE1	8.32	232
+Ijiranaide, Nagatoro-san	BGz	7.31	2481
+K	AJKQ	7.44	1908
+Sakamoto desu ga?	BGLe	7.55	1538
+Kakegurui××	DEGKRx6	7.20	3022
+Maou Gakuin no Futekigousha: Shijou Saikyou no Maou no Shiso, Tensei shite Shison-tachi no Gakkou e Kayou	ACGTq	7.38	2153
+Grand Blue	BLN	8.43	155
+Ao no Exorcist: Kyoto Fujouou-hen	ACEGT	7.35	2252
+Kuroko no Basket 3rd Season	EGUi	8.30	245
+Trigun	AEFIN	8.22	317
+Kono Subarashii Sekai ni Shukufuku wo! Movie: Kurenai Densetsu	BCFXaq	8.45	147
+Serial Experiments Lain	DIJKRW7	8.08	486
+Chuunibyou demo Koi ga Shitai! Ren	BGH	7.55	1546
+Sword Art Online: Alicization - War of Underworld	ACFw	7.58	1424
+Boku no Hero Academia the Movie 1: Futari no Hero	AEQ	7.56	1485
+Kiznaiver	DHI	7.38	2149
+Enen no Shouboutai: Ni no Shou	AEJ	7.81	901
+Wonder Egg Priority	CDR	7.64	1283
+NHK ni Youkoso!	BDHRu	8.31	236
+Hai to Gensou no Grimgar	ACDFX	7.65	1250
+Accel World	AGHIw	7.23	2845
+Sword Art Online Movie: Ordinal Scale	ACFw	7.56	1525
+Tsurezure Children	BEGH	7.57	1451
+Jujutsu Kaisen 0 Movie	ACEG	8.48	135
+Hellsing	AJLNYZm	7.49	1750
+Rokudenashi Majutsu Koushi to Akashic Records	ACG	7.14	3360
+Nanatsu no Taizai: Seisen no Shirushi	ACEF	6.98	4058
+91 Days	ADOy	7.83	851
+Tonikaku Kawaii	BEH	7.90	721
+Yahari Ore no Seishun Love Comedy wa Machigatteiru. Kan	BGHl	8.36	201
+86	ADIPS	8.28	260
+Tensei shitara Slime Datta Ken 2nd Season Part 2	ABCFXq	8.33	223
+D.Gray-man	ACEFQT	8.02	563
+Ore no Imouto ga Konnani Kawaii Wake ga Nai	Bu	6.97	4092
+Blood Lad	ABCLTm$	7.26	2709
+K-On!!	BGWbf	8.17	386
+Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai	DGHJ	8.60	86
+Kuzu no Honkai	DGHLl	7.14	3348
+Yuu☆Yuu☆Hakusho	ACET	8.46	143
+3-gatsu no Lion	DLMdx1	8.38	189
+Claymore	ACEFY	7.74	1032
+Perfect Blue	DNRZ7#	8.54	107
+Monogatari Series: Second Season	BHJKm	8.77	37
+Ore Monogatari!!	BHV	7.91	704
+Akagami no Shirayuki-hime	CDHV	7.76	992
+Barakamon	Md18	8.38	190
+Blend S	Bjuz	7.28	2634
+Hotaru no Haka	DO	8.51	121
+Amagi Brilliant Park	BCj	7.47	1791
+Suki tte Ii na yo.	DGHV	7.42	2001
+Psycho-Pass 2	AINRch	7.40	2071
+Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui!	BGu	7.00	3971
+Lucky☆Star	BGefu	7.74	1047
+Hataraku Saibou	BEv%)	7.56	1495
+Kamisama Hajimemashita	BCHTV	8.09	475
+Baka to Test to Shoukanjuu	BGHl	7.52	1648
+Ergo Proxy	IKR	7.90	735
+Kimetsu no Yaiba: Mugen Ressha-hen	ACEO	8.39	181
+Nana	DHNVbl	8.54	106
+Little Witch Academia (TV)	BCFG	7.81	890
+Inuyashiki	ADILRY	7.64	1281
+Rokka no Yuusha	ACFK	7.28	2620
+Great Pretender	AFKN	8.23	313
+Pokemon	ABCFs	7.37	2181
+Dragon Ball GT	ABCEFQo	6.48	6465
+Kenpuu Denki Berserk	ACDFLPYZ	8.56	97
+Bakuman.	BDEHu	8.19	351
+Koukaku Kidoutai	AIKLNRSWch	8.27	277
+Saiki Kusuo no Ψ-nan 2	BEGJQe	8.42	165
+Log Horizon 2nd Season	ACFNw	7.57	1457
+Gintama°	ABEIOaep	9.06	6
+Sword Art Online Alternative: Gun Gale Online	APw	7.00	3988
+Suzumiya Haruhi no Shoushitsu	GIJKW	8.61	81
+Toaru Kagaku no Railgun	ACIQ	7.67	1219
+Vampire Knight	DHJKVlm	6.88	4455
+Nagi no Asu kara	CDHl	7.98	613
+Zetsuen no Tempest	ACDEKR	7.91	720
+Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni Shinchou Sugiru	ABCFXa	7.49	1735
+Shiki	EJKRYZcm	7.73	1058
+Beelzebub	ABEGJT1$	7.86	792
+Bungou Stray Dogs 3rd Season	AJKLNQy	8.22	315
+The Last: Naruto the Movie	ACEFH	7.79	944
+Steins;Gate Movie: Fuka Ryouiki no Déjà vu	DI	8.45	150
+Sword Art Online: Alicization - War of Underworld 2nd Season	ACFw	7.48	1775
+Ousama Ranking	CF	8.55	100
+Hige wo Soru. Soshite Joshikousei wo Hirou.	DH	7.29	2556
+Ajin	AJKLYZ	7.40	2076
+Mondaiji-tachi ga Isekai kara Kuru Sou desu yo?	ABCX	7.45	1870
+Karakai Jouzu no Takagi-san	BEGdz	7.70	1154
+Cyberpunk: Edgerunners	AIRY	8.61	82
+Lovely★Complex	BGHV	8.03	539
+Hunter x Hunter	ACEF	8.41	171
+Mob Psycho 100 III	ABJQ	8.73	43
+Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka III	ACF	7.46	1846
+Gangsta.	ADLNy	7.41	2027
+Jibaku Shounen Hanako-kun	EGJT	7.84	848
+Higashi no Eden	HIKWc	7.76	1001
+Kenja no Mago	ABCHXq	6.62	5711
+Kuroshitsuji II	ABEJOT	7.15	3287
+Majo no Takkyuubin	BCDFW	8.22	322
+Katanagatari	AFHOo	8.31	242
+Katekyo Hitman Reborn!	ABEQy	8.13	426
+Hajime no Ippo	EU9	8.76	39
+Drifters	ABCFLNOXp	7.90	734
+Violet Evergarden Movie	CDW	8.90	22
+Gake no Ue no Ponyo	CFW	7.92	689
+Evangelion: 1.0 You Are (Not) Alone	ADIRSW	8.00	584
+Boku no Hero Academia the Movie 2: Heroes:Rising	AEQ	7.98	602
+Blue Lock	EUi	8.36	202
+Given	DGHb0	8.33	216
+God Eater	ACIP	7.20	3015
+Gate: Jieitai Kanochi nite, Kaku Tatakaeri Part 2	ACFPX	7.72	1098
+Boku no Hero Academia 6th Season	AEGQ	8.37	194
+Gosick	DHKO	8.05	528
+Shakugan no Shana	ACDGHn	7.46	1834
+Fruits Basket	DGHJVl	7.68	1178
+Darwin's Game	AEIKQk6	7.23	2851
+Gintama'	ABEIOaep	9.04	8
+Natsume Yuujinchou	DJMTVd	8.31	235
+SK∞	U!	8.03	540
+Kobayashi-san Chi no Maid Dragon S	CM	8.31	234
+Tsuki ga Kirei	GH	8.06	519
+Evangelion: 2.0 You Can (Not) Advance	ADIRS	8.31	240
+Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season	DGRc	8.14	415
+Paprika	CIKNRWZc7	8.04	537
+Summer Wars	BIW	8.03	541
+Kizumonogatari I: Tekketsu-hen	AJKm	8.37	195
+Dorohedoro	ABCLYZ	8.06	514
+Yofukashi no Uta	EHJm	8.01	573
+Aldnoah.Zero	AIPS	7.39	2113
+Itai no wa Iya nanode Bougyoryoku ni Kyokufuri Shitai to Omoimasu.	ABCFw	7.55	1559
+Black Lagoon: The Second Barrage	ALNy	8.17	380
+Sousei no Onmyouji	ACEH	7.30	2516
+Vivy: Fluorite Eye's Song	AIbcr	8.41	168
+Inu x Boku SS	BEHJT	7.39	2128
+Megalo Box	IU9	7.88	763
+Shingeki no Kyojin: Kuinaki Sentaku	A	8.41	170
+Hinamatsuri (TV)	BJLy1	8.14	421
+Full Metal Panic!	ABIPS	7.61	1358
+Kimetsu no Yaiba: Katanakaji no Sato-hen	ACEO	8.64	68
+Vanitas no Karte	ACEKOm	7.91	717
+Usagi Drop	Mdt1	8.36	200
+Seitokai Yakuindomo	BEGe	7.56	1522
+Fairy Tail: Final Series	ACEF	7.57	1477
+Re:Creators	ACISX	7.55	1536
+Sora yori mo Tooi Basho	BDFf	8.53	111
+Rurouni Kenshin: Meiji Kenkaku Romantan	ABEFHOp	8.29	248
+Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru	ACDHKXq	7.36	2235
+Ookami to Koushinryou II	CFHN	8.32	230
+Takt Op. Destiny	ACIb	7.15	3272
+Tokyo Ravens	AGHJ	7.43	1972
+Kawaii dake ja Nai Shikimori-san	BGH	6.92	4327
+Zombieland Saga	BJWab5	7.51	1676
+Durarara!!x2 Shou	AJK	7.98	604
+Fruits Basket 2nd Season	DGHJV	8.55	103
+Maoyuu Maou Yuusha	CFHT	7.24	2806
+Higurashi no Naku Koro ni Kai	JKRYc	8.18	375
+Magi: Sinbad no Bouken (TV)	ACEF	7.85	809
+Owarimonogatari	BJKm	8.45	148
+Yuru Camp△	Mdf	8.27	270
+Tenkuu no Shiro Laputa	CFHIW	8.26	283
+Fate/Apocrypha	ACJ	7.19	3095
+Kage no Jitsuryokusha ni Naritakute!	ABCXq	8.34	214
+Overlord IV	ACFX	8.09	464
+Ookami Shoujo to Kuro Ouji	BGHV	7.04	3798
+Mieruko-chan	BGJZ	7.42	1989
+Kimi ni Todoke 2nd Season	DGHV	7.98	610
+Asobi Asobase	BGLe	8.19	350
+Net-juu no Susume	BHNw	7.55	1532
+Uzaki-chan wa Asobitai!	BNz	7.00	3968
+Mairimashita! Iruma-kun	BCEGTX	7.75	1012
+Toaru Majutsu no Index II	ACIQ	7.53	1618
+Boruto: Naruto the Movie	ACEFo	7.40	2078
+JoJo no Kimyou na Bouken Part 6: Stone Ocean	AEFJ	8.19	356
+Kaze no Stigma	AHJ	7.18	3119
+Tanaka-kun wa Itsumo Kedaruge	GMd	7.84	830
+"Oshi no Ko"	DJLq#	9.03	11
+Chihayafuru	DGUltx	8.19	353
+Gabriel DropOut	BEGJTf	7.45	1885
+Shingeki no Kyojin OVA	ADEYk	7.87	784
+Kyokou Suiri	EHJKNT	6.91	4346
+Kizumonogatari III: Reiketsu-hen	AJKm	8.79	34
+Hibike! Euphonium	DGb4	8.00	587
+Love Live! School Idol Project	GMb5	7.41	2047
+Gakkougurashi!	GKMRZck	7.62	1324
+Bleach: Sennen Kessen-hen	ACEF	9.07	2
+Mekakucity Actors	IJQ	7.03	3842
+Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka Gaiden: Sword Oratoria	ACF	7.06	3727
+Houseki no Kuni	ACDKLv	8.39	183
+Shirobako	BDNWju	8.28	266
+Fate/stay night Movie: Heaven's Feel - I. Presage Flower	ACJ	8.18	373
+Summertime Render	EJKcr	8.52	118
+Yojouhan Shinwa Taikei	BHKRWr	8.57	96
+Komi-san wa, Comyushou desu. 2nd Season	BEGz	8.08	482
+Fruits Basket: The Final	DHJV	9.00	14
+Koukyoushihen Eureka Seven	DFHIS	8.06	503
+86 Part 2	ADIPS	8.71	48
+Ore no Imouto ga Konnani Kawaii Wake ga Nai.	BHu	6.93	4281
+Kizumonogatari II: Nekketsu-hen	AJKm	8.58	90
+Blue Period	DGL8	7.82	879
+Steins;Gate: Oukoubakko no Poriomania	BIr	8.29	250
+Working!!	BLjz	7.65	1252
+No.6	ADIK	7.56	1517
+Pandora Hearts	CEFK	7.66	1228
+Evangelion: 3.0 You Can (Not) Redo	ADIRSW	7.64	1276
+Cardcaptor Sakura	BCDFGHVn	8.16	388
+Shingeki no Kyojin: The Final Season - Kanketsu-hen	ADEPYck	9.06	5
+Made in Abyss Movie 3: Fukaki Tamashii no Reimei	CDFIKYk	8.63	72
+New Game!	Bfju	7.57	1458
+Kekkai Sensen & Beyond	ABCEQm	7.79	926
+Hanamonogatari	BJK	7.93	685
+Lycoris Recoil	A	8.20	338
+Beastars 2nd Season	DEGRv	7.81	899
+Non Non Biyori	GLMdf	7.94	659
+Kara no Kyoukai Movie 1: Fukan Fuukei	AJKc	7.58	1443
+Bocchi the Rock!	Bbf	8.87	27
+Bakemono no Ko	CFXv	8.25	286
+Tamako Market	Md	7.39	2097
+Fugou Keiji: Balance:Unlimited	KNh	7.53	1607
+Free! Eternal Summer	GU	7.62	1320
+Demi-chan wa Kataritai	BCGLTm	7.54	1594
+Darker than Black: Ryuusei no Gemini	AIKQ	7.44	1898
+Akudama Drive	AINY	7.60	1386
+Sayonara no Asa ni Yakusoku no Hana wo Kazarou	CD	8.40	179
+Vinland Saga Season 2	ADFLOY	8.70	53
+World Trigger	AEI	7.58	1446
+Koi to Uso	DGHl	6.50	6352
+Shingeki no Bahamut: Genesis	ACFT	7.62	1344
+Kumo desu ga, Nani ka?	ABCFKXq	7.45	1867
+Nakitai Watashi wa Neko wo Kaburu	BDGHJW	7.34	2309
+Mousou Dairinin	DJKRch7	7.67	1193
+Tasogare Otome x Amnesia	EGHJKZ	7.83	861
+Digimon Adventure	ABCFXs	7.77	967
+Violet Evergarden Gaiden: Eien to Jidou Shuki Ningyou	CD	8.41	167
+Kuroshitsuji: Book of Circus	ABEJKOT	8.07	501
+Odd Taxi	KWv	8.69	55
+Koukaku Kidoutai: Stand Alone Complex	AILNPSWh	8.42	162
+Kono Subarashii Sekai ni Shukufuku wo! Kono Subarashii Choker ni Shukufuku wo!	BCXaq	7.84	836
+Yuukoku no Moriarty	EKNORc	8.16	398
+Durarara!!x2 Ten	AJK	7.97	625
+Mikakunin de Shinkoukei	BGHJ	7.38	2154
+3-gatsu no Lion 2nd Season	DLdx1	8.94	16
+Jigokuraku	ACEFOY	8.32	228
+Kamisama Hajimemashita◎	BCHTV	8.21	332
+D-Frag!	BGLx	7.51	1688
+Yu☆Gi☆Oh! Duel Monsters	ACEFx	7.48	1760
+Shuumatsu Nani Shitemasu ka? Isogashii desu ka? Sukutte Moratte Ii desu ka?	CDHI	7.67	1199
+Baki	EUY9	7.30	2518
+Rainbow: Nisha Rokubou no Shichinin	DLOc$	8.48	136
+Owarimonogatari 2nd Season	BJKm	8.88	25
+Made in Abyss: Retsujitsu no Ougonkyou	CDFIKYk	8.67	59
+Josee to Tora to Sakana-tachi	DH8	8.41	172
+Ano Natsu de Matteru	DHIl	7.42	2002
+Kanojo, Okarishimasu 2nd Season	BEH	6.85	4645
+Toaru Kagaku no Railgun S	ACIQ	8.02	554
+Ping Pong the Animation	DLUW	8.62	79
+Bokura wa Minna Kawai-sou	GLMz	7.67	1204
+Isekai Quartet	BCXa	7.39	2129
+Dragon Ball Kai	ABCEFQo	7.72	1096
+Dragon Ball Super: Broly	ACEFQo	8.16	389
+ReLIFE: Kanketsu-hen	DGH	8.20	342
+Majo no Tabitabi	CF	7.55	1529
+Sakamichi no Apollon	DGHOblt	8.31	237
+Tamako Love Story	HMW	7.92	691
+Blood+	ADJKPYZm	7.62	1315
+Hidan no Aria	ABGH	6.80	4843
+Platinum End	DEJRTck	6.06	8574
+Durarara!!x2 Ketsu	AJK	8.06	516
+Bishoujo Senshi Sailor Moon	CHTVn	7.72	1094
+Arslan Senki (TV)	ACDEFOP	7.66	1235
+Baka to Test to Shoukanjuu Ni!	BGHQl	7.68	1173
+Tsuki ga Michibiku Isekai Douchuu	ABCFX	7.71	1123
+Fate/stay night Movie: Heaven's Feel - II. Lost Butterfly	ACJ	8.50	127
+Mahou Shoujo Madoka★Magica Movie 3: Hangyaku no Monogatari	DKRWcn	8.47	137
+Cowboy Bebop: Tengoku no Tobira	AINg	8.38	191
+Afro Samurai	AFYp	7.36	2238
+Vampire Knight Guilty	DHJKVlm	7.10	3562
+Golden Kamuy	AFLNOP	7.87	789
+Redline	AIN!	8.28	265
+Special A	BGHV	7.51	1685
+Quanzhi Gaoshou	Aw	7.89	760
+Kaze no Tani no Nausicaä	CFW	8.36	198
+Shaman King	ABEFJQ	7.75	1017
+Initial D First Stage	ADL!	8.33	217
+Kishuku Gakkou no Juliet	ABEGH	7.45	1866
+Kono Subarashii Sekai ni Shukufuku wo! 2: Kono Subarashii Geijutsu ni Shukufuku wo!	BCFXaq	8.03	538
+Kemono Jihen	AEJKT	7.39	2105
+Sentouin, Hakenshimasu!	ABCIX	7.16	3237
+Slime Taoshite 300-nen, Shiranai Uchi ni Level Max ni Nattemashita	BCXfq	6.94	4229
+Gantz	ADILRYZk	6.99	4024
+Jigoku Shoujo	JKRZ	7.61	1365
+Haiyore! Nyaruko-san	BIa	6.99	4027
+Jormungand	AFLy	7.80	914
+Mirai Nikki: Redial	EJR	7.30	2509
+Tantei wa Mou, Shindeiru.	BHK	6.37	7003
+BNA	ACQv	7.35	2254
+Black★Rock Shooter (TV)	ADQn	6.80	4830
+Arakawa Under the Bridge	BHL	7.56	1484
+Evangelion: 3.0+1.0 Thrice Upon a Time	ADIRSWc	8.61	83
+Akagami no Shirayuki-hime 2nd Season	CDHV	7.97	624
+Bakuman. 2nd Season	BDEHu	8.35	205
+Berserk	ACDFLPYZ	6.30	7362
+Id:Invaded	IKNRch	7.84	847
+Danna ga Nani wo Itteiru ka Wakaranai Ken	BHNu	7.29	2548
+Danganronpa 3: The End of Kibougamine Gakuen - Mirai-hen	AKRZk6	7.24	2831
+Space☆Dandy	BINg	7.88	765
+Gyakkyou Burai Kaiji: Ultimate Survivor	LNRcx6	8.27	275
+Sewayaki Kitsune no Senko-san	JMd	7.33	2375
+Mimi wo Sumaseba	DHV	8.22	324
+Sayonara Zetsubou Sensei	BEGae	7.86	805
+Detective Conan	BEFKh	8.17	381
+Mahouka Koukou no Rettousei: Raihousha-hen	ACGHI	7.28	2603
+Naruto: Shippuuden Movie 6 - Road to Ninja	ACEFX	7.68	1187
+Yuru Yuri	BGWef2	7.57	1455
+Gokukoku no Brynhildr	DIKL	6.86	4583
+Kotoura-san	BDGH	7.17	3193
+Assassins Pride	C	5.93	9139
+Karigurashi no Arrietty	CW	7.89	752
+Suisei no Gargantia	AFIS	7.46	1838
+Rikei ga Koi ni Ochita no de Shoumei shitemita.	BHN	7.36	2232
+Tomodachi Game	ERcx6	7.71	1122
+Azumanga Daiou The Animation	BGMef	7.99	599
+Beck	BDEMb	8.29	253
+Phantom: Requiem for the Phantom	ADLcy	7.95	655
+Witch Craft Works	ACGJL	7.00	3972
+Hanasaku Iroha	Dj	7.91	713
+3D Kanojo: Real Girl	GHV	6.85	4625
+Code:Breaker	ABEGJQ	6.72	5205
+Fullmetal Alchemist: The Conqueror of Shamballa	BCDEOPW	7.52	1656
+Stranger: Mukou Hadan	AFOp	8.27	279
+K: Return of Kings	AJQ	7.56	1501
+Bakuman. 3rd Season	BDEHu	8.53	113
+Fate/stay night Movie: Heaven's Feel - III. Spring Song	ACJ	8.68	57
+Shoujo Shuumatsu Ryokou	FIKMd	8.20	345
+School Rumble	BEGHel	7.89	762
+Seto no Hanayome	BEGHay	7.67	1198
+Araburu Kisetsu no Otome-domo yo.	BDEGH	7.34	2331
+Ben-To	ABo3	7.20	3004
+Yagate Kimi ni Naru	DGH2	7.90	723
+Nanbaka	ABD	7.33	2365
+Tales of Zestiria the Cross	ACF	7.24	2793
+Wolf's Rain	ACDFIK	7.80	916
+Kokoro ga Sakebitagatterunda.	DGH4	7.83	865
+Eizouken ni wa Te wo Dasu na!	BFGLWu	8.13	425
+Irozuku Sekai no Ashita kara	CDGHlr8	7.52	1666
+Noragami OVA	BCEGT	7.72	1086
+Gakuen Babysitters	GMVd1	7.90	736
+Bokutachi no Remake	DHNr	7.42	2004
+K-On! Movie	BWbf	8.35	208
+Ballroom e Youkoso	EU4	8.18	371
+Karakai Jouzu no Takagi-san 2	BEGdz	8.06	518
+Kakushigoto	BEeu1	7.99	601
+Carole & Tuesday	DIb	7.87	787
+One Punch Man: Road to Hero	ABLQa	7.70	1142
+Acchi Kocchi	BGHMde	7.48	1776
+Kaze Tachinu	DHOW	8.11	438
+Tensura Nikki: Tensei shitara Slime Datta Ken	BCEXq	7.59	1401
+Dr. Stone: New World	BEFIr	8.34	213
+Danganronpa 3: The End of Kibougamine Gakuen - Zetsubou-hen	AGKRZk6	7.38	2136
+xxxHOLiC	BDJKL	7.98	609
+Violet Evergarden: Kitto "Ai" wo Shiru Hi ga Kuru no Darou	CD	8.33	226
+Nejimaki Seirei Senki: Tenkyou no Alderamin	ACFP	7.65	1258
+Fate/stay night: Unlimited Blade Works Prologue	ACJ	8.04	531
+Gintama': Enchousen	ABEIOaep	9.03	12
+Mononoke	CJKNORTZ	8.43	158
+Munou na Nana	EJQRc	7.18	3128
+One Punch Man Specials	ABLNQa	7.70	1141
+Nodame Cantabile	BHNbt	8.27	278
+Amaama to Inazuma	LMd13	7.53	1602
+Little Witch Academia	BCFG	7.80	918
+Senpai ga Uzai Kouhai no Hanashi	BNjz	7.61	1352
+Isshuukan Friends.	BEGM	7.53	1612
+Ginga Eiyuu Densetsu	DINPg	9.02	13
+Aldnoah.Zero Part 2	AISg	6.92	4311
+Shakugan no Shana II (Second)	ACDGHn	7.56	1523
+Tenkuu Shinpan	AKYZk	6.71	5298
+Soredemo Sekai wa Utsukushii	CFHV	7.60	1384
+Aharen-san wa Hakarenai	BEGH	7.32	2405
+Devil May Cry	ACTY	6.94	4238
+Code Geass: Fukkatsu no Lelouch	ADIPQS	7.91	710
+Nazo no Kanojo X	GHL	7.24	2808
+Clannad: Mou Hitotsu no Sekai, Tomoyo-hen	DGH	7.93	681
+Denpa Onna to Seishun Otoko	BIM	7.13	3395
+Kino no Tabi: The Beautiful World	AFMRd	8.29	246
+Tomo-chan wa Onnanoko!	BGH	7.88	773
+Gintama.	ABEIOaep	8.98	15
+Yesterday wo Utatte	DHLl	6.88	4458
+Hamatora The Animation	AJKQh	7.26	2721
+Just Because!	DGHl	7.24	2841
+Shijou Saikyou no Deshi Kenichi	ABEGo	8.06	508
+Kono Bijutsu-bu ni wa Mondai ga Aru!	BGHL8	7.19	3057
+Mawaru Penguindrum	BDKR7	7.95	652
+Air	DHJ	7.28	2630
+Xian Wang de Richang Shenghuo	BCFGT	7.33	2352
+Dimension W	AIL	7.19	3093
+Shiguang Dailiren	DJNr	8.73	45
+Densetsu no Yuusha no Densetsu	ACF	7.52	1652
+Isekai Ojisan	BCNXau	7.86	794
+Shingeki no Kyojin: Lost Girls	AD	7.81	895
+Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Shin Shou - Meikyuu-hen	ACF	7.71	1110
+Tokyo Magnitude 8.0	DW	8.01	571
+Full Metal Panic? Fumoffu	ABGe	8.03	548
+Deca-Dence	AFI	7.37	2201
+Mairimashita! Iruma-kun 2nd Season	BCEGTX	8.06	507
+Girls & Panzer	AGP	7.52	1658
+Mushishi Zoku Shou	FJKLMNOd	8.70	51
+Kanata no Astra	EFIKWgk	8.08	494
+Koi wa Ameagari no You ni	DHLj	7.49	1721
+Ajin Part 2	AJKLYZ	7.58	1426
+Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai. Movie	DJ	7.85	817
+Naruto: Shippuuden Movie 1	ACEF	7.29	2578
+Kuroko no Basket Movie 4: Last Game	EGUi	8.08	483
+Little Busters!	BDGJ	7.49	1725
+Happy Sugar Life	DERZ2	6.79	4899
+Kaze ga Tsuyoku Fuiteiru	DNU	8.39	180
+Gin no Saji	BEG	8.09	472
+Black Lagoon: Roberta's Blood Trail	ALNy	8.02	562
+Tada-kun wa Koi wo Shinai	BGH8	7.57	1467
+Slam Dunk	EGUi	8.54	110
+Kono Oto Tomare!	DEGHb4	7.92	698
+Juuni Taisen	AYk	6.54	6124
+Shouwa Genroku Rakugo Shinjuu	DOlt4	8.57	94
+Handa-kun	BEG8	7.36	2247
+Haikyuu!! Riku vs. Kuu	EGUi	7.83	858
+Shin no Nakama ja Nai to Yuusha no Party wo Oidasareta node, Henkyou de Slow Life suru Koto ni Shimashita	CFH	6.94	4228
+Omoide no Marnie	DKR	8.05	523
+Honzuki no Gekokujou: Shisho ni Naru Tame ni wa Shudan wo Erandeiraremasen	CXq	8.00	589
+Sakasama no Patema	FIW	7.96	635
+Re:Zero kara Hajimeru Isekai Seikatsu - Memory Snow	CX	7.57	1462
+Tokyo Revengers: Seiya Kessen-hen	ADEJr$	7.71	1121
+Sonny Boy	KQWX	7.76	990
+Somali to Mori no Kamisama	CDF1	7.82	877
+Tokyo Godfathers	BDW1	8.27	269
+Itazura na Kiss	BHV	7.43	1965
+Servamp	AJmt	6.89	4423
+Noblesse	AGJm	6.88	4470
+Ookami-san to Shichinin no Nakama-tachi	BHa	7.17	3208
+Mahoutsukai no Yome: Hoshi Matsu Hito	CDE	8.11	443
+InuYasha: Kanketsu-hen	ACEFHOTr	8.20	349
+Haibane Renmei	CDKR	7.97	626
+100-man no Inochi no Ue ni Ore wa Tatteiru	ACDEXk	6.50	6371
+Princess Connect! Re:Dive	BCF3	7.05	3780
+Bleach Movie 1: Memories of Nobody	ACEF	7.43	1954
+Rurouni Kenshin: Meiji Kenkaku Romantan - Tsuioku-hen	ADEHNOop	8.71	47
+Saihate no Paladin	ACFXq	6.84	4679
+Fate/kaleid liner Prisma☆Illya	ABCn	7.03	3873
+Angel Beats! Specials	BGJ	7.56	1483
+Hajime no Ippo: New Challenger	EU9	8.66	63
+Kanon (2006)	DHJ	7.95	645
+Promare	AIQS	7.94	662
+Black Cat (TV)	AEFIQ	7.33	2384
+Nurarihyon no Mago	AEJT	7.61	1348
+Fate/Grand Order: Zettai Majuu Sensen Babylonia	ACJX	7.94	666
+One Piece Film: Z	ACEF	8.14	412
+Ao no Exorcist Movie	ACEGT	7.58	1429
+Tatoeba Last Dungeon Mae no Mura no Shounen ga Joban no Machi de Kurasu Youna Monogatari	CF	6.34	7149
+Yuusha, Yamemasu	ABCF	7.03	3829
+Psycho-Pass Movie	AINPh	7.71	1137
+Higurashi no Naku Koro ni Gou	JKRYZc	7.20	3019
+Paripi Koumei	BNb	8.18	369
+Skip Beat!	BDHVl#	8.08	487
+Zero kara Hajimeru Mahou no Sho	ACFv	7.07	3691
+Yahari Ore no Seishun Love Comedy wa Machigatteiru. OVA	BGHl	7.59	1403
+Hachimitsu to Clover	BDHNlt8	8.00	586
+Youjo Senki Movie	ACPXq	8.24	298
+Flying Witch	EJMd	7.51	1692
+Clannad: After Story - Mou Hitotsu no Sekai, Kyou-hen	DGH	7.79	932
+Working'!!	BLjz	7.82	886
+Neko no Ongaeshi	CDFWv	7.72	1085
+Otome Game Sekai wa Mob ni Kibishii Sekai desu	CGSXq	7.34	2314
+Persona 4 the Animation	AFGIJKQ	7.50	1717
+Devils Line	ADHJLNm	6.84	4652
+Psycho-Pass 3	AINRch	7.45	1873
+Naruto: Shippuuden Movie 2 - Kizuna	ACEF	7.28	2610
+Chuunibyou demo Koi ga Shitai! Movie: Take On Me	BDGH	8.11	446
+Full Metal Panic! The Second Raid	APS	7.93	683
+Pokemon Movie 01: Mewtwo no Gyakushuu	ABCDFWs	7.64	1265
+Doukyuusei (Movie)	GH0	8.29	255
+Bungou Stray Dogs: Dead Apple	AJKLNQy	7.92	686
+Mushishi Zoku Shou 2nd Season	FJKLMNOd	8.73	44
+Kokoro Connect: Michi Random	DGHJ	7.93	676
+Choujin Koukousei-tachi wa Isekai demo Yoyuu de Ikinuku you desu!	CX	6.36	7066
+Noragami Aragoto OVA	BCET	7.85	812
+Darker than Black: Kuro no Keiyakusha Gaiden	AIKQ	7.92	687
+Love Stage!!	BHNu0#	7.19	3061
+Kyoukai no Kanata Movie 2: I'll Be Here - Mirai-hen	ACGH	8.15	405
+Hetalia Axis Powers	BOaev	7.27	2701
+Love Live! School Idol Project 2nd Season	GMWb5	7.77	978
+Neon Genesis Evangelion: Death & Rebirth	DIRS	7.46	1827
+Shingeki! Kyojin Chuugakkou	BEGa	7.20	3052
+ef: A Tale of Memories.	DHK	7.89	746
+New Game!!	Bfju	7.71	1132
+Mamahaha no Tsurego ga Motokano datta	BH	6.77	4950
+Goblin Slayer: Goblin's Crown	ACF	7.27	2697
+K: Missing Kings	AJQ	7.64	1282
+Junjou Romantica	BDH0	7.50	1706
+Steins;Gate: Kyoukaimenjou no Missing Link - Divide By Zero	Icr	8.25	296
+Tensai Ouji no Akaji Kokka Saisei Jutsu	BC	7.39	2098
+Kamisama ni Natta Hi	CD	6.78	4926
+Seitokai Yakuindomo*	BEGe	7.69	1164
+Shaman King (2021)	BEFJQ	6.89	4424
+Mahou Sensou	AC	5.97	8962
+Himouto! Umaru-chan R	BGLu	7.32	2420
+High Score Girl	BGLlwz	7.77	972
+Vanitas no Karte Part 2	ACEKOm	8.20	337
+Naruto: Shippuuden Movie 4 - The Lost Tower	ACEFr	7.42	1992
+Tokyo Ghoul: "Jack"	ACGLRYZ	7.30	2495
+Natsume Yuujinchou San	DJMTVd	8.57	93
+Planetes	DHILNWgj	8.26	281
+Re:Zero kara Hajimeru Isekai Seikatsu - Hyouketsu no Kizuna	CDRc	7.60	1381
+Fuufu Ijou, Koibito Miman.	GHL	7.59	1393
+Working!!!	BHLj	7.96	631
+Gankutsuou	DIJKWc	8.14	417
+Hajime no Ippo: Rising	EU9	8.59	88
+Fumetsu no Anata e Season 2	DEFJ	8.09	471
+Zoku Natsume Yuujinchou	DJMTVd	8.55	101
+White Album 2	DHbl	7.62	1335
+Sirius	AJOm	6.98	4066
+Angel Beats! Another Epilogue	GJ	7.45	1877
+One Piece Film: Strong World	ACEF	8.09	463
+Texhnolyze	ADIR	7.77	973
+Bleach Movie 2: The DiamondDust Rebellion - Mou Hitotsu no Hyourinmaru	ACEF	7.43	1955
+Ijiranaide, Nagatoro-san 2nd Attack	BGz	7.52	1665
+Koyomimonogatari	BJK	7.63	1288
+Isekai Shokudou	CMdj3	7.39	2130
+Yahari Ore no Seishun Love Comedy wa Machigatteiru. Zoku OVA	BGHl	8.03	553
+Naruto: Shippuuden Movie 5 - Blood Prison	ACEF	7.46	1826
+Mashle	ABCEGae	7.61	1347
+Natsume Yuujinchou Shi	DJMTVd	8.65	66
+Diamond no Ace	EGUi	8.11	449
+Kuroshitsuji: Book of Murder	ABEJKOT	8.06	505
+Shingeki no Bahamut: Virgin Soul	ACFT	7.43	1950
+Kamisama no Memochou	K	7.48	1789
+Ryuugajou Nanana no Maizoukin	BFJK	7.13	3381
+Ga-Rei: Zero	AJQc	7.58	1441
+Jahy-sama wa Kujikenai!	BEJ	7.05	3754
+Kara no Kyoukai Movie 2: Satsujin Kousatsu (Zen)	AHJKc	7.78	963
+Hello World	DHI	7.50	1703
+Kurenai no Buta	ABDFHOPW	7.95	650
+Death Billiards	DJNRc6	7.89	744
+Shakugan no Shana III (Final)	ACDGHn	7.51	1682
+Sabikui Bisco	ACFI	7.17	3213
+Edens Zero	ACEFIg	7.30	2525
+Kara no Kyoukai Movie 5: Mujun Rasen	ADHJKc	8.53	114
+Mirai Nikki	AEJk6	7.19	3063
+NieR:Automata Ver1.1a	ACI	7.43	1945
+Log Horizon: Entaku Houkai	ACFNw	7.06	3699
+One Outs	LNRUi	8.33	222
+Gintama Movie 2: Kanketsu-hen - Yorozuya yo Eien Nare	ABEIOaepr	8.91	21
+Kyuukyoku Shinka shita Full Dive RPG ga Genjitsu yori mo Kusoge Dattara	ABCw	6.47	6501
+Kidou Senshi Gundam: Tekketsu no Orphans	ADISg	8.05	521
+Naruto Movie 2: Dai Gekitotsu! Maboroshi no Chiteiiseki Dattebayo!	ACEF	6.87	4537
+Shadows House	CKL	7.79	931
+Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken	BGH	7.83	867
+Chihayafuru 2	DGUltx	8.39	182
+Gochuumon wa Usagi desu ka?	Mdfj	7.49	1748
+Tensei shitara Ken deshita	ACXq	7.55	1562
+Bokura ga Ita	DHVl	7.25	2767
+Bleach Movie 3: Fade to Black - Kimi no Na wo Yobu	ACEF	7.50	1700
+Sword Art Online: Progressive Movie - Hoshi Naki Yoru no Aria	ACFw	7.99	598
+Binbougami ga!	BEJa	7.68	1175
+Yowamushi Pedal	EU!	7.94	672
+Nijiiro Days	BGHV	7.28	2612
+Sidonia no Kishi	AILSg	7.64	1268
+Yuukoku no Moriarty Part 2	EKNORc	8.27	271
+Pokemon: The Origin	ABCFs	7.73	1055
+Ghost Hunt	JKZ	7.76	998
+Terra Formars	AILYZgk	7.00	3966
+Isekai Quartet 2	BCXa	7.36	2250
+Koi to Yobu ni wa Kimochi Warui	BGHl	7.14	3345
+Grisaia no Meikyuu: Caprice no Mayu 0	D	7.84	845
+Boku no Hero Academia the Movie 3: World Heroes' Mission	AEQ	7.58	1432
+Tonari no Seki-kun	BGL	7.54	1568
+Dance in the Vampire Bund	ADHJLm	6.99	4018
+Kono Subarashii Sekai ni Bakuen wo!	BC	7.73	1050
+Tsubasa Chronicle	ACEFH	7.52	1670
+Chrno Crusade	AEHJOT	7.62	1316
+Tiger & Bunny	ABKNQ	7.86	796
+Kara no Kyoukai Movie 3: Tsuukaku Zanryuu	ADJKc	8.03	551
+Kujira no Kora wa Sajou ni Utau	CDIKV	7.17	3194
+Koukaku Kidoutai: Stand Alone Complex 2nd GIG	AIKLNPSh	8.52	117
+Chuunibyou demo Koi ga Shitai! Kirameki no... Slapstick Noel	BGH	7.49	1739
+Ushio to Tora (TV)	ABEFJT	7.57	1453
+Kareshi Kanojo no Jijou	BDGHV	7.59	1399
+Bungou Stray Dogs 4th Season	AJKLNQy	8.46	141
+SKET Dance	BEG	8.22	327
+Toaru Kagaku no Railgun T	ACIQ	8.17	378
+Fate/stay night Movie: Unlimited Blade Works	ACJ	7.38	2137
+Given Movie	DHb0	8.14	419
+Tengoku Daimakyou	FIKLk	8.11	437
+Berserk: Ougon Jidai-hen I - Haou no Tamago	ACDFLPYZ	7.70	1146
+Shikkakumon no Saikyou Kenja	ACFq	6.23	7724
+Poputepipikku	Bae	7.28	2615
+Digimon Adventure 02	ABCDFXs	7.23	2853
+Mo Dao Zu Shi	ACDFKOTq	8.44	151
+Hibike! Euphonium 2	DGb4	8.30	244
+Kamisama no Inai Nichiyoubi	CFK	7.30	2537
+Itsudatte Bokura no Koi wa 10 cm Datta.	BDGH8	7.47	1807
+Kaguya-hime no Monogatari	COW	8.21	331
+Servant x Service	BLMj	7.63	1297
+Kantai Collection: KanColle	AGIMP	6.83	4720
+Tensei shitara Slime Datta Ken OVA	ABCFXq	7.49	1754
+Aoi Bungaku Series	DORc	7.69	1168
+Umineko no Naku Koro ni	JKRYZ	7.05	3762
+Dr. Stone: Ryuusui	BEFIr	8.27	272
+Zoku Owarimonogatari	BJKm	8.45	144
+Hataraku Saibou Black	ADLv%)	7.53	1609
+Kidou Senshi Gundam 00	ADIPSg	8.11	439
+Shinigami Bocchan to Kuro Maid	BJz	7.61	1353
+Suzume no Tojimari	CFT	8.43	161
+Aku no Hana	DEGHR	7.14	3316
+Berserk: Ougon Jidai-hen III - Kourin	ACDFLPYZ	8.20	346
+Paradise Kiss	DGHt8	7.85	813
+Shugo Chara!	BCGVn	7.40	2075
+Sekaiichi Hatsukoi	BDHNj0	7.65	1260
+Fate/Extra: Last Encore	AC	6.29	7450
+True Tears	DGHl	7.29	2563
+Karneval (TV)	ACIKt	7.09	3607
+Kumo no Mukou, Yakusoku no Basho	DHIPW	7.45	1868
+Seirei no Moribito	ACF	8.14	413
+Dragon Ball Z Movie 14: Kami to Kami	ACEFQo	7.40	2083
+Sakurako-san no Ashimoto ni wa Shitai ga Umatteiru	DKc	7.42	1996
+Yamada-kun to Lv999 no Koi wo Suru	Hw	7.61	1372
+Final Fantasy VII: Advent Children	ACQ	7.72	1097
+Hitoribocchi no Marumaru Seikatsu	BEGMf	7.48	1786
+Fairy Tail Movie 1: Houou no Miko	ACEF	7.37	2203
+07-Ghost	ACPTt	7.20	3001
+Yu☆Gi☆Oh! Duel Monsters GX	ABCEx	7.19	3109
+Saiki Kusuo no Ψ-nan: Ψ-shidou-hen	BEGJQe	8.11	444
+Kara no Kyoukai Movie 4: Garan no Dou	AJKc	7.83	860
+Koi wa Sekai Seifuku no Ato de	ABEHa	7.44	1925
+Chrome Shelled Regios	ACFGI	7.28	2638
+Joker Game	DOP	7.03	3881
+Tokyo Ghoul: "Pinto"	ACLRYZ	7.20	3025
+Fate/Grand Order: First Order	ACJr	6.73	5190
+Uramichi Oniisan	BNej#	7.69	1158
+Tengen Toppa Gurren Lagann Movie 2: Lagann-hen	AIQSg	8.57	95
+Shoujo Kakumei Utena	BCDKRWn	8.20	344
+Hoshi wo Ou Kodomo	CFH	7.52	1663
+Kobayashi-san Chi no Maid Dragon: Valentine, Soshite Onsen! - Amari Kitai Shinaide Kudasai	CM	7.72	1081
+Engage Kiss	ABH	6.85	4635
+Yuru Camp△ Season 2	Mdf	8.53	116
+Cider no You ni Kotoba ga Wakiagaru	Hb	7.41	2020
+Saiki Kusuo no Ψ-nan: Kanketsu-hen	BEGJQe	8.20	343
+Detroit Metal City	BLbe	8.11	448
+Kimi to, Nami ni Noretara	DHJ	7.60	1376
+Bleach Movie 4: Jigoku-hen	ACEF	7.61	1355
+Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka Movie: Orion no Ya	ACF	7.44	1902
+Rewrite	ABGHJ	6.65	5568
+Uchi no Ko no Tame naraba, Ore wa Moshikashitara Maou mo Taoseru kamo Shirenai.	CM1	7.10	3560
+Kingdom	ALOP	7.93	675
+Uchiage Hanabi, Shita kara Miru ka? Yoko kara Miru ka?	HI	6.09	8413
+Inazuma Eleven	QUi	7.69	1172
+JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 2	AEFJ	8.12	435
+Berserk: Ougon Jidai-hen II - Doldrey Kouryaku	ACDFLPYZ	7.87	785
+Radiant	ACF	6.88	4473
+Princess Principal	AKO	7.69	1162
+Naruto Movie 3: Dai Koufun! Mikazuki Jima no Animaru Panikku Dattebayo!	ACEF	6.92	4300
+Initial D Second Stage	ADL!	8.16	392
+Zombieland Saga Revenge	BJab5	8.01	574
+Meikyuu Black Company	BCX	7.27	2671
+UQ Holder! Mahou Sensei Negima! 2	ACEI	6.93	4267
+Hitsugi no Chaika: Avenging Battle	ACFH	7.17	3184
+Kara no Kyoukai Movie 7: Satsujin Kousatsu (Go)	AHJKc	8.40	175
+Yi Ren Zhi Xia	AJQ	6.82	4736
+Rozen Maiden	ABDL	7.41	2057
+Gintama.: Shirogane no Tamashii-hen	ABEIOaep	8.81	29
+One Piece Film: Gold	ACEF	7.90	728
+Naruto: Shippuuden Movie 3 - Hi no Ishi wo Tsugu Mono	ACEF	7.33	2366
+Death Note: Rewrite	EJRc	7.70	1148
+Buddy Daddies	ABy1	8.18	372
+Love Lab	BGHf	7.32	2432
+Maou-jou de Oyasumi	BCET	7.98	612
+Cross Ange: Tenshi to Ryuu no Rondo	AIS	7.39	2117
+Kino no Tabi: The Beautiful World - The Animated Series	AFM	7.60	1377
+Gakkou no Kaidan	JKZ	7.73	1071
+Mahou Shoujo Madoka★Magica Movie 2: Eien no Monogatari	DRcn	8.37	197
+Plastic Neesan	BGL	7.20	3044
+Watashi ni Tenshi ga Maiorita!	Bfu2	7.29	2564
+Shinryaku! Ika Musume	BEM	7.42	1998
+Uzaki-chan wa Asobitai! Double	BNz	7.25	2789
+Non Non Biyori Repeat	GLMdf	8.18	368
+Michiko to Hatchin	AF	7.84	837
+Danna ga Nani wo Itteiru ka Wakaranai Ken 2 Sure-me	BHNu	7.32	2412
+Wotaku ni Koi wa Muzukashii OVA	HNju	7.95	647
+Mahou Shoujo Madoka★Magica Movie 1: Hajimari no Monogatari	DRcn	8.22	321
+Boku no Hero Academia: Training of the Dead	AEGQ	7.23	2846
+Digimon Tamers	BCDFX	7.63	1305
+Honzuki no Gekokujou: Shisho ni Naru Tame ni wa Shudan wo Erandeiraremasen 2nd Season	CXq	8.11	453
+Hoshiai no Sora	DGU	7.59	1396
+Kami-tachi ni Hirowareta Otoko	CMXdq	6.98	4079
+Carnival Phantasm	BJa	7.87	786
+Granblue Fantasy The Animation	CF	6.63	5682
+Gintama.: Porori-hen	ABEIOaep	8.52	120
+Occultic;Nine	IK	6.90	4399
+Papa no Iukoto wo Kikinasai!	BH1	7.26	2742
+Colorful (Movie)	DJMW	7.76	995
+Ahiru no Sora	EGUi	7.28	2629
+Nomad: Megalo Box 2	IU9	8.20	340
+Kumichou Musume to Sewagakari	My1	7.77	977
+Hunter x Hunter Movie 1: Phantom Rouge	ACEF	7.27	2705
+Higurashi no Naku Koro ni Rei	JKRYc	7.41	2030
+Coquelicot-zaka kara	GHOVW	7.79	933
+Golden Kamuy 2nd Season	AFLNOP	8.24	303
+Tonikaku Kawaii 2nd Season	BEH	7.91	715
+Qualidea Code	AJ	6.47	6513
+Ryuuou no Oshigoto!	Bx	6.85	4619
+Uchuu Kyoudai	BILNgj	8.50	129
+Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials	BHu	7.34	2313
+Kara no Kyoukai Movie 6: Boukyaku Rokuon	AHJKc	7.46	1853
+Bokura no	DILRSk	7.61	1356
+No Guns Life	ADIL	6.86	4560
+Another: The Other - Inga	KZc	7.27	2691
+Doukyonin wa Hiza, Tokidoki, Atama no Ue.	MN&	7.73	1068
+Gyakkyou Burai Kaiji: Hakairoku-hen	LNRcx6	8.25	289
+Jinrui wa Suitai Shimashita	BCF	7.73	1072
+Kuroshitsuji Movie: Book of the Atlantic	ABEJKOT	8.25	292
+Dog Days	ACFX	6.86	4577
+D.Gray-man Hallow	ACEFQT	7.70	1147
+Jormungand: Perfect Order	AFLy	7.90	740
+Gunslinger Girl	ADIPR	7.39	2124
+Gintama.: Shirogane no Tamashii-hen - Kouhan-sen	ABEIOaep	8.88	24
+Flip Flappers	BCFIn	7.64	1277
+Pokemon Movie 02: Maboroshi no Pokemon Lugia Bakutan	BCDFs	7.34	2318
+Nanatsu no Taizai OVA	ACEF	7.50	1713
+Gungrave	ADINQYy	7.83	857
+Kyousou Giga (TV)	AC	7.71	1126
+Bubble	AI	7.26	2710
+Fairy Tail Movie 2: Dragon Cry	ACEF	7.54	1596
+D.N.Angel	ABCGHV	7.17	3178
+Mahouka Koukou no Rettousei Movie: Hoshi wo Yobu Shoujo	ACI	7.46	1824
+Basilisk: Kouga Ninpou Chou	ADHLOop	7.55	1544
+Ao Ashi	LUi	8.24	299
+Gatchaman Crowds	AIQ	7.29	2553
+Fullmetal Alchemist: The Sacred Star of Milos	ACDEFP	7.26	2719
+Saint Seiya	ACEFIT	7.75	1014
+Kimi to Boku.	BDEGHMd	7.66	1224
+Yuru Yuri♪♪	BGef2	7.82	887
+Shouwa Genroku Rakugo Shinjuu: Sukeroku Futatabi-hen	DNOlt4	8.73	46
+Charlotte: Tsuyoimono-tachi	DGQ	7.49	1738
+Dragon Ball Kai (2014)	ABCEFQo	7.68	1177
+Deatte 5-byou de Battle	JQYx6	6.76	5036
+Boku no Hero Academia: Hero Note	AEGQ	7.29	2544
+Eve no Jikan	IM	8.01	569
+Romeo x Juliet	CDHO	7.59	1409
+Trinity Blood	AJm	7.29	2562
+Senryuu Shoujo	BEGM	7.38	2159
+Mnemosyne: Mnemosyne no Musume-tachi	AIJYZ2	7.26	2738
+Kokkoku	DJKLR	6.99	4037
+Kono Sekai no Katasumi ni	DLOW	8.22	318
+3D Kanojo: Real Girl 2nd Season	GHV	7.67	1200
+Gugure! Kokkuri-san	BEJe	7.56	1493
+Tennis no Ouji-sama	EGU	7.86	795
+Date A Live II: Kurumi Star Festival	H	7.90	733
+Code Geass: Boukoku no Akito 1 - Yokuryuu wa Maiorita	AIPS	7.35	2257
+Eyeshield 21	EUi	7.92	688
+Tensei Kenja no Isekai Life: Dai-2 no Shokugyou wo Ete, Sekai Saikyou ni Narimashita	ACFX	6.30	7388
+Natsume Yuujinchou Roku	DJMTVd	8.62	78
+Vampire Hunter D (2000)	ACDHIZm	7.91	716
+Baki: Dai Raitaisai-hen	EUY9	7.54	1590
+Kyoukaisenjou no Horizon	ACI	7.03	3836
+Love Live! Sunshine!!	GMb5	7.39	2106
+Natsume Yuujinchou Go	DJMTVd	8.57	92
+Watashi, Nouryoku wa Heikinchi de tte Itta yo ne!	BCXq	6.78	4929
+Heion Sedai no Idaten-tachi	ACFLT	7.64	1280
+Junjou Romantica 2	BDH0	7.72	1100
+Isekai Yakkyoku	CXq%	7.32	2423
+Danganronpa 3: The End of Kibougamine Gakuen - Kibou-hen	AKRZk6	7.42	2006
+Sennen Joyuu	ACDFHOW#	8.25	295
+Baccano! Specials	ABJKOy	8.09	470
+Oshiete! Galko-chan	BGM	7.03	3848
+Robotics;Notes	DGIKS	7.32	2439
+Boku no Hero Academia: Sukue! Kyuujo Kunren!	AEGQ	7.24	2829
+Toradora!: Bentou no Gokui	BG3	7.43	1973
+Genshiken	BLMau	7.63	1307
+Free! Dive to the Future	GU	7.60	1388
+Aggressive Retsuko (ONA)	Bjv	7.64	1270
+Initial D Fourth Stage	ADL!	8.16	391
+Peach Boy Riverside	CEFY	6.25	7632
+Clannad Movie	DGHJ	7.23	2847
+Prince of Stride: Alternative	GUV	6.90	4402
+Akkun to Kanojo	BGHt	6.83	4704
+GJ-bu	BGM	7.30	2531
+Hunter x Hunter Movie 2: The Last Mission	ACEF	7.28	2647
+Dragon Ball Z Movie 15: Fukkatsu no "F"	ABCEFQo	7.05	3749
+Joshiraku	BENaef4	7.45	1891
+Last Exile	AFI	7.79	927
+Dragon Crisis!	AGHJ	6.63	5677
+Karakai Jouzu no Takagi-san 3	BEGdz	8.43	156
+One Piece Movie 14: Stampede	ACEF	8.22	325
+Busou Renkin	AEGJ	7.30	2520
+Minami-ke	BGLMf	7.65	1255
+Kaguya-sama wa Kokurasetai: First Kiss wa Owaranai	BDGHL	8.89	23
+Osomatsu-san	Bae	7.94	661
+Seijo no Maryoku wa Bannou desu	CHNX%	7.28	2622
+Jin-Rou	DHNPWh	7.78	962
+Akebi-chan no Sailor-fuku	GMf	7.70	1144
+Sasaki to Miyano	Gu0	8.24	305
+Initial D Third Stage	ADHL!	7.89	750
+Tokyo ESP	ABEIJQ	6.54	6130
+Boku no Hero Academia: Ikinokore! Kesshi no Survival Kunren	AEGQ	7.16	3246
+Higashi no Eden Movie I: The King of Eden	HIKc	7.55	1554
+Little Witch Academia: Mahoujikake no Parade	BCFG	7.75	1011
+Utawarerumono	ACDI	7.62	1334
+Kannagi	BEGJ8	7.28	2649
+Subete ga F ni Naru	IKNRh	7.25	2762
+Tsuritama	BIM	7.66	1221
+Re:␣Hamatora	AJKQh	7.35	2300
+Durarara!! Specials	ABJ	7.85	821
+Kakumeiki Valvrave	AIPSg	7.13	3405
+Hakuouki	ADJOpt	7.37	2206
+Devil Survivor 2 The Animation	AJTk	6.84	4651
+Joukamachi no Dandelion	BLMQ	7.16	3261
+Kidou Senshi Gundam SEED	ADHIPSWg	7.75	1008
+Ookami to Koushinryou II: Ookami to Kohakuiro no Yuuutsu	CFHN	7.87	781
+Nabari no Ou	ADEJ	7.26	2739
+Uchouten Kazoku	BCDMTW	7.84	832
+Shingetsutan Tsukihime	AHJKQZm	6.82	4750
+Kono Oto Tomare! Part 2	DEGHb4	8.43	157
+Fairy Gone	ACP	5.79	9702
+Kobato.	BCDHd	7.95	649
+Azur Lane	AIP	6.28	7504
+ef: A Tale of Melodies.	DHJK	8.00	583
+Pokemon XY	ABCFs	7.37	2182
+Princess Tutu	BCDHKn4	8.13	428
+Little Busters! Refrain	BDGHJ	8.19	360
+Bungou Stray Dogs: Hitori Ayumu	AJKLNQy	7.66	1237
+Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta	ACFGX	6.85	4640
+Space☆Dandy 2nd Season	BINg	8.26	282
+Dagashi Kashi 2	BEz3	6.83	4710
+Shiroi Suna no Aquatope	DMj	7.51	1684
+Hitorijime My Hero	DGH0	7.31	2480
+Arakawa Under the Bridge x Bridge	BHL	7.72	1093
+Inari, Konkon, Koi Iroha.	BGHJLT	7.20	3020
+Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Fuka Shou - Yakusai-hen	ACF	8.25	287
+Koori Zokusei Danshi to Cool na Douryou Joshi	BCHNTj	7.34	2306
+Casshern Sins	ADFIR	7.51	1687
+Kyoukai no Kanata Movie 1: I'll Be Here - Kako-hen	ACG	7.72	1084
+Nurarihyon no Mago: Sennen Makyou	AEJT	7.94	660
+Kamisama Hajimemashita: Kako-hen	BCHTVr	8.39	184
+Mairimashita! Iruma-kun 3rd Season	BCEGTX	7.82	874
+Tari Tari	GMb	7.29	2560
+Gantz 2nd Stage	ADILRYZk	7.03	3874
+Tengen Toppa Gurren Lagann Movie 1: Gurren-hen	ABS	8.16	397
+Sengoku Basara	AOQop	7.33	2374
+So Ra No Wo To	IMPbd	7.54	1586
+ACCA: 13-ku Kansatsu-ka	CDKLNh	7.67	1201
+Tensei shitara Slime Datta Ken Movie: Guren no Kizuna-hen	ABCFXq	7.63	1285
+Jigoku Shoujo Futakomori	JKRZ	7.89	751
+School Rumble Ni Gakki	BEGHel	7.99	597
+Aria the Animation	CEIMd	7.67	1203
+Umibe no Étranger	H0	7.89	755
+Gintama Movie 1: Shinyaku Benizakura-hen	ABEIOap	8.52	119
+Kakuriyo no Yadomeshi	CDHNTXt3	7.53	1613
+Tales of Zestiria the Cross 2nd Season	ACF	7.31	2484
+Innocence	INPRSWh	7.79	941
+Tondemo Skill de Isekai Hourou Meshi	BCFX3	7.70	1155
+Dragon Ball Z Movie 08: Moetsukiro!! Nessen, Ressen, Chougekisen	ABCEFI	7.31	2474
+K-On!: Live House!	BGbf	7.84	849
+Aa! Megami-sama! (TV)	BHJL	7.32	2404
+Shin Kidou Senki Gundam Wing	ADIPSg	7.69	1166
+Machikado Mazoku	BCGfn	7.65	1254
+Fullmetal Alchemist: Brotherhood Specials	CDEP	8.00	585
+Koroshi Ai	AHNty	6.90	4392
+Sekaiichi Hatsukoi 2	BDHNj0	7.85	814
+Hanebado!	GLU	6.85	4639
+WWW.Working!!	Bj	7.41	2039
+Golden Kamuy 3rd Season	AFLNOP	8.45	146
+Magia Record: Mahou Shoujo Madoka☆Magica Gaiden	DRcn	6.80	4816
+Bishoujo Senshi Sailor Moon R	CHTVn	7.72	1095
+Denpa Kyoushi	BEGHu	6.87	4503
+Urusei Yatsura (2022)	BEHIe	7.44	1918
+Digimon Frontier	ABCDFX	7.15	3309
+Sabage-bu!	ABGVf	7.35	2301
+Tenkuu no Escaflowne	CFHRSXl	7.67	1218
+Heavy Object	AIPS	7.25	2780
+Seihou Bukyou Outlaw Star	ABFIg	7.84	838
+Gunjou no Magmell	ACEFQ	6.10	8374
+Tensei Oujo to Tensai Reijou no Mahou Kakumei	CXq2	7.53	1615
+Pokemon Movie 04: Celebi Toki wo Koeta Deai	BCDFs	6.89	4421
+Hakata Tonkotsu Ramens	AKN	7.37	2205
+Hunter x Hunter: Greed Island	ACEF	8.18	376
+Choujigen Game Neptune The Animation	ABCIa	6.92	4315
+Tsurune: Kazemai Koukou Kyuudou-bu	GU	7.66	1222
+The iDOLM@STER	BDb5	7.61	1370
+Saikyou Onmyouji no Isekai Tenseiki	ACFXq	7.20	3046
+Yuuki Yuuna wa Yuusha de Aru	CDn	7.37	2215
+Dakaretai Otoko 1-i ni Odosarete Imasu.	BDHN0#	7.38	2135
+Tokyo Mew Mew	CHIVn	7.07	3688
+Konohana Kitan	CLMTdfjv2	7.49	1722
+Un-Go	IJKNh	7.35	2282
+100-man no Inochi no Ue ni Ore wa Tatteiru 2nd Season	CDEXk	6.81	4772
+Kimi no Iru Machi	DEHl	6.84	4672
+Zettai Karen Children: The Unlimited - Hyoubu Kyousuke	AEJQ	7.47	1813
+Uchuu Patrol Luluco	ABFg	7.54	1569
+Aoki Hagane no Arpeggio: Ars Nova	AIL	7.35	2253
+Soredemo Ayumu wa Yosetekuru	BEGH	7.05	3787
+Kidou Senshi Gundam 00 Second Season	ADIPSg	8.08	481
+Ao no Kanata no Four Rhythm	GIU	6.65	5574
+Shinreigari	JKRc	7.41	2061
+Denpa-teki na Kanojo	GKc	7.51	1689
+Dantalian no Shoka	AJKOh	7.23	2850
+Dragon Ball Z Movie 12: Fukkatsu no Fusion!! Gokuu to Vegeta	ABCEFI	7.58	1436
+Kaiba	FHIKW	8.14	423
+Lord El-Melloi II Sei no Jikenbo: Rail Zeppelin Grace Note	CJK	7.38	2150
+Sakura Quest	BMNj	7.39	2111
+Inu to Hasami wa Tsukaiyou	BJ	6.54	6121
+Kengan Ashura	Ao	7.44	1923
+Shokei Shoujo no Virgin Road	ACFX	6.80	4825
+Juuni Kokuki	ACFX	8.02	566
+Leadale no Daichi nite	CFXq	6.94	4208
+Baby Steps	EGU	7.80	906
+Ryuu to Sobakasu no Hime	CDb	7.52	1643
+Macross F	AHIPSWbg	7.89	758
+Mashiro no Oto	DEGb	7.54	1578
+JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 3	AEFJ	8.65	65
+Dennou Coil	DFIKW	8.04	530
+Ao Haru Ride OVA	GHV	7.58	1428
+Kubo-san wa Mob wo Yurusanai	BGHL	7.56	1511
+Higashi no Eden Movie II: Paradise Lost	HIKc	7.57	1479
+Dragon Ball Z Movie 05: Tobikkiri no Saikyou tai Saikyou	ABCEFI	7.05	3748
+Sekai Seifuku: Bouryaku no Zvezda	ABC	7.05	3783
+Sakurada Reset	GJKQr	7.34	2321
+Gin no Saji 2nd Season	BEG	8.27	273
+Isekai Nonbiri Nouka	CMX	7.59	1398
+Bishoujo Senshi Sailor Moon S	CHVn	7.89	742
+Mahoutsukai Reimeiki	ABCFv	6.38	6957
+Super Lovers	BD0	6.84	4686
+Hal	DHI	7.40	2088
+Kishibe Rohan wa Ugokanai	AEJK	7.62	1336
+Pokemon Diamond & Pearl	ABCFs	7.26	2744
+Days (TV)	EGUi	7.16	3249
+Tsuki to Laika to Nosferatu	CIOPgm	7.31	2489
+Ged Senki	CF	6.84	4658
+Gokushufudou Part 2	BNey	7.54	1599
+Chuunibyou demo Koi ga Shitai! Lite	BG	7.26	2712
+Kuromukuro	AIS	7.14	3347
+Comic Girls	BMfu	7.38	2134
+Hunter x Hunter: Greed Island Final	ACEF	8.25	291
+Kimi ga Nozomu Eien	DHl	7.18	3121
+Tenshi no Tamago	CD7	7.71	1118
+Ima, Soko ni Iru Boku	CDFIPX	7.61	1364
+Strawberry Panic	DGH2	7.28	2627
+World Trigger 2nd Season	AEI	8.06	520
+xxxHOLiC◆Kei	BDJKL	8.21	335
+Bounen no Xamdou	AFIP	7.65	1244
+Corpse Party: Missing Footage	GZ	5.97	8939
+Arslan Senki (TV): Fuujin Ranbu	ACDEFOP	7.50	1698
+Loveless	ADJKt0	6.76	5006
+Oushitsu Kyoushi Heine	BEO	7.46	1828
+Darker than Black: Kuro no Keiyakusha - Sakura no Hana no Mankai no Shita	BIa	7.54	1593
+Initial D Fifth Stage	ADL!	8.09	474
+Slayers	BCF	7.73	1062
+Tonikaku Kawaii: SNS	BEH	8.08	479
+Rikei ga Koi ni Ochita no de Shoumei shitemita. Heart	BHN	7.30	2513
+Trigun: Badlands Rumble	AEFIN	7.92	693
+Akuyaku Reijou nanode Last Boss wo Kattemimashita	BCHVX	7.24	2824
+Zombie-Loan	AEJZ	6.83	4730
+Omoide Poroporo	DHt	7.43	1947
+Yu☆Gi☆Oh! 5D's	AEx	7.44	1921
+Kidou Senshi Gundam: Tekketsu no Orphans 2nd Season	ADISg	8.23	308
+Yowamushi Pedal: Grande Road	EU!	8.07	498
+Yumekui Merry	AJ	6.91	4341
+Honzuki no Gekokujou: Shisho ni Naru Tame ni wa Shudan wo Erandeiraremasen 3rd Season	CXq	8.08	492
+Sakigake!! Cromartie Koukou	BEGe$	7.90	729
+Shingeki no Kyojin: Ano Hi Kara	ADEYk	7.34	2324
+Gekkan Shoujo Nozaki-kun Specials	BGH	7.71	1112
+Pokemon XY&Z	ABCFs	7.71	1135
+Hikaru no Go	BDEGJx	8.08	491
+Mushishi: Hihamukage	FJKLMNOd	8.54	105
+Ningen Fushin no Boukensha-tachi ga Sekai wo Sukuu you desu	ACF	6.33	7229
+Mirai no Mirai	CDFr	7.28	2608
+Shichisei no Subaru	ACDw	6.10	8356
+Nagato Yuki-chan no Shoushitsu	BGHL	6.72	5236
+Zetman	ADHIJLZ	6.84	4670
+Juubee Ninpuuchou	CFHJOZp	7.61	1366
+Danshi Koukousei no Nichijou Specials	BGe	7.83	856
+Code Geass: Boukoku no Akito 2 - Hikisakareshi Yokuryuu	APS	7.46	1844
+Trigun Stampede	AEFIN	7.84	831
+Deadman Wonderland: Akai Knife Tsukai	AEIZ	6.92	4319
+Kyokou Suiri Season 2	EHJKNT	7.35	2290
+Gyakuten Saiban: Sono "Shinjitsu", Igi Ari!	BDKhj	6.50	6391
+Diamond no Ace: Second Season	EGUi	8.30	243
+Nogizaka Haruka no Himitsu	BH	7.20	3038
+Chihayafuru 3	DGUltx	8.47	139
+Gintama: The Final	ABDEIOaep	9.04	9
+Initial D Final Stage	L!	8.28	263
+Ao no Exorcist: Kuro no Iede	CE	7.28	2631
+Dragon Ball Z Movie 03: Chikyuu Marugoto Choukessen	ABCEFI	6.69	5365
+Miira no Kaikata	CGMT&	7.47	1815
+Ansatsu Kyoushitsu: Deai no Jikan	ABEG	7.43	1953
+Shinrei Tantei Yakumo	JKNZh	7.31	2457
+Quanzhi Fashi	ACG	7.20	3045
+Orange: Mirai	DGHIVr	7.45	1872
+Magi: Sinbad no Bouken	ACEF	7.80	920
+Lucky☆Star: Original na Visual to Animation	BGf	7.80	919
+Senjou no Valkyria	AHP	7.57	1466
+High Score Girl II	BGLlwz	7.97	628
+Grappler Baki (TV)	EUY9	7.47	1798
+Final Fantasy VII: Advent Children Complete	ACQ	7.91	712
+Udon no Kuni no Kiniro Kemari	JLMdv1	7.75	1006
+Akatsuki no Yona OVA	ACFOV	8.10	454
+Uma Musume: Pretty Derby	Uv	7.30	2498
+Zoku Sayonara Zetsubou Sensei	BEGae	7.90	725
+ChäoS;Child	IJKRY	6.32	7272
+Kotarou wa Hitorigurashi	BLM1	8.23	309
+Akiba Meido Sensou	AB	7.64	1271
+Skip to Loafer	DGL	8.24	306
+One Piece Film: Red	ABCDEFW5	7.87	779
+Ushio to Tora (TV) 2nd Season	ABEFJT	7.90	722
+Chuunibyou demo Koi ga Shitai! Ren: The Rikka Wars	BDGH	7.45	1880
+Toaru Majutsu no Index Movie: Endymion no Kiseki	ACIQ	7.43	1971
+Island (TV)	DIr	6.31	7355
+Samurai Flamenco	ABQa	6.88	4475
+Liz to Aoi Tori	DGWb4	8.19	361
+Boogiepop wa Warawanai	DJKRZ7	7.15	3305
+FLCL Progressive	ABISa7	6.36	7070
+Hajime no Ippo: Champion Road	EU9	8.26	285
+Samurai 7	IOSp	7.44	1936
+Kanojo to Kanojo no Neko: Everything Flows	MRd&	7.68	1181
+Katsute Kami Datta Kemono-tachi e	ACDEPY	6.40	6899
+Boku no Hero Academia the Movie 1: Futari no Hero Specials	AEQ	7.36	2241
+Sarazanmai	ACJv	7.49	1733
+Haikyuu!! Lev Genzan!	EUi	7.71	1114
+Taishou Otome Otogibanashi	BDEHO	7.79	943
+Kaichou wa Maid-sama!: Omake da yo!	BGV	7.48	1788
+Hoozuki no Reitetsu	BCLT	7.78	961
+Denki-gai no Honya-san	BLju	7.19	3091
+Nanbaka 2	ABD	7.49	1727
+Love Live! The School Idol Movie	GMWb5	7.92	700
+Gochuumon wa Usagi desu ka??	Mdfj	7.78	959
+Nakanohito Genome [Jikkyouchuu]	BDw	6.87	4536
+Kidou Senshi Gundam	ADIPSg	7.76	985
+Fukigen na Mononokean	BJT	7.42	2007
+Dragon Ball Z Movie 13: Ryuuken Bakuhatsu!! Gokuu ga Yaraneba Dare ga Yaru	ABCEFI	7.34	2339
+Hokuto no Ken	ADEIo	7.96	640
+Appare-Ranman!	BNO!	7.26	2708
+Seitokai Yakuindomo OVA	BEGe	7.76	988
+Kyoukai no Kanata: Shinonome	AC	7.63	1290
+Umi ga Kikoeru	DGH	6.54	6133
+Xian Wang de Richang Shenghuo 2	BCFGT	7.40	2095
+Mahouka Koukou no Yuutousei	CGI	6.64	5613
+Nodame Cantabile: Finale	BHNbt	8.23	311
+Karakuri Circus	ADEFK	7.14	3334
+Emiya-san Chi no Kyou no Gohan	BMd3	7.79	937
+Donten ni Warau	AJOV	7.49	1744
+Toriko	ABCEF3	7.52	1669
+Kamisama Hajimemashita OVA	BCHTV	8.04	533
+Koutetsujou no Kabaneri Movie 3: Unato Kessen	ACDOYZk	7.69	1161
+Arte	DLO8	7.19	3084
+Bleach: Memories in the Rain	ACDEF	7.17	3174
+Aria the Origination	CEIMd	8.48	134
+Baka to Test to Shoukanjuu: Matsuri	BGQ	7.57	1469
+Runway de Waratte	DEG8#	7.57	1463
+Fate/kaleid liner Prisma☆Illya 3rei!!	ABCn	7.51	1690
+Dragon Ball Z Movie 06: Gekitotsu!! 100-oku Power no Senshi-tachi	ABCEFI	6.79	4894
+Sword Art Online II: Debriefing	ACFw	6.65	5571
+Mushishi Zoku Shou: Suzu no Shizuku	FJKLMNOd	8.59	87
+Made in Abyss Movie 2: Hourou Suru Tasogare	CDFIKYk	8.37	196
+One Punch Man 2nd Season Specials	ABLNQa	7.39	2108
+Memories	DIPRWZg	7.71	1131
+Spy Kyoushitsu	ACK	6.35	7126
+Fairy Tail x Rave	ACEF	7.14	3324
+Hunter x Hunter: Original Video Animation	ACEF	8.31	241
+One Piece Movie 01	ACEF	7.09	3584
+Mahoutsukai no Yome Season 2	CDEHT	8.10	461
+Eve no Jikan (Movie)	IM	7.98	605
+Yozakura Quartet: Hana no Uta	ABEJQ	7.46	1857
+Hanma Baki: Son of Ogre	EUY9	7.66	1241
+Benriya Saitou-san, Isekai ni Iku	BCFNX	7.50	1699
+Konjiki no Gash Bell!!	BEFJT	7.54	1576
+Nodame Cantabile: Paris-hen	BHNbt	8.14	410
+K-On!!: Keikaku!	BGMbf	7.85	828
+Hyouken no Majutsushi ga Sekai wo Suberu	ACG	6.36	7085
+Kuroshitsuji II Specials	BCEJa	7.41	2044
+SSSS.Dynazenon	AIS	7.42	1999
+Hakushaku to Yousei	CFHOTV	7.21	2993
+Boku wa Tomodachi ga Sukunai: Yaminabe wa Bishoujo ga Zannen na Nioi	BGH	6.71	5280
+Piano no Mori (TV)	DGLb	7.31	2450
+Tales of the Abyss	CDF	7.28	2651
+Cross Game	DEGHUi	8.38	192
+Yuru Yuri San☆Hai!	BGef2	7.92	696
+Shingeki no Kyojin Movie 2: Jiyuu no Tsubasa	ADEYk	7.85	816
+JoJo no Kimyou na Bouken	CDEFJZm	7.44	1906
+Shikabane Hime: Aka	AEJZ	7.19	3077
+Top wo Nerae! Gunbuster	ABDIPSWg	7.87	774
+Otome Youkai Zakuro	HJLOPT	7.44	1934
+GetBackers	AEJKQ	7.58	1442
+Classroom☆Crisis	DGHI	6.97	4104
+Magic Kaito 1412	BEFH	7.86	802
+Katsugeki/Touken Ranbu	ACOp	6.73	5200
+Fukumenkei Noise	DGHVbl	6.97	4113
+Kurokami The Animation	ALQo	7.13	3368
+Dragon Ball Z Movie 11: Super Senshi Gekiha!! Katsu no wa Ore da	ABCEFQo	5.79	9699
+Shigurui	ADLNORYop	7.37	2190
+Tegamibachi	CEF	7.61	1368
+Dragon Ball Z Movie 01: Ora no Gohan wo Kaese!!	ABCEFI	6.64	5647
+Dragon Ball Z Movie 07: Kyokugen Battle!! Sandai Super Saiyajin	ABCEFI	6.83	4711
+Tian Guan Ci Fu	ADFJO	8.38	186
+Coppelion	AIL	6.47	6525
+Yoru wa Mijikashi Arukeyo Otome	BH	8.18	377
+Kidou Senshi Gundam: Suisei no Majo	AGISg	7.92	697
+Kill Me Baby	BGe	6.85	4607
+Junjou Romantica 3	BDH0	7.63	1312
+Hanyou no Yashahime: Sengoku Otogizoushi	ACFOTr	6.71	5290
+Gravitation	BVb0#	6.93	4257
+Kingdom 2nd Season	ALOP	8.33	219
+Made in Abyss Movie 1: Tabidachi no Yoake	CDFIKYk	8.16	393
+Princess Connect! Re:Dive Season 2	BCF3	7.82	875
+Hinomaruzumou	EGU9	7.55	1555
+Cardcaptor Sakura: Clear Card-hen	BCFHVn	7.65	1245
+Pokemon Movie 05: Mizu no Miyako no Mamorigami Latias to Latios	BCDFs	7.15	3297
+Jashin-chan Dropkick	BJTef	7.02	3897
+Druaga no Tou: The Aegis of Uruk	BCF	7.14	3322
+Fune wo Amu	DHNWj	7.62	1321
+Shoujo-tachi wa Kouya wo Mezasu	Gu	6.31	7330
+Sidonia no Kishi: Daikyuu Wakusei Seneki	AILSg	7.73	1061
+Noblesse: Awakening	AGJm	7.38	2155
+Kimi wa Houkago Insomnia	GHL	7.95	648
+RahXephon	ADHIKRSWb	7.39	2110
+Shingeki no Kyojin Movie 1: Guren no Yumiya	ADEYk	7.73	1059
+Non Non Biyori Nonstop	LMdf	8.38	188
+Tsubasa Chronicle 2nd Season	ACDEFH	7.58	1445
+Kara no Kyoukai Movie 8: Shuushou	K	7.21	3000
+Uchi no Maid ga Uzasugiru!	B2	6.88	4454
+Ikebukuro West Gate Park	DK$	6.87	4512
+Eiyuu-ou, Bu wo Kiwameru Tame Tenseisu: Soshite, Sekai Saikyou no Minarai Kishi♀	ACq	6.58	5953
+Ranpo Kitan: Game of Laplace	KRYch	6.58	5938
+Chio-chan no Tsuugakuro	BL	7.45	1878
+Danchigai	BMd	6.50	6383
+Ueki no Housoku	AEFJQ	7.73	1075
+Ueno-san wa Bukiyou	BGLz	6.57	5983
+Senki Zesshou Symphogear	AIb5	7.02	3919
+Bishoujo Senshi Sailor Moon SuperS	CHVn	7.62	1314
+Makai Ouji: Devils and Realist	BCGKOTt	7.01	3926
+Senyuu.	ABCEa	7.29	2589
+Ore wo Suki nano wa Omae dake ka yo: Oretachi no Game Set	BGH	7.57	1461
+Bleach: The Sealed Sword Frenzy	ACEF	6.97	4101
+Urasekai Picnic	CFKXck	6.61	5764
+Joshikousei no Mudazukai	BGef	7.71	1117
+Cop Craft	ACIXh	6.71	5285
+Tensei shitara Slime Datta Ken: Kanwa - Veldora Nikki	BC	6.70	5307
+Persona 3 the Movie 1: Spring of Birth	ACJ	7.54	1581
+Pokemon Movie 08: Mew to Hadou no Yuusha Lucario	ACDFs	7.31	2451
+Mai-HiME	ACGn2	7.42	1988
+Ansatsu Kyoushitsu: 365-nichi no Jikan	ABEG	7.34	2330
+Hori-san to Miyamura-kun	EGH	7.39	2126
+Quanzhi Gaoshou 2	Aw	7.93	680
+Hakkenden: Touhou Hakken Ibun	ACKTV	7.40	2086
+Gaikotsu Shotenin Honda-san	BNju	7.29	2551
+Cardcaptor Sakura Movie 2: Fuuin Sareta Card	BCDHVWn	8.21	328
+Love Live! Sunshine!! 2nd Season	GMb5	7.58	1414
+Witch Hunter Robin	ADJKh	7.25	2790
+Kuroshitsuji: Sono Shitsuji, Kougyou	BEJOT	7.52	1636
+Noumin Kanren no Skill bakka Agetetara Nazeka Tsuyoku Natta.	ACF	5.93	9127
+Star Driver: Kagayaki no Takuto	AGHIS	7.19	3078
+Digimon Adventure tri. 1: Saikai	ABDF	7.44	1900
+Kara no Kyoukai Movie: Mirai Fukuin	DJK	8.00	591
+Dragon Ball: Episode of Bardock	ABCEFIQo	7.20	3011
+Rewrite 2nd Season	ABHJ	7.19	3072
+Rec	BDHL#	7.28	2619
+Aggressive Retsuko (ONA) 2nd Season	Bjv	7.74	1030
+Ixion Saga DT	ABCX	7.15	3314
+Uchuu Senkan Yamato 2199	ADINPg	8.33	224
+Lupin III: Cagliostro no Shiro	ABFKLNW	8.15	406
+Pokemon Movie 10: Dialga vs. Palkia vs. Darkrai	ABCDFs	7.29	2583
+Suki ni Naru Sono Shunkan wo. Kokuhaku Jikkou Iinkai	BDGH	7.05	3789
+Saikin Yatotta Maid ga Ayashii	BEz	6.58	5940
+Digimon Adventure Movie	ACIs	7.59	1392
+Kyou kara Maou!	BCFVX	7.63	1289
+Code Geass: Boukoku no Akito 3 - Kagayaku Mono Ten yori Otsu	APS	7.28	2639
+Dead Mount Death Play	ACJLq	7.39	2119
+Speed Grapher	AKNQ	7.31	2462
+Noir	ADK	7.29	2580
+Fate/Prototype	ACHJ	6.64	5649
+Utawarerumono: Itsuwari no Kamen	ACD	7.26	2726
+Hetalia World Series	BOaev	7.46	1849
+Bakuten Shoot Beyblade	ABFUs	6.76	5030
+Heroic Age	AIPSg	7.52	1662
+Bishoujo Senshi Sailor Moon: Sailor Stars	BCDFHVn	7.94	664
+Boruto: Naruto the Movie - Naruto ga Hokage ni Natta Hi	ACEF	7.34	2335
+Hanayamata	BGMdf4	7.32	2417
+Kaiko sareta Ankoku Heishi (30-dai) no Slow na Second Life	C	7.06	3741
+All Out!!	GLUi	7.05	3742
+2.43: Seiin Koukou Danshi Volley-bu	DGUi	6.14	8151
+Fate/stay night: Unlimited Blade Works 2nd Season - Sunny Day	ACJ	7.46	1847
+Sora no Aosa wo Shiru Hito yo	DHJbr	7.49	1736
+Kekkaishi	AEFJT	7.60	1375
+Luck & Logic	AC	6.06	8564
+Tekkon Kinkreet	AFJRW	7.95	646
+Blood: The Last Vampire	JWYZm	6.88	4485
+Asagao to Kase-san.	GHV2	7.71	1102
+Phi Brain: Kami no Puzzle	AKx6	7.17	3210
+Harukana Receive	Ui	6.65	5590
+Shigatsu wa Kimi no Uso: Moments	Eb	7.69	1165
+Toradora!: SOS! Kuishinbou Banbanzai	B3	6.40	6853
+Heppoko Jikken Animation Excel♥Saga	BILae	7.49	1751
+Full Moon wo Sagashite	BDHJVb	7.94	667
+Sora no Method	CDGM	6.76	5027
+Steins;Gate: Soumei Eichi no Cognitive Computing	BI	7.42	2000
+Pokemon Sun & Moon	ACGsx	6.87	4541
+Comet Lucifer	ACFS	5.84	9506
+Ousama Ranking: Yuuki no Takarabako	CF	7.37	2179
+Boku no Kokoro no Yabai Yatsu	BEGz	7.30	2519
+Bungou Stray Dogs Wan!	BJ	7.96	638
+Dragon Ball Z Special 2: Zetsubou e no Hankou!! Nokosareta Chousenshi - Gohan to Trunks	CDEF	7.76	997
+Shadows House 2nd Season	CKL	8.01	578
+Mitsudomoe	BEGMe	7.53	1627
+Yuyushiki	BGef	7.36	2223
+Macross	AHIPSbg	7.90	727
+Aquarion Evol	ACHIS	7.08	3611
+Zan Sayonara Zetsubou Sensei	BEGae	7.87	775
+Kami nomi zo Shiru Sekai: 4-nin to Idol	BEJb	7.29	2559
+Saint Seiya: The Lost Canvas - Meiou Shinwa	AEFJQo	7.97	623
+Super Cub	GMdf	7.43	1952
+Hachimitsu to Clover II	DHNlt8	8.20	347
+Net-juu no Susume Special	BHNw	7.35	2296
+Yami Shibai	JZ7	7.00	3973
+Radiant 2nd Season	ACF	7.58	1422
+Kidou Senshi Gundam SEED Destiny	ADHIPSg	7.18	3120
+World Trigger 3rd Season	AEI	8.28	268
+Higurashi no Naku Koro ni Sotsu	JKRYZc7	6.73	5195
+Aggressive Retsuko	Bbjv	7.62	1313
+Blame! Movie	ADILRS	7.03	3865
+Takanashi Rikka Kai: Chuunibyou demo Koi ga Shitai! Movie	BGH	7.38	2143
+Rozen Maiden: Träumend	ABDL	7.62	1343
+Aura: Maryuuin Kouga Saigo no Tatakai	DGH	7.34	2332
+High School Fleet	AGP	7.30	2534
+Tonari no Kaibutsu-kun: Tonari no Gokudou-kun	BHOV	7.10	3558
+Dog Days'	ACFX	7.00	3998
+Hajime no Ippo: Mashiba vs. Kimura	EU9	8.23	314
+Cuticle Tantei Inaba	BCEKehy	7.25	2770
+InuYasha Movie 2: Kagami no Naka no Mugenjo	ACEFHOTr	7.67	1214
+Psycho-Pass: Sinners of the System Case.1 - Tsumi to Batsu	AINRh	7.14	3357
+Tonari no Kyuuketsuki-san	BJfm	7.09	3570
+Quanzhi Gaoshou Specials	Aw	8.20	341
+Seikimatsu Occult Gakuin	BGIJKr	7.04	3803
+Afro Samurai: Resurrection	AFYp	7.34	2328
+Kuroko no Basket: Saikou no Present desu	EGUi	8.10	460
+Ichigo Mashimaro	BMdf	7.63	1311
+Kaijuu no Kodomo	DJKLW	7.20	3021
+Metropolis	DEFHIh	7.52	1639
+Aishiteruze Baby★★	BDHV1	7.44	1893
+Kuroko no Basket: Tip Off	EGUi	7.81	889
+Shugo Chara!! Doki	BCGVn	7.41	2062
+Mahou Shoujo Lyrical Nanoha	ABDQn	7.41	2049
+Girls & Panzer Movie	AGPW	8.18	374
+Heisei Tanuki Gassen Ponpoko	Wsv	7.30	2532
+Kubikiri Cycle: Aoiro Savant to Zaregotozukai	DJK	7.77	976
+Momokuri	BGH	7.06	3703
+Gi(a)rlish Number	M#	6.82	4765
+Jigoku Shoujo Mitsuganae	JKR	7.62	1326
+Dragon Ball Z Special 1: Tatta Hitori no Saishuu Kessen	BCEFI	7.56	1490
+Asura Cryin'	AJS	6.90	4377
+Working!!! Lord of the Takanashi	BHLj	8.15	399
+Peach Girl	DGHV	6.94	4219
+InuYasha Movie 1: Toki wo Koeru Omoi	ACEFHOTr	7.56	1499
+Cencoroll	AI	7.15	3306
+Date A Bullet: Dead or Bullet	AIX	7.57	1471
+Touhai Densetsu Akagi: Yami ni Maiorita Tensai	LNRcxy6	7.92	692
+Super Danganronpa 2.5: Komaeda Nagito to Sekai no Hakaimono	AKRZc	7.14	3365
+Kobayashi-san Chi no OO Dragon	CM	7.24	2800
+Hidan no Aria AA	AG2	6.21	7818
+Yuri Kuma Arashi	CDGR2	7.04	3820
+Hatsukoi Limited.	BEGH	7.27	2699
+Bakuten!!	U4	7.52	1649
+Toaru Hikuushi e no Koiuta	DFH	7.16	3267
+Lupin III	ABFKLN	7.63	1292
+Hanbun no Tsuki ga Noboru Sora	BDH	7.47	1801
+InuYasha Movie 3: Tenka Hadou no Ken	ACEFHOTr	7.80	913
+Major S1	EUi	8.22	323
+Rakuen Tsuihou	AIS	7.31	2452
+A-Channel	BGf	6.94	4231
+Ookiku Furikabutte	LUi	7.89	759
+One Piece Movie 04: Dead End no Bouken	ACEF	7.53	1630
+One Piece Movie 06: Omatsuri Danshaku to Himitsu no Shima	ACDEF	7.74	1048
+Nobunaga the Fool	AIOS	6.64	5618
+Suzumiya Haruhi-chan no Yuuutsu	Ba	7.46	1839
+Mob Psycho 100: Dai Ikkai Rei toka Soudansho Ian Ryokou - Kokoro Mitasu Iyashi no Tabi	ABJQ	7.64	1263
+Mo Dao Zu Shi: Xian Yun Pian	ACDFKOTq	8.42	163
+Koukaku Kidoutai: Stand Alone Complex - Solid State Society	IKLNPSWh	8.11	441
+Blood-C: The Last Dark	AJYZm	7.17	3175
+Sakugan	BFIS1	6.51	6344
+Shakunetsu Kabaddi	BGUi	7.03	3855
+Gakuen Alice	BCGQVl	7.64	1279
+Mushishi Zoku Shou: Odoro no Michi	FJKLMNOd	8.43	159
+Cardcaptor Sakura Movie 1	BCDVWn	7.63	1302
+Mitsuboshi Colors	EMdf	7.41	2052
+Guilty Crown: Lost Christmas - An Episode of Port Town	ADIQ	6.88	4492
+Kanojo to Kanojo no Neko	DMR&	7.28	2650
+Code Geass: Hangyaku no Lelouch I - Koudou	AGIPQS	7.88	766
+Gantz:O	ADILRYZk	7.41	2028
+Shinryaku!? Ika Musume	BEM	7.47	1820
+Yakitate!! Japan	BE3	7.91	719
+Do It Yourself!!	GMf	7.47	1794
+Kidou Senshi Gundam Unicorn	ADIPSg	8.10	459
+Kurozuka	ADHILOZm	6.87	4532
+Mob Psycho 100: Reigen - Shirarezaru Kiseki no Reinouryokusha	ABJQ	7.36	2228
+Saishuu Heiki Kanojo	DGHIP	7.14	3361
+Full Metal Panic! Invisible Victory	APS	7.58	1440
+Kaichou wa Maid-sama!: Goshujinsama to Asonjao♥	BGV	7.35	2278
+Ani ni Tsukeru Kusuri wa Nai!	BGM	7.48	1779
+Haikyuu!! Movie 1: Owari to Hajimari	EGUi	7.99	600
+Tsumiki no Ie	DW	8.02	555
+Hellsing: The Dawn	AJLYZm	7.13	3404
+Erementar Gerad	BCEFHQ	7.25	2775
+Hiyokoi	GHV	7.28	2646
+Naruto SD: Rock Lee no Seishun Full-Power Ninden	ABEa	7.16	3228
+Tetsuwan Birdy Decode	ABIL	7.42	1979
+Kaminaki Sekai no Kamisama Katsudou	ABCLXaq	6.84	4667
+Muv-Luv Alternative: Total Eclipse	AIPS	7.09	3579
+Scrapped Princess	BCDFIS	7.38	2158
+Reikenzan: Hoshikuzu-tachi no Utage	BC	7.05	3781
+Tsubasa: Tokyo Revelations	ACDEFH	8.28	267
+Yamada-kun to 7-nin no Majo: Mou Hitotsu no Suzaku-sai	BEGH	7.41	2041
+FLCL Alternative	ABISa7	6.51	6311
+Break Blade	ACENPS	7.25	2768
+Level E	BEIe	7.41	2046
+Mary to Majo no Hana	CF	7.26	2736
+Saint☆Oniisan (Movie)	BLM	7.80	924
+Planetarian: Chiisana Hoshi no Yume	DI	7.56	1520
+The Big O	AIKRS	7.53	1616
+Heya Camp△	Mdf	7.32	2419
+Beelzebub-jou no Okinimesu mama.	BCEHTj	7.24	2827
+Versailles no Bara	DHOPV	8.33	225
+Jouran: The Princess of Snow and Blood	ACO	6.09	8402
+Kakumeiki Valvrave 2nd Season	AIPSg	7.26	2723
+B: The Beginning Succession	AJKRch	6.19	7933
+Fate/kaleid liner Prisma☆Illya Movie: Sekka no Chikai	AC	7.93	682
+Nerawareta Gakuen	GHI	6.91	4355
+Free! Eternal Summer: Kindan no All Hard!	BGM	7.89	747
+My Home Hero	DLNcy	6.94	4217
+Saki	GLMx	7.46	1831
+Shirokuma Cafe	BMdejtv	7.90	730
+Amanchu!	BEGMd	7.24	2825
+Kengan Ashura Part 2	Ao	7.68	1183
+Tokyo Majin Gakuen Kenpucho: Tou	ACDGJZo	7.07	3687
+InuYasha Movie 4: Guren no Houraijima	ACEFHOTr	7.55	1558
+Kakegurui Twin	DEGKR	7.24	2843
+Saint☆Oniisan	BLM	7.48	1772
+Yahari Ore no Seishun Love Comedy wa Machigatteiru. Kan: Dakara, Shishunki wa Owarazu ni, Seishun wa Tsuzuiteiku.	BGHl	7.52	1672
+Kuuchuu Buranko	DR%	7.92	699
+Bobobo-bo Bo-bobo	BEFIe	7.48	1781
+Scarlet Nexus	AIPQ	5.68	10105
+Hanamaru Youchien	BLM1	7.27	2698
+Dead Leaves	ABI	7.21	2984
+Kingdom 3rd Season	ALOP	8.81	30
+Iwa Kakeru! Sport Climbing Girls	GU	6.48	6472
+Inu x Boku SS: Miketsukami-kun Henka/Switch/Omamagoto	BEJ	7.54	1601
+Owaranai Seraph	BEJhm	7.34	2316
+High☆Speed! Movie: Free! Starting Days	DGU	7.87	790
+Terra Formars: Revenge	AILYZgk	6.65	5594
+Fruits Basket: Prelude	DHV	8.45	145
+Saraiya Goyou	DLNOp	7.78	952
+Shigofumi	CDRc	7.46	1835
+Cike Wu Liuqi	ABDHKQo	7.90	732
+Noein: Mou Hitori no Kimi e	DFI	7.57	1460
+Sword Art Online: Sword Art Offline	B	6.14	8150
+Persona 4 the Golden Animation	FGIJKQ	6.62	5721
+KimiKiss Pure Rouge	DGH	7.28	2597
+Baby Steps 2nd Season	EGU	8.01	567
+Kure-nai	BD1	7.34	2308
+Haikyuu!! vs. "Akaten"	EGUi	7.77	969
+Psycho-Pass: Sinners of the System Case.3 - Onshuu no Kanata ni＿＿	AINRh	7.72	1089
+Code Geass: Hangyaku no Lelouch III - Oudou	AGIPQS	7.98	603
+Psycho-Pass 3: First Inspector	AIKNRh	7.80	923
+Naruto: Takigakure no Shitou - Ore ga Eiyuu Dattebayo!	ACEFo	6.76	5013
+Bartender	DLNj3	7.34	2333
+Metal Fight Beyblade	BFUs	6.86	4555
+Pokemon Movie 11: Giratina to Sora no Hanataba Sheimi	ACFs	6.88	4471
+Ling Qi	ABJ0	7.18	3125
+Deaimon	LMj1	7.57	1472
+BlazBlue: Alter Memory	AC	6.09	8385
+Hanasaku Iroha Movie: Home Sweet Home	Dj	7.85	822
+Arknights: Reimei Zensou	AC	7.13	3389
+Psycho-Pass: Sinners of the System Case.2 - First Guardian	AINRh	7.47	1818
+One Piece 3D2Y: Ace no shi wo Koete! Luffy Nakama Tono Chikai	CEF	7.86	804
+Fairy Tail Movie 1: Houou no Miko - Hajimari no Asa	CE	7.33	2394
+BanG Dream!	b	6.99	4014
+Bamboo Blade	BGLU9	7.31	2468
+Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui!: Motenaishi, Nazomeite Miru	BGu	6.97	4085
+Koukaku Kidoutai 2.0	AILNRSh	7.98	611
+Kyoukai no Rinne	BEGJ	6.89	4412
+Kimi to Boku. 2	BDEGHMd	7.93	674
+Ao no Exorcist: Ura Ex	BE	7.06	3721
+Haikyuu!! Movie 2: Shousha to Haisha	EGUi	8.03	550
+Karakai Jouzu no Takagi-san: Water Slide	BEdz	7.52	1667
+Aiura	BEGMdf	6.65	5572
+Code Geass: Boukoku no Akito 5 - Itoshiki Mono-tachi e	APS	7.13	3394
+Digimon Savers	BCDF	6.95	4187
+Ashita no Joe	DEU9	8.29	252
+Pokemon Movie 12: Arceus Choukoku no Jikuu e	ABCDFs	7.02	3915
+Isekai Shokudou 2	CMj3	7.67	1215
+Pokemon Movie 09: Pokemon Ranger to Umi no Ouji Manaphy	ACDFs	6.78	4943
+Diamond no Ace: Act II	EGUi	8.26	284
+Hakuouki: Hekketsuroku	ADJOpt	7.57	1478
+SoniAni: Super Sonico The Animation	Mb	6.07	8523
+Ai no Utagoe wo Kikasete	DGIb	7.76	991
+Naruto: Akaki Yotsuba no Clover wo Sagase	BEF	6.56	6003
+Dragon Ball Super: Super Hero	ACEFQo	7.56	1489
+Urusei Yatsura	ABDEFHI	7.73	1076
+Aggressive Retsuko (ONA) 3rd Season	Bjv	7.81	897
+Koisuru Asteroid	GMdf	6.88	4461
+Sakamoto desu ga? Sakamoto deshita?	BGLe	6.81	4808
+ViVid Strike!	ADo	7.00	3969
+Break Blade Movie 1: Kakusei no Toki	ACENPS	7.63	1301
+Kemono no Souja Erin	CD	8.31	233
+Koi Kaze	DHLR	7.04	3791
+Shakugan no Shana S	ACDGHn	7.34	2323
+Captain Tsubasa	EUi	7.34	2336
+Show By Rock!!	BXb	7.04	3804
+Kaleido Star	BCD4	7.91	714
+Nichijou: Nichijou no 0-wa	BEGe	7.40	2069
+Assault Lily: Bouquet	AC	6.48	6460
+Sword Art Online: Progressive Movie - Kuraki Yuuyami no Scherzo	ACFHw	7.59	1412
+Kyuuketsuki Sugu Shinu	BEJNem	7.26	2732
+Nami yo Kiitekure	BDLN#	7.35	2294
+Persona 3 the Movie 2: Midsummer Knight's Dream	ACJ	7.61	1350
+Owari no Seraph: Kyuuketsuki Shahar	ADEJPm	7.18	3132
+Rurouni Kenshin: Meiji Kenkaku Romantan - Seisou-hen	DEHOp	7.97	622
+Fractale	CFI	6.92	4323
+Mind Game	BFHNRW7	7.78	949
+Shounen Maid	MVd	7.28	2626
+Brotherhood: Final Fantasy XV	A	6.91	4367
+Ginga Eiyuu Densetsu: Die Neue These - Kaikou	DINPg	7.76	999
+Touken Ranbu: Hanamaru	ABCDMO	6.83	4725
+Penguin Highway	CIK	7.56	1519
+Yama no Susume	BFMdf	6.83	4727
+Blassreiter	AI	6.89	4431
+Overlord Movie 1: Fushisha no Ou	ACJXw	7.61	1349
+Demi-chan wa Kataritai: Demi-chan no Natsuyasumi	BCGLTm	7.49	1742
+Shoujo☆Kageki Revue Starlight	DGb4	7.66	1232
+Fate/Grand Order: Shinsei Entaku Ryouiki Camelot 1 - Wandering; Agateram	ACJ	6.85	4636
+Gintama°: Aizome Kaori-hen	BEae	8.40	174
+Genshiken 2	BLMa	7.75	1025
+Kyoukaisenjou no Horizon II	ACI	7.49	1724
+One Piece Film: Strong World Episode 0	CEF	7.95	654
+Pokemon (2019)	ABCFs	7.58	1420
+Kabukichou Sherlock	BDK	6.89	4446
+Binan Koukou Chikyuu Bouei-bu LOVE!	BGa	6.83	4705
+s.CRY.ed	ADFIQ	7.36	2234
+Mahou Shoujo Tokushusen Asuka	ADLPn	6.33	7225
+Natsuyuki Rendezvous	DHJNt	7.27	2674
+One Piece Movie 03: Chinjuu-jima no Chopper Oukoku	ACEF	6.87	4538
+Vampire Hunter D	AIJZm	7.02	3903
+Shisha no Teikoku	IOR	6.86	4570
+Shingeki no Kyojin: Chronicle	ADEPYk	7.73	1060
+Hisone to Maso-tan	BCDPW	7.31	2479
+Steamboy	ADFIOP	7.32	2444
+X	ACDHQV	7.40	2094
+Shokugeki no Souma: San no Sara - Kyokuseiryou no Erina	DE	7.46	1836
+Yuri!!! on Ice: Yuri Plisetsky GPF in Barcelona EX - Welcome to The Madness	Ub	7.97	629
+Haikyuu!! Movie 3: Sainou to Sense	EGUi	8.14	420
+Slow Start	BGMf	7.01	3935
+Momo e no Tegami	DJW	7.58	1417
+Grappler Baki: Saidai Tournament-hen	EUY9	7.49	1749
+Kidou Senshi Gundam: Dai 08 MS Shoutai	DFHIPS	8.01	575
+The Animatrix	ADI	7.30	2493
+High Card	ACNQy	7.14	3331
+Kemono Friends	BCFWdv	7.53	1624
+Etotama	ABCe	6.80	4839
+Yume-iro Pâtissière	GV3	7.84	835
+Digimon Adventure tri. 2: Ketsui	ABDF	7.45	1881
+Black Fox	A	6.69	5362
+Naruto Narutimate Hero 3: Tsuini Gekitotsu! Jounin vs. Genin!! Musabetsu Dairansen Taikai Kaisai!!	AE	6.78	4940
+Free! Take Your Marks	GM	7.75	1024
+Yasuke	ACp	5.76	9810
+Kageki Shoujo!!	DGV4	7.75	1029
+Summer Ghost	J	7.86	808
+Given: Uragawa no Sonzai	DGHb0	8.15	402
+One Piece Movie 05: Norowareta Seiken	ACEF	7.13	3376
+JoJo no Kimyou na Bouken: Adventure	CDEFJZm	7.21	2997
+Inazuma Eleven Go	QUi	6.98	4077
+Blue Gender	DFHIPSZg	7.03	3866
+Tears to Tiara	ACF	7.16	3264
+Nekopara OVA	BH	6.93	4280
+Kaibutsu Oujo	ABEJZm	6.98	4078
+Evil or Live	GRYZk	5.79	9701
+Tasogare Otome x Amnesia: Taima Otome	EGHJKZ	7.49	1753
+Yowamushi Pedal: New Generation	EU!	7.65	1253
+Mermaid Melody Pichi Pichi Pitch	BFHVbn	7.15	3291
+Girly Air Force	AIP	6.15	8092
+Hello!! Kiniro Mosaic	BGf	7.50	1705
+Natsume Yuujinchou: Itsuka Yuki no Hi ni	DJMTVd	8.33	221
+Towa no Quon 1: Utakata no Kaben	AIJQ	7.29	2561
+Mugen no Juunin: Immortal	ADFJLOop	7.42	1991
+Haikyuu!! Movie 4: Concept no Tatakai	EGUi	8.19	355
+Hybrid Child	DHIO0	7.54	1600
+Anne Happy♪	BGMf	6.96	4119
+Selector Spread WIXOSS	Rx6	7.35	2302
+Seitokai Yakuindomo* OVA	BEGe	7.86	806
+Dance Dance Danseur	DL4	7.88	767
+Himouto! Umaru-chanS	BL	7.02	3894
+Inugami-san to Nekoyama-san	BG2	6.52	6290
+Kiba	CFX	7.28	2595
+Hidamari Sketch	BGMdf8	7.45	1888
+Aria the Natural	CEIMd	8.17	379
+Naruto: Honoo no Chuunin Shiken! Naruto vs. Konohamaru!!	AEFQo	7.17	3206
+Akagami no Shirayuki-hime: Nandemonai Takaramono, Kono Page	CDHV	7.71	1101
+Rozen Maiden (2013)	ABDL	7.33	2373
+City Hunter	ABEK	7.91	709
+Golden Kamuy 4th Season	AFLNOP	8.27	274
+Tonikaku Kawaii: Seifuku	BEH	7.74	1042
+Nekojiru-sou	BRWv7	7.32	2434
+Higurashi no Naku Koro ni Special: Nekogoroshi-hen	K	7.14	3332
+Gun x Sword	ADFIS	7.26	2720
+Naruto: Dai Katsugeki!! Yuki Hime Shinobu Houjou Dattebayo! - Konoha no Sato no Dai Undoukai	ABCEo	6.86	4558
+Digimon Adventure: Bokura no War Game!	BFIs	7.78	958
+Drifters (OVA)	ABCFLNOXp	7.53	1605
+Mahouka Koukou no Rettousei: Tsuioku-hen	ACI	7.71	1129
+Isekai Quartet Movie: Another World	BCXa	7.47	1806
+Overlord Movie 2: Shikkoku no Eiyuu	ACJXw	7.66	1227
+Yondemasu yo, Azazel-san. (TV)	BJLTe	7.51	1675
+Top wo Nerae 2! Diebuster	ABDISWg	7.62	1331
+Shikabane Hime: Kuro	AEJZ	7.27	2683
+Pokemon: Mewtwo! Ware wa Koko ni Ari	ABCDFs	7.06	3710
+Sousei no Aquarion	ACHIQS	7.09	3592
+Caligula (TV)	AI	6.00	8806
+Cross Road	GM	7.33	2390
+Honobono Log	HMd	7.33	2400
+Shoukoku no Altair	CDEFOP	7.55	1540
+Macross Δ	AHIPSbg	7.27	2668
+Yu☆Gi☆Oh! The Dark Side of Dimensions	EFx	7.49	1757
+Detective Conan Movie 06: The Phantom of Baker Street	EFKh	8.29	254
+Grisaia: Phantom Trigger The Animation	AG	6.91	4371
+Tsukuyomi: Moon Phase	BCHLm	6.94	4201
+Tenchi Souzou Design-bu	BCLTej)	7.16	3265
+Kimetsu no Yaiba: Jougen Shuuketsu, Soshite Katanakaji no Sato e	ACEO	7.54	1575
+Keroro Gunsou	BEISa	7.69	1160
+Yu☆Gi☆Oh! Zexal	ACEx	6.39	6931
+Dragon Ball GT: Gokuu Gaiden! Yuuki no Akashi wa Suushinchuu	ABCEFQo	6.54	6111
+The iDOLM@STER Cinderella Girls	BDb5	7.15	3276
+Non Non Biyori Movie: Vacation	LMdf	8.25	293
+Druaga no Tou: The Sword of Uruk	CF	7.19	3094
+Endro~!	CMf	6.92	4322
+Heike Monogatari	DOp	7.77	970
+Shuumatsu no Walküre II	ACDLT	7.54	1584
+Candy Boy: Nonchalant Talk of the Certain Twin Sisters in Daily Life	GHl2	6.78	4914
+Gatchaman Crowds Insight	AIQ	7.24	2833
+New Game! Watashi, Shain Ryokou tte Hajimete nanode...	Bf	7.40	2068
+Kuma Miko	BLM	6.31	7314
+Cool Doji Danshi	Md	7.87	788
+.hack//Roots	CDFw	6.87	4496
+Area no Kishi	BEGUi	7.17	3172
+Ibara no Ou	AIKLck	6.89	4444
+Mouretsu Pirates	IWg	7.15	3292
+Saint Seiya: The Lost Canvas - Meiou Shinwa 2	AEFJQo	8.09	465
+Ayakashi: Japanese Classic Horror	CKNOZ	7.39	2115
+Love Live! Nijigasaki Gakuen School Idol Doukoukai	GMb5	7.51	1678
+Toaru Hikuushi e no Tsuioku	FHP	7.61	1371
+Dog Days''	ACFX	6.87	4504
+Yi Ren Zhi Xia 2	AJQ	7.38	2145
+Garo: Vanishing Line	ACJT	7.13	3399
+Gundam Build Fighters	AIS	7.74	1037
+Kimi ni Todoke: Kataomoi	HV	7.18	3122
+Re:Zero kara Hajimeru Break Time	B	6.64	5626
+Toshokan Sensou	ABHNP	7.44	1916
+Sasameki Koto	BGHL2	7.06	3712
+Kemonozume	AHJTZ	7.35	2288
+Ookamikakushi	AJKZ	6.30	7409
+Free!: FrFr - Short Movie	BU	7.63	1306
+Bubuki Buranki	ADIS	6.25	7649
+Nanatsu no Taizai Movie 2: Hikari ni Norowareshi Mono-tachi	ACEF	7.13	3374
+Shugo Chara! Party!	BCGVn	6.64	5632
+Moyashimon	BGJLv3	7.56	1515
+Persona 3 the Movie 3: Falling Down	ACJ	7.60	1380
+Juu Ou Sei	ADFIKVk	7.21	2998
+Gunslinger Stratos The Animation	AI	6.06	8547
+Giniro no Kami no Agito	CDFHI	7.06	3731
+Yuru Yuri Nachuyachumi!	Bef2	7.85	829
+Digimon Adventure tri. 3: Kokuhaku	ABDF	7.62	1318
+Kamisama Dolls	AJL	7.00	4010
+Mo Dao Zu Shi: Wanjie Pian	ACDFKOTq	8.60	85
+Omoi, Omoware, Furi, Furare	DGHVl	7.27	2677
+Koukyuu no Karasu	CKOTt	7.50	1712
+Mardock Scramble: The First Compression	AIR	7.43	1942
+Minami-ke Okawari	BGLMf	7.33	2363
+Pokemon Movie 13: Genei no Hasha Zoroark	ACFs	6.85	4617
+Komori-san wa Kotowarenai!	BGM	6.24	7692
+One Piece Movie 07: Karakuri-jou no Mecha Kyohei	ACEF	7.20	3040
+Nyanko Days	BMf&	6.62	5719
+High Score Girl: Extra Stage	BGLlwz	7.98	606
+Fudanshi Koukou Seikatsu	BGVu	6.52	6277
+Captain Tsubasa (2018)	EUi	7.40	2079
+Accel World: Infinite∞Burst	AGHIw	6.62	5729
+Code Geass: Hangyaku no Lelouch II - Handou	AGIPQS	7.65	1246
+Sugar Apple Fairy Tale	CFHV8	7.33	2379
+Release the Spyce	AG	6.94	4220
+Kidou Senshi Zeta Gundam	DHIPSg	7.89	756
+Da Wang Rao Ming	ABCF	7.54	1592
+One Piece: Heart of Gold	ABCDEF	7.50	1715
+Full Metal Panic! The Second Raid: Wari to Hima na Sentaichou no Ichinichi	B	7.66	1239
+Final Fantasy: The Spirits Within	I	6.32	7278
+Rinne no Lagrange	ABIS	6.90	4403
+Fate/Extra: Last Encore - Illustrias Tendousetsu	AC	6.51	6310
+Hetalia: The Beautiful World	BOaev	7.42	2011
+Xian Wang de Richang Shenghuo 3	BCFG	7.31	2490
+Ryman's Club	NUj	7.37	2184
+Quanzhi Fashi II	ACG	6.76	5019
+Major S2	EUi	8.19	363
+Magic Kaito	BEFH	7.78	948
+Dareka no Manazashi	DM	7.32	2413
+Shiki Specials	EJKRYZcm	7.76	989
+Fullmetal Alchemist: Premium Collection	BCE	7.30	2527
+Sekaiichi Hatsukoi OVA	BDH0	7.87	783
+Persona 3 the Movie 4: Winter of Rebirth	ACJ	8.02	557
+Kidou Senshi Gundam: The Origin	AEIPSg	8.33	218
+Ansatsu Kyoushitsu: Kagaijugyou-hen	ABEG	7.67	1202
+Usagi Drop Specials	Mdt1	7.94	669
+Gabriel DropOut Specials	BEGJTf	7.62	1323
+Major S5	EUi	8.40	177
+Naruto: Shippuuden - Sunny Side Battle	BCE3	7.56	1516
+Detective Conan Movie 01: The Timed Skyscraper	BEFKh	7.85	818
+Subarashiki Kono Sekai The Animation	AF	6.13	8214
+Giant Killing	DLUi	7.54	1597
+Pale Cocoon	DI	7.29	2582
+Gintama: The Semi-Final	ABEOaep	8.47	140
+Bananya	BMs	6.76	5031
+Maison Ikkoku	BDHLN	8.19	362
+Bem	AJT	6.06	8541
+Sengoku Basara Ni	AOQop	7.51	1681
+Kanojo ga Koushaku-tei ni Itta Riyuu	CHXq	7.44	1909
+Slayers Next	BCF	8.02	559
+xxxHOLiC Shunmuki	BDJKL	8.04	535
+Lupin III (2015)	ABFKLN	7.90	726
+Dragon Quest: Dai no Daibouken (2020)	ACEF	7.74	1034
+Phantasy Star Online 2 The Animation	AGIw	6.31	7320
+Higurashi no Naku Koro ni Kaku: Outbreak	KRYZc	7.21	2994
+Majutsushi Orphen Hagure Tabi	ACDFo	5.83	9538
+Chuunibyou demo Koi ga Shitai! Ren Specials	B	7.13	3393
+Rougo ni Sonaete Isekai de 8-manmai no Kinka wo Tamemasu	CX	6.94	4223
+R.O.D: The TV	ABDFIQ	7.53	1632
+Kai Byoui Ramune	EJKR%	7.16	3262
+Escaflowne	CDFHISX	7.06	3728
+Gintama: Shiroyasha Koutan	ABIOa	8.35	206
+Natsume Yuujinchou Movie: Utsusemi ni Musubu	DJMTVd	8.41	169
+xxxHOLiC Rou	JKL	8.19	357
+Jikan no Shihaisha	AEJ	6.30	7384
+Major S3	EUi	8.23	310
+Blade of the Immortal	AFJLOp	6.82	4754
+Maria-sama ga Miteru	D2	7.29	2575
+Lodoss-tou Senki	ACF	7.36	2225
+Fate/Grand Order: Shuukyoku Tokuiten - Kani Jikan Shinden Solomon	ACJX	7.80	910
+Kobayashi-san Chi no Maid Dragon S: Nippon no Omotenashi - Attend wa Dragon desu	CM	7.82	873
+"Bungaku Shoujo" Movie	DGHK	7.34	2327
+Kidou Butouden G Gundam	BDFHISUgo	7.57	1456
+One Piece Movie 08: Episode of Alabasta - Sabaku no Oujo to Kaizoku-tachi	ACEF	7.32	2435
+King's Raid: Ishi wo Tsugumono-tachi	ACF	6.02	8708
+One Piece: Episode of Nami - Koukaishi no Namida to Nakama no Kizuna	ACEF	8.12	431
+Date A Bullet: Nightmare or Queen	AIX	7.63	1303
+Toaru Kagaku no Railgun: Misaka-san wa Ima Chuumoku no Mato desu kara	ACIQ	7.45	1862
+JoJo no Kimyou na Bouken: Phantom Blood	AEFZm	7.71	1116
+Youkai Apartment no Yuuga na Nichijou	GJMT	7.18	3116
+Magic Knight Rayearth	BCDFVXn	7.47	1814
+Captain Earth	AHISg	6.40	6880
+Piano no Mori	DGLb	7.62	1341
+Majin Tantei Nougami Neuro	BEJKTh	7.59	1405
+Oemojisangjuui	ADJ	7.53	1629
+Sumomomo Momomo: Chijou Saikyou no Yome	ABHLo	6.85	4624
+Fate/Grand Order: Shinsei Entaku Ryouiki Camelot 2 - Paladin; Agateram	ACJ	7.58	1437
+Minami-ke Okaeri	BGLMf	7.55	1530
+IDOLiSH7	Db(	7.71	1115
+Bakuten Shoot Beyblade 2002	ABEFIU	6.70	5346
+R.O.D: Read or Die	AFIKNO	7.63	1294
+Kuroko no Basket NG-shuu	BEGUi	7.66	1225
+Wolf's Rain OVA	DFIJR	8.00	594
+K: Seven Stories Movie 1 - R:B - Blaze	ADJQ	7.41	2034
+Fate/Grand Order: Zettai Majuu Sensen Babylonia - Initium Iter	ACJ	7.15	3311
+Final Fantasy VII: Last Order	ACDFI	7.30	2526
+Mahoutsukai no Yome: Nishi no Shounen to Seiran no Kishi	CDET	7.58	1415
+Durarara!!x2 Shou: Watashi no Kokoro wa Nabe Moyou	AJK	7.67	1208
+Yuru Camp△ Movie	MNdf	8.47	138
+Petshop of Horrors	JKZt	7.24	2810
+Rekka no Honoo	AEFQo	7.34	2319
+Wu Liuqi: Zui Qiang Fa Xing Shi	ABDKQo	8.21	334
+Shingeki no Kyojin Season 2 Movie: Kakusei no Houkou	ADEYk	7.83	870
+Sekaiichi Hatsukoi Movie: Yokozawa Takafumi no Baai	BDHj01	7.86	807
+Fushigi no Umi no Nadia	BFHIO	7.52	1657
+Kodomo no Omocha (TV)	BDHVl#	8.06	502
+xxxHOLiC Movie: Manatsu no Yoru no Yume	BDJKLR	7.94	671
+Sword Art Online: Sword Art Offline - Extra Edition	B	6.57	5994
+Kanon	DHJ	7.07	3684
+Bakugan Battle Brawlers: New Vestroia	CFx	6.52	6267
+Kuroko no Basket 2nd Season NG-shuu	BUi	7.71	1125
+Love Live! Superstar!!	GMb5	7.97	616
+Love Stage!!: Chotto ja Nakutte	BHNu0#	7.38	2151
+Godzilla: S.P	AIKSW	6.65	5587
+Naruto: Shippuuden - Shippuu! "Konoha Gakuen" Den	AEGo	7.14	3352
+Bishoujo Senshi Sailor Moon R: The Movie	DHVn	7.71	1103
+Housekishou Richard-shi no Nazo Kantei	DKNj	7.19	3096
+Afro Samurai Movie	AFYp	7.54	1589
+Mahou Shoujo Lyrical Nanoha A's	ABDQn	7.97	617
+Non Non Biyori: Okinawa e Ikukoto ni Natta	GLMdf	7.64	1264
+Major S4	EUi	8.19	364
+Kami nomi zo Shiru Sekai: Flag 0	BEJ	6.89	4447
+One Piece Movie 09: Episode of Chopper Plus - Fuyu ni Saku, Kiseki no Sakura	ACEF	7.45	1871
+Goku Sayonara Zetsubou Sensei	BEGae	7.81	903
+Detective Conan Movie 03: The Last Wizard of the Century	BEFKh	8.03	544
+Tatakau Shisho: The Book of Bantorra	ACQ	7.20	3023
+Idoly Pride	b5	7.42	2015
+Karas	ACIQY	7.37	2209
+D-Frag!*	BL	7.32	2411
+Chi's Sweet Home	BLM&	7.67	1205
+Joshikausei	BGMf	5.81	9639
+Tenshi no 3P!	GMb	6.61	5757
+Tokyo 24-ku	IKQ	6.35	7142
+Toradora! Recap	BGH	7.44	1915
+Revisions	AIS	6.03	8702
+Kimi wa Kanata	CDX	5.88	9352
+Shakugan no Shana Movie	ACGHn	7.37	2189
+Suki tte Ii na yo. Dareka ga	GHV	7.24	2820
+Uchouten Kazoku 2	BCDMT	8.09	478
+Tegamibachi Reverse	CEF	7.73	1074
+Ramen Daisuki Koizumi-san	Bf3	6.54	6157
+Hakkenden: Touhou Hakken Ibun 2nd Season	ACKTV	7.61	1359
+Hortensia Saga	ACF	5.83	9563
+Koukaku Kidoutai Arise: Ghost in the Shell - Border:1 Ghost Pain	INRSh	7.44	1927
+Sword Art Online II: Sword Art Offline II	B	6.58	5945
+Machikado Mazoku: 2-choume	BCGfn	7.86	801
+Hakumei to Mikochi	CLMd	7.68	1179
+Shin Tennis no Ouji-sama	EGU	7.54	1582
+Yu☆Gi☆Oh! Arc-V	ACEx	6.70	5315
+Mushikaburi-hime	CDHt	6.84	4674
+Bakuon!!	BLMf	6.48	6461
+Heroine Tarumono! Kiraware Heroine to Naisho no Oshigoto	G(	7.27	2700
+To Be Hero	B	6.96	4129
+K-On!: Ura-On!	B	6.36	7086
+Break Blade Movie 2: Ketsubetsu no Michi	ACENPS	7.71	1104
+School Rumble San Gakki	BEGHel	7.29	2587
+Detective Conan Movie 02: The Fourteenth Target	BEFKh	7.88	768
+Asura Cryin' 2	AJS	7.25	2766
+Fuuto Tantei	AJKLh	7.33	2396
+Kamisama Hajimemashita: Kamisama, Shiawase ni Naru	BCHTV	8.15	404
+Paniponi Dash!	BEGae	7.43	1949
+Soredemo Machi wa Mawatteiru	BLM	7.44	1940
+One Punch Man 2nd Season Commemorative Special	ABLQa	6.98	4059
+Tsubasa: Shunraiki	ACDEFH	8.10	457
+Major S6	EUi	8.33	220
+Rental Magica	CJK	7.01	3933
+Detective Conan Movie 05: Countdown to Heaven	BEFKh	8.12	432
+Kamichu!	BDJMWd	7.36	2251
+Mouryou no Hako	JKORch	7.15	3293
+AKB0048	Ib5	7.36	2239
+Ayashi no Ceres	DFHJRVZcq	7.19	3085
+Kidou Senshi Gundam 00 Movie: A Wakening of the Trailblazer	AISg	7.30	2504
+Hibike! Euphonium Movie 3: Chikai no Finale	DGb4	7.74	1038
+Terra e... (TV)	ADEIPg	7.88	772
+Dogs: Bullets & Carnage	AL	7.31	2473
+Denpa Onna to Seishun Otoko: Mayonaka no Taiyou	BI	7.29	2549
+Houkago Teibou Nisshi	GLMdf3	7.42	2014
+Overlord: Ple Ple Pleiades - Nazarick Saidai no Kiki	ABCX	6.93	4284
+Isekai One Turn Kill Neesan: Ane Douhan no Isekai Seikatsu Hajimemashita	BCLX	6.05	8614
+Rozen Maiden: Ouvertüre	ABDL	7.72	1090
+Acchi Kocchi: Place=Princess	BGHMde	7.46	1840
+Detective Conan Movie 04: Captured in Her Eyes	BEFKh	8.03	545
+Hana yori Dango	DGHVl	7.61	1361
+Gochuumon wa Usagi desu ka? Bloom	Mdfj	7.93	684
+Gunslinger Girl: Il Teatrino	ADIP	7.13	3401
+Doraemon (1979)	BCEFIsv	7.79	936
+Fullmetal Alchemist: Brotherhood - 4-Koma Theater	BCa	7.46	1848
+Ookami to Koushinryou II: Holo no Short Anime	CN	7.05	3779
+Magia Record: Mahou Shoujo Madoka☆Magica Gaiden 2nd Season - Kakusei Zenya	DRcn	6.98	4053
+Monochrome Factor	AJ0	6.94	4215
+One Piece: Episode of Merry - Mou Hitori no Nakama no Monogatari	ACEF	8.19	365
+Hetalia Axis Powers Movie: Paint it, White	BOa	7.06	3737
+Shangri-La	ADI	7.05	3786
+Harmony	INR	6.89	4440
+Le Chevalier D'Eon	JKO	7.19	3059
+School Rumble: Ichi Gakki Hoshuu	BEGH	7.72	1091
+Break Blade Movie 3: Kyoujin no Ato	ACENPS	7.78	955
+Active Raid: Kidou Kyoushuushitsu Dai Hachi Gakari	BISh	5.85	9449
+Kingsglaive: Final Fantasy XV	A	7.41	2043
+One Piece 3D: Mugiwara Chase	ACEF	6.94	4218
+Shin Kidou Senki Gundam Wing: Endless Waltz Special	ADIPSg	7.78	954
+Slow Loop	Mdf3	7.24	2818
+Gunnm	DILS	7.06	3733
+Mirai Nikki (TV): Ura Mirai Nikki	BEJ	6.47	6504
+Senki Zesshou Symphogear G	AIb5	7.46	1833
+Ikoku Meiro no Croisée The Animation	LMOd	7.42	2016
+Seitokai Yakuindomo Movie	BEGe	7.83	869
+Bishoujo Senshi Sailor Moon Crystal Season III	CHTVn	7.75	1021
+Nobunaga Concerto	BEHOr	7.54	1579
+Love Hina Christmas Special: Silent Eve	BEH	7.31	2446
+Tottoko Hamtarou	BFsv	6.99	4031
+Yowamushi Pedal: Glory Line	EU!	7.58	1448
+Kidou Tenshi Angelic Layer	BDEIUW	7.26	2729
+Mini Dragon	B	7.35	2293
+Break Blade Movie 4: Sanka no Chi	ACENPS	7.83	854
+Karakai Jouzu no Takagi-san Movie	EGdz	8.53	115
+Boku no Tonari ni Ankoku Hakaishin ga Imasu.	BGt	6.65	5575
+Detective Conan Movie 13: The Raven Chaser	AEKh	8.21	329
+Amatsuki	ACKOTrt	6.88	4480
+Suki tte Ii na yo. Mei and Marshmallow	GHV	6.83	4701
+Wizard Barristers: Benmashi Cecil	ACSh	6.17	8042
+Gokushufudou Season 2	BNey	7.55	1552
+Harmonie	DGMR	7.24	2836
+Yamada-kun to 7-nin no Majo PV	BEGJ	7.26	2728
+Peace Maker Kurogane	ABEOp	7.30	2512
+Murder Princess	ACF	6.98	4056
+Dragon, Ie wo Kau.	BCEd	6.41	6828
+Gin no Guardian II	CF	6.52	6280
+Hakuouki: Reimeiroku	ADJOpt	7.43	1962
+Kidou Senshi Gundam 0080: Pocket no Naka no Sensou	DIPSg	7.96	634
+Digimon Adventure tri. 4: Soushitsu	ABDF	7.28	2641
+Gingitsune	JLMT	7.16	3254
+Haiyore! Nyaruko-san F	BHIa	7.44	1904
+Boku ga Aishita Subete no Kimi e	HI	7.44	1895
+Minami-ke Tadaima	BGLMf	7.65	1256
+Planet With	AIS	7.16	3233
+Imawa no Kuni no Alice	AEJRck6	7.29	2558
+Senyuu. 2	ABCEa	7.42	1997
+Pokemon Movie 14 White: Victini to Kuroki Eiyuu Zekrom	BCDFs	6.61	5782
+Taisou Zamurai	U	7.24	2792
+M3: Sono Kuroki Hagane	ADIKRS	6.57	5989
+Pokemon Generations	ACFsx	7.46	1830
+Fate/Grand Order: Moonlight/Lostroom	ACJ	6.31	7348
+Shijou Saikyou no Deshi Kenichi OVA	ABEGo	7.88	764
+18if	JK	6.13	8215
+Captain Tsubasa: Road to 2002	EUi	7.44	1896
+Eikoku Koi Monogatari Emma	DHLO	7.62	1319
+Free! Movie 4: The Final Stroke - Zenpen	GU	7.73	1070
+Dragon Ball Movie 3: Makafushigi Daibouken	ABCEFIQ	6.82	4761
+Kuma Kuma Kuma Bear Punch!	BCFX	7.27	2667
+Samurai Deeper Kyou	BEFJOp	6.90	4405
+Saint Seiya: Meiou Hades Juuni Kyuu-hen	ACEFIT	8.05	525
+The Sky Crawlers	DPW	7.27	2657
+Kino no Tabi: The Beautiful World - Nanika wo Suru Tame ni - Life Goes On.	CDF	7.74	1045
+Kunoichi Tsubaki no Mune no Uchi	BEfo	7.16	3218
+Break Blade Movie 5: Shisen no Hate	ACENPS	7.81	900
+Ao no 6-gou	AEFIPSW	7.01	3942
+Kamikaze Kaitou Jeanne	ADHJKTVnq	7.46	1852
+Shounen Onmyouji	ACOTV	7.55	1541
+Gintama: Nanigoto mo Saisho ga Kanjin nanode Tashou Senobisuru Kurai ga Choudoyoi	ABEIOSap	8.08	490
+Ginga Kikoutai Majestic Prince	AGILSg	7.33	2398
+Birdie Wing: Golf Girls' Story	U	7.52	1650
+Detective Conan Movie 14: The Lost Ship in the Sky	AEKh	8.11	447
+Yami no Matsuei	BCDVZm0	7.03	3827
+Persona 5 the Animation: The Day Breakers	ACJ	7.06	3708
+Detective Conan Movie 08: Magician of the Silver Sky	BEFKh	8.06	512
+Seven Knights Revolution: Eiyuu no Keishousha	ACF	6.31	7327
+Ange Vierge	CFG	5.99	8873
+Little Busters! EX	BDGHJ	7.70	1138
+Owaranai Seraph: Nagoya-hen	BEa	7.33	2369
+School Days: Valentine Days	BGH	5.80	9665
+Break Blade Movie 6: Doukoku no Toride	ACENPS	7.68	1176
+Gensoumaden Saiyuuki	ABDEFJT	7.55	1551
+Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka II: Past & Future	ACF	6.84	4655
+Junjou Romantica OVA	BDH0	7.70	1153
+Detective Conan Movie 10: Requiem of the Detectives	BEFKh	8.03	546
+Kimi wo Aishita Hitori no Boku e	HI	7.37	2170
+Recorder to Randoseru Do♪	BGLM	6.64	5627
+Marmalade Boy	BDHV	7.44	1932
+Hibike! Euphonium: Kakedasu Monaka	DGb4	7.47	1802
+Amagami SS: Tachibana Miya-hen - Imouto	G	7.19	3081
+Durarara!!x2 Ketsu: Dufufufu!!	AJK	7.56	1491
+Slayers Try	BCF	7.81	896
+Yuru Yuri Nachuyachumi!+	Bef2	7.77	974
+Saredo Tsumibito wa Ryuu to Odoru	ACDI	5.78	9736
+Youjo Senki: Sabaku no Pasta Daisakusen	ACPXq	7.44	1920
+Wake Up, Girls!	Db5	7.00	3970
+Osomatsu-san 2nd Season	Bae	7.60	1379
+Noblesse: Pamyeol-ui Sijak	AFJ	7.24	2809
+AkaKill! Gekijou	B	6.51	6295
+Kidou Senshi Gundam Thunderbolt	ADIPSg	7.94	656
+Kaijin Kaihatsu-bu no Kuroitsu-san	BCj	6.73	5199
+Blue Dragon	BCFJ	6.38	6977
+Toaru Majutsu no Index-tan	Ba	6.91	4337
+91 Days: Toki no Asase/Subete no Kinou/Ashita, Mata Ashita	ADOy	6.89	4428
+Galilei Donna	AFI	6.42	6764
+Totsukuni no Shoujo	EJ	7.55	1563
+Natsu no Arashi!	BEHJr	7.24	2807
+Kingdom 4th Season	ALOP	8.75	41
+Sore ga Seiyuu!	BMj#	7.04	3806
+Aa! Megami-sama!	BHJL	7.29	2538
+Bishoujo Senshi Sailor Moon S: Kaguya-hime no Koibito	BCDFHVn	7.69	1170
+Wu Liuqi: Xuanwu Guo Pian	ABDFKQo	8.40	176
+Aggressive Retsuko: We Wish You a Metal Christmas	Bv	7.24	2821
+Cardfight!! Vanguard	Ax	7.01	3944
+Tonikaku Kawaii: Kaisou	BEH	7.37	2210
+Yuru Camp△ Specials	Mdf	7.56	1508
+Seto no Hanayome OVA	BEGHa	7.82	876
+Sekkou Boys	Bbv(	6.25	7637
+Build Divide: Code Black	Cx	6.39	6909
+Ojamajo Doremi	B	7.29	2581
+Mahou Shoujo Lyrical Nanoha StrikerS	ABDQn	7.62	1338
+Love Hina Haru Special: Kimi Sakura Chiru Nakare!!	BEFH	7.18	3126
+Under the Dog	AIc	6.25	7615
+Kidou Senkan Nadesico	AEHIPSag	7.49	1720
+Captain Herlock	ADIg	7.33	2386
+Pokemon Movie 18: Ring no Choumajin Hoopa	CFs	6.57	5992
+Holo no Graffiti	B	8.25	290
+Quanzhi Fashi III	ACG	7.36	2231
+Durarara!!x2 Ten: Onoroke Chakapoko	AJK	7.53	1606
+Tales of Symphonia The Animation: Sylvarant-hen	ACFo	7.14	3335
+Genshiken Nidaime	BLMa	7.43	1960
+Battery	DUi	5.71	9991
+Digimon Adventure 02: Diablomon no Gyakushuu	BDFIs	7.26	2715
+Kaguya-sama wa Kokurasetai: Ultra Romantic Teaser PV - Ishigami Yuu wa Kataritai	BG	8.15	403
+Hajime no Ippo: Boxer no Kobushi	EU9	8.09	473
+World Destruction: Sekai Bokumetsu no Rokunin	CF	6.94	4203
+Yu☆Gi☆Oh! (Movie)	BCEFx	6.89	4450
+Muhyo to Rouji no Mahouritsu Soudan Jimusho	EJKT	6.71	5263
+Naruto x UT	ACE	7.37	2175
+Tenchi Muyou! Ryououki	ABIg	7.61	1369
+Kuroko no Basket: Baka ja Katenai no yo!	EGUi	7.54	1577
+Initial D Extra Stage	ADL!	7.31	2482
+Mikakunin de Shinkoukei: Kamoniku tte Midori-ppoi Aji ga Suru no ne.	BH	7.13	3373
+Seikai no Monshou	AHIPg	7.64	1267
+MÄR	ABCEFX	7.25	2754
+Tetsuwan Birdy Decode:02	ABIL	7.71	1119
+Kamichama Karin	BCGHVn	7.21	2999
+KanColle: Itsuka Ano Umi de	AGIMP	6.30	7386
+Yoake Tsugeru Lu no Uta	CFJWb	7.39	2102
+Stand By Me Doraemon	BEIs	8.09	468
+Bakemonogatari Recap	HJK	7.29	2542
+Rurouni Kenshin: Meiji Kenkaku Romantan - Ishinshishi e no Chinkonka	DEOp	7.55	1537
+Dive!!	BU	6.08	8466
+Dragon Ball: Ossu! Kaettekita Son Gokuu to Nakama-tachi!!	ABCEF	6.83	4712
+Koukaku Kidoutai Arise: Ghost in the Shell - Border:2 Ghost Whispers	INRSh	7.48	1763
+Mai-Otome	BCD	7.28	2604
+Hacka Doll The Animation	BI	6.36	7079
+One Piece: Romance Dawn Story	ACEF	7.34	2311
+Dorohedoro: Ma no Omake	ABCLZ	7.10	3548
+Yes ka No ka Hanbun ka	DN0#	7.09	3572
+Neppuu Kairiku Bushi Road	ACIS	7.16	3229
+Shoujo Kakumei Utena: Adolescence Mokushiroku	CDHn27	7.63	1299
+Oban Star-Racers	AFIS!	7.50	1714
+Wu Shan Wu Xing (2020)	ACOo	7.84	834
+Fate/Grand Carnival	BCJ	7.81	902
+Hadashi no Gen	DOW	7.77	968
+Love Live! School Idol Project OVA	GMb5	6.85	4609
+Fukigen na Mononokean Tsuzuki	BJT	7.58	1439
+Bayonetta: Bloody Fate	ACQT	6.62	5732
+Bubblegum Crisis	FINS	7.31	2470
+Genshiken OVA	BLMa	7.63	1308
+Koro-sensei Quest!	BE	7.03	3834
+Code Geass: Hangyaku no Lelouch Picture Drama	BGM	6.92	4316
+Detective Conan Movie 07: Crossroad in the Ancient Capital	BEFKh	7.80	908
+One Piece: Episode of Luffy - Hand Island no Bouken	ACEF	7.58	1419
+Dr. Stone: Stone Wars - Kaisen Zenya Special Eizou	EFIck	7.17	3181
+Kitaku-bu Katsudou Kiroku	BGM	6.78	4935
+One Room: Second Season	M	6.10	8351
+Sword Art Online: Alicization - War of Underworld Reflection	ACFw	6.84	4687
+86 Special Edition: Senya ni Akaku Hinageshi no Saku	ADIP	6.86	4572
+Suki na Mono wa Suki Dakara Shou ga Nai!!	BDGH0	6.64	5635
+Digimon Adventure tri. 5: Kyousei	ABDF	7.16	3252
+Aggressive Retsuko (ONA) 4th Season	Bjv	7.28	2628
+Kidou Senshi Gundam: Suisei no Majo Season 2	AGISg	8.19	359
+Saint Seiya: Meiou Hades Meikai-hen	ACEFIT	7.75	1015
+Bokura wa Minna Kawai-sou: Hajimete no	GLMz	7.64	1273
+Ame wo Tsugeru Hyouryuu Danchi	C	7.31	2466
+Koutetsujou no Kabaneri Movie 1: Tsudou Hikari	ACDOYZk	7.55	1528
+Ginban Kaleidoscope	DHJU4	7.30	2530
+Zoids	ABFIS	7.36	2224
+Orient: Awajishima Gekitou-hen	ACEFOp	7.04	3799
+Dolls' Frontline	ADIP	5.88	9330
+Baka to Test to Shoukanjuu Specials	BG	7.28	2632
+Tales of Vesperia: The First Strike	ACFP	7.57	1450
+Dragon Ball Z: Saiya-jin Zetsumetsu Keikaku	BCEFI	6.73	5189
+Gegege no Kitarou (2018)	BEJTZ	7.20	3013
+Piano no Mori (TV) 2nd Season	DGLb	7.42	1994
+Tight-rope	H0	6.99	4029
+Jujutsu Kaisen Official PV	CEG	7.67	1216
+Tenshi Kinryouku	ADHJVq	6.27	7541
+Higurashi no Naku Koro ni Kai Specials	Ba	7.16	3259
+Kuroko no Basket: Oshaberi Shiyokka	EGUi	7.28	2599
+Ani ni Tsukeru Kusuri wa Nai! 2	BGM	7.73	1063
+Kino no Tabi: The Beautiful World - Byouki no Kuni - For You	CDF	7.68	1185
+Shirobako Movie	BDNju	7.66	1231
+Houkago Saikoro Club	BEGfx	6.71	5294
+Romeo no Aoi Sora	DFMO	8.32	231
+Detective Conan Movie 09: Strategy Above the Depths	BEFKh	7.79	935
+Azur Lane: Bisoku Zenshin!	BIMPf	7.02	3883
+Phi Brain: Kami no Puzzle - Orpheus Order-hen	AKx6	7.26	2743
+Koutetsujou no Kabaneri Movie 2: Moeru Inochi	ACDOYZk	7.56	1510
+Edens Zero 2nd Season	ACEFIg	7.45	1882
+ēlDLIVE	AEIgh	6.10	8366
+Ashita no Joe 2	DEU9	8.71	49
+Code Geass: Hangyaku no Lelouch R2 Special Edition - Zero Requiem	APQS	7.78	956
+Kimi ni Todoke 2nd Season: Minitodo Gekijou	BHV	7.32	2431
+Goblin Slayer: Bouken Kiroku Youshi - Adventure Sheet	ACF	6.25	7661
+Re:Zero kara Hajimeru Isekai Seikatsu - Memory Snow - Manner Movie	CXaq	7.49	1732
+Kamisama Kazoku	BCDH	7.10	3556
+Non Non Biyori Repeat: Hotaru ga Tanoshinda	GLMdf	7.85	811
+Wave!! Surfing Yappe!! (TV)	MU	5.83	9534
+Mirai Shounen Conan	DFI	8.10	462
+Carnival Phantasm EX Season	BJ	7.46	1842
+Kuroko no Basket: Mou Ikkai Yarimasen ka	BEGUi	7.60	1378
+Cowboy Bebop: Yose Atsume Blues	INg	7.41	2022
+Musekinin Kanchou Tylor	BINPag	7.86	803
+Quanzhi Gaoshou: Dianfeng Rongyao	Aw	8.05	524
+Shin Kidou Senki Gundam Wing: Endless Waltz	ADIPSWg	7.74	1049
+Bakuten Shoot Beyblade G Revolution	ABEFIU	6.94	4233
+Pokemon Movie 14 Black: Victini to Shiroki Eiyuu Reshiram	BCDFs	6.61	5781
+Soukyuu no Fafner: Dead Aggressor	ADIPS	7.26	2749
+RideBack	ADGILS	7.27	2681
+Kara no Kyoukai Movie: Mirai Fukuin - Extra Chorus	DJK	7.46	1854
+Free! Movie 1: Timeless Medley - Kizuna	GU	7.58	1438
+Kidou Senshi Gundam: Gyakushuu no Char	DIPSg	7.66	1223
+Dragon Ball Kai: Mirai ni Heiwa wo! Goku no Tamashii yo Eien ni	ABCEIQ	7.52	1654
+Asobi Asobase: Cosplay Taikai/Otona no Watashi e	BGLe	7.52	1647
+Natsu e no Tunnel, Sayonara no Deguchi	DIK	7.43	1944
+Kara no Kyoukai Remix: Gate of Seventh Heaven	AHKQc	7.55	1561
+Inazuma Eleven Go: Galaxy	EQUi	6.64	5660
+Toaru Kagaku no Railgun: Motto Marutto Railgun	B	6.85	4600
+Fairy Gone Part 2	ACP	6.35	7132
+Chobits: Chibits	BH	6.97	4103
+Bakugan Battle Brawlers: Gundalian Invaders	ACFx	6.30	7360
+Shiyan Pin Jiating	IM	6.31	7329
+Planetarian: Hoshi no Hito	DI	7.83	868
+Air Gear Special	EU	7.27	2689
+Detective Conan Movie 15: Quarter of Silence	BEFKh	8.01	568
+Vatican Kiseki Chousakan	DJK	6.40	6856
+Macross Plus	DHINPSg	7.71	1127
+Tamayura: Hitotose	BDMdf	7.32	2425
+Nisekoimonogatari	b	6.78	4941
+Koukaku Kidoutai: Shin Movie	AIKNRSWh	7.44	1928
+Girls & Panzer: Kore ga Hontou no Anzio-sen desu!	GPU	7.71	1113
+Kimagure Orange☆Road	BDEGHQ	7.53	1625
+Lost Song	CD	6.91	4348
+Ensemble Stars!	Gb(	6.95	4188
+Shinigami no Ballad.	CDJR	6.89	4425
+Macross: Do You Remember Love?	AHIPSbg	7.94	658
+Chuubyou Gekihatsu Boy	BG	6.76	5034
+Ling Qi 2	ABJ0	7.48	1765
+Zettai Karen Children	ABEJ	7.29	2568
+Senki Zesshou Symphogear GX	AIb5	7.44	1937
+Turn A Gundam	ADFHIPSWg	7.74	1044
+Hoozuki no Reitetsu 2nd Season	BCLT	7.88	770
+Detective Conan Movie 12: Full Score of Fear	BEFKh	7.78	957
+Kyousou Giga	AC	6.91	4347
+Pandora Hearts Omake	B	7.34	2317
+Ristorante Paradiso	DHjt3	7.31	2453
+Tsubasa Chronicle: Tori Kago no Kuni no Himegimi	ACDEF	7.30	2496
+Tennis no Ouji-sama: Zenkoku Taikai-hen	EU	7.89	753
+Girls & Panzer: Saishuushou Part 1	GP	7.95	642
+Futsuu no Joshikousei ga [Locodol] Yattemita.	BM	6.88	4489
+Zhen Hun Jie	AJ	7.52	1673
+Ajin Part 1: Shoudou	AJKLYZ	7.44	1894
+Persona 4 the Animation: No One is Alone	FGIJKQ	7.48	1770
+Mitsudomoe Zouryouchuu!	BEGMe	7.66	1226
+Uma Musume: Pretty Derby Season 2	Uv	8.04	534
+Metal Fight Beyblade 4D	FUs	6.98	4054
+Koukyoushihen Eureka Seven: Pocket ga Niji de Ippai	FHIS	7.14	3346
+Jashin-chan Dropkick'	BJTef	7.46	1851
+Starmyu	GMb4(	6.88	4478
+Senkou no Night Raid	AOPQ	6.84	4680
+Koukaku Kidoutai Arise: Ghost in the Shell - Border:3 Ghost Tears	INRSh	7.34	2307
+Kanashimi no Belladonna	DO7	7.15	3315
+Kidou Keisatsu Patlabor the Movie	DPSh	7.55	1527
+Puparia	7	7.62	1342
+Boku no Hero Academia the Movie 2: Heroes:Rising - Epilogue Plus - Yume wo Genjitsu ni	B	7.48	1782
+Gokusen	BDGMjty$	7.41	2029
+Pokemon Movie 17: Hakai no Mayu to Diancie	CFs	6.48	6490
+Red Garden	DJKR	7.04	3800
+Digimon Adventure tri. 6: Bokura no Mirai	ABDF	7.20	3007
+Mikakunin de Shinkoukei: Mite. Are ga Watashitachi no Tomatteiru Ryokan yo.	BH	7.05	3777
+Natsume Yuujinchou Roku Specials	DJMTVd	8.40	178
+Hyakko	BGMf	7.24	2838
+Jingai-san no Yome	BCGHt	5.78	9754
+Tantei Opera Milky Holmes	BKQ	6.91	4336
+Oniisama e...	DGRV2	7.83	866
+Reikenzan: Eichi e no Shikaku	BC	6.87	4544
+Sankaku Mado no Sotogawa wa Yoru	DJKNZ0	6.72	5245
+Kuroko no Basket 3rd Season NG-shuu	BUi	7.67	1190
+Over Drive	EU!	7.53	1631
+Ouritsu Uchuugun: Honneamise no Tsubasa	ADIPWg	7.48	1769
+Night Head 2041	DIJKR	6.51	6339
+Shonan Junai Gumi!	ABG$	7.43	1951
+Ookiku Furikabutte: Natsu no Taikai-hen	LUi	7.97	620
+Natsume Yuujinchou Go Specials	DJMTVd	8.32	229
+Mermaid Melody Pichi Pichi Pitch Pure	BFHVbn	7.19	3062
+Makai Senki Disgaea	ABCT	6.71	5259
+Monster Farm: Enbanseki no Himitsu	ABCFX	6.80	4819
+Nodame Cantabile: Finale - Mine to Kiyora no Saikai	BHNbt	7.80	922
+Mononogatari	AJLNT	7.19	3066
+Chihayafuru 2: Waga Miyo ni Furu Nagame Shima ni	BGt	7.02	3886
+Tamayura	BDMdf	7.15	3273
+Yuuki Yuuna wa Yuusha de Aru: Washio Sumi no Shou	CDn	7.69	1159
+Mugen no Ryvius	DIPRSWg	7.43	1943
+Asobi Asobase Specials	BLe	7.59	1390
+Brave Story	ACFX	7.42	2005
+Grimms Notes The Animation	ACF	5.95	9067
+Tengen Toppa Gurren Lagann: Mitee Mono wa Miteen da!!	ABFIS	7.35	2280
+Guin Saga	CF	7.16	3255
+Tales of Zestiria: Doushi no Yoake	C	7.36	2216
+Tsurune: Tsunagari no Issha	GU	8.09	477
+Pokemon Best Wishes! Season 2: Decolora Adventure	ABCFs	6.29	7432
+Gundam Build Fighters Try	AIS	7.20	3016
+Wakaba*Girl	BGMf	6.88	4456
+Natsu-iro Kiseki	GJM	7.02	3912
+Fullmetal Alchemist: Reflections	BCDEFP	7.25	2776
+K-On!!: Ura-On!!	B	6.54	6125
+RPG Fudousan	BCf	6.72	5244
+Hellsing: Digest for Freaks	AJLNPQYZm	7.61	1362
+Detective Conan Movie 11: Jolly Roger in the Deep Azure	BEFKh	7.43	1957
+DNA²	BEHIr	6.64	5646
+Sora no Manimani	BGHL	7.06	3718
+Gintama: Yorinuki Gintama-san on Theater 2D	ABEIOaep	8.43	154
+Love Live! Sunshine!! The School Idol Movie: Over the Rainbow	GMb5	7.62	1337
+Girlfriend (Kari)	GM	5.92	9197
+Kidou Senshi Gundam 0083: Stardust Memory	DFHIPSg	7.25	2751
+Kyoukai no Kanata: Mini Gekijou	JM	6.89	4411
+Kimi no Iru Machi: Tasogare Kousaten	DEGH	7.19	3056
+Anima Yell!	BGUf4	6.88	4481
+Kurogane no Linebarrels	AIS	6.90	4393
+Aa! Megami-sama! Movie	BHJL	7.54	1588
+Lupin III: Part 5	ABFKLN	8.13	427
+Obey Me!	BCT	7.19	3067
+Sayonara Watashi no Cramer	DEUi	6.09	8431
+Oshi ga Budoukan Ittekuretara Shinu	BLbu25	7.43	1948
+Gintama: Shinyaku Benizakura-hen	ABEIOap	8.29	257
+Allison to Lillia	AF	7.34	2329
+Da Yu Hai Tang (Movie)	DFHJ	7.49	1741
+Pumpkin Scissors	ABDEP	7.16	3235
+Fate/stay night TV Reproduction	ACHJ	6.83	4713
+Detective Conan Movie 16: The Eleventh Striker	BEFKUhi	7.71	1108
+Tenjou Tenge: The Ultimate Fight	DFHJLo	7.03	3821
+Selection Project	b5	7.25	2758
+Amagi Brilliant Park: Wakuwaku Mini Theater - Rakugaki Backstage	Bj	6.64	5637
+Pokemon: Pichu to Pikachu	BCFs	6.70	5331
+Aikatsu!	GMVb5	7.45	1876
+Simoun	CDHP2	7.44	1939
+BanG Dream! 2nd Season	b	7.58	1430
+Fumikiri Jikan	BM	6.36	7071
+Kuttsukiboshi	DHJ2	6.01	8776
+Huyao Xiao Hongniang	BHJO	7.17	3185
+Shakugan no Shana-tan II (Second)	Ba	7.18	3138
+Hana to Alice: Satsujin Jiken	DKW	7.26	2722
+Golgo 13 (TV)	ADFLNc	7.52	1659
+Cardcaptor Sakura: Clear Card-hen Prologue - Sakura to Futatsu no Kuma	CHVn	7.76	994
+Detective Conan Movie 18: The Sniper from Another Dimension	AEKh	8.07	495
+Baka to Test to Shoukanjuu: Mondai - Christmas ni Tsuite Kotae Nasai	BH	6.62	5730
+Lamune	DH	6.80	4814
+Ryuu no Haisha	CF	7.36	2233
+Suisei no Gargantia: Meguru Kouro, Haruka	AFIS	7.35	2303
+Namiuchigiwa no Muromi-san	BCEM	6.92	4299
+Kekkai Sensen: Ousama no Restaurant no Ousama	ABCEQ	7.37	2166
+Hitsugi no Chaika: Nerawareta Hitsugi/Yomigaeru Iseki	ACFH	6.99	4028
+Azumanga Daiou: Gekijou Tanpen	BGef	7.03	3863
+Code Geass: Hangyaku no Lelouch Special Edition - Black Rebellion	AGPQS	7.58	1435
+Gakuen Handsome	BGa0	6.72	5212
+Hetalia: The World Twinkle	BOaev	7.20	3017
+Kimi no Hikari: Asagao to Kase-san.	GHb2	7.25	2752
+Halo Legends	ADIP	6.98	4076
+Madlax	DJKPR	7.02	3906
+Tokyo Mew Mew New ♡	CHIVn	6.61	5758
+Yume-iro Pâtissière SP Professional	MV3	7.58	1449
+Wangan Midnight	AL!	7.47	1810
+Princess Principal: Crown Handler Movie 1	AKO	7.52	1642
+Tactics	EJKOT	7.20	3054
+Air in Summer	BDHJO	7.29	2539
+Digimon Adventure: Last Evolution Kizuna	ABDF	8.17	383
+Sekaiichi Hatsukoi: Valentine-hen	BHNj0	7.77	983
+Koukaku Kidoutai Arise: Ghost in the Shell - Border:4 Ghost Stands Alone	INRSh	7.43	1941
+Kidou Senshi Gundam I	ADFIPSg	7.24	2798
+Gochuumon wa Usagi desu ka?? Dear My Sister	Mdfj	7.78	960
+Jijou wo Shiranai Tenkousei ga Guigui Kuru.	BEGz	7.48	1787
+Gakuen Babysitters Special	d1	7.74	1035
+Vampire Knight: Gekiai no Portrait	BVm	6.76	4998
+Yoake Mae yori Ruriiro na: Crescent Love	BGHI	7.10	3564
+One Piece: Jango no Dance Carnival	BCE	7.13	3378
+One Piece: Adventure of Nebulandia	ACEF	7.25	2755
+Odd Taxi Movie: In the Woods	Kv	6.17	8017
+Saint Seiya: Meiou Hades Elysion-hen	ACEFIT	7.57	1464
+KanColle Movie	ADIP	7.49	1752
+First Squad: The Moment of Truth	AJOPQ	5.95	9064
+Big Order	AEQ	5.73	9912
+Yuuki Yuuna wa Yuusha de Aru: Yuusha no Shou	CDn	7.67	1220
+Bishoujo Senshi Sailor Moon SuperS: Sailor 9 Senshi Shuuketsu! Black Dream Hole no Kiseki	DVn	7.55	1545
+Gilgamesh	CDEI	6.62	5745
+Suisei no Gargantia Specials	AFIS	7.19	3079
+Sugar Sugar Rune	BCDVn	7.48	1774
+Wakako-zake	LM3	6.62	5751
+Free! Movie 2: Timeless Medley - Yakusoku	GU	7.64	1278
+Papa no Iukoto wo Kikinasai!: Pokkapoka	BH1	7.17	3209
+Chuukan Kanriroku Tonegawa	BDLNRa	7.17	3177
+Poputepipikku 2nd Season	Bae	7.50	1718
+Kekkai Sensen: Soresaemo Saitei de Saikou na Hibi	ACEQm	6.82	4738
+Towa no Quon 6: Towa no Quon	AIJQ	7.58	1444
+Sora wo Miageru Shoujo no Hitomi ni Utsuru Sekai	ACHQ	7.09	3591
+Gintama': Futon ni Haitte kara Buki Nokoshi ni Kizuite Neru ni Nerenai Toki mo Aru	ABEIOaep	8.12	434
+Koukaku Kidoutai: Stand Alone Complex - The Laughing Man	AIKLNRSh	8.07	500
+Mardock Scramble: The Second Combustion	AIR	7.33	2361
+RErideD: Tokigoe no Derrida	ADI	5.69	10056
+Onihei	ADNOp	7.30	2511
+Zan Sayonara Zetsubou Sensei Bangaichi	BEGae	7.76	1004
+Kuroko no Basket Movie 3: Winter Cup - Tobira no Mukou	BEUi	7.80	917
+Detective Conan Movie 20: The Darkest Nightmare	AEKh	8.17	382
+Spriggan (ONA)	AEFIP	6.88	4477

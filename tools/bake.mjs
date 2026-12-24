@@ -23,7 +23,8 @@ async function main() {
   const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '..'), outDir = path.join(root, 'assets/world'), cacheDir = path.join(root, '.cache');
   fs.mkdirSync(outDir, { recursive: true }); fs.mkdirSync(cacheDir, { recursive: true });
   const { rooms } = await import('./world.mjs'), { parts } = await import('./cast.mjs'), { raster } = await import('./land.mjs'), res = +arg('--res', 1024), pics = [];
-  const pool = Array.from({ length: Math.max(2, os.cpus().length - 3) }, () => new Worker(fileURLToPath(import.meta.url), { workerData: 1 }));
+  os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); // the computer stays usable while this runs
+  const pool = Array.from({ length: Math.max(2, os.cpus().length >> 1) }, () => new Worker(fileURLToPath(import.meta.url), { workerData: 1 }));
   const shared = (a, T = Float32Array) => { const s = new T(new SharedArrayBuffer(a.length * T.BYTES_PER_ELEMENT)); s.set(a); return s; };
 
   const run = async (scene, P, N) => {
@@ -52,7 +53,7 @@ async function main() {
     const key = hash(P, N, k.A, k.I, k.solid, JSON.stringify([lights.map((l) => [...l.pts, l.area, l.on, l.off]), room.env, sun, spp, 'v1']));
     const Z = await cached(`${room.id}-${key}`, () => run({ bvh: buildBVH(k.P, k.I, k.solid, k.A), lights, env: room.env, sun, spp }, P, N));
     const L = new Float32Array((n + probes.length) * 6); up.forEach((v, i) => L.set(Z.subarray(i * 6, i * 6 + 6), v * 6)); L.set(Z.subarray(up.length * 6, head * 6), n * 6);
-    const ex = room.exposure ?? 1, sq = (x) => Math.round(255 * Math.sqrt(Math.min(1, (ex * Math.max(0, x)) / 2.5))), lit = Buffer.alloc(tw * th * 4, 255), day = Buffer.alloc((tw >> 1) * (th >> 1) * 4, 255);
+    holes(Z, head, tw, th); const ex = room.exposure ?? 1, sq = (x) => Math.round(255 * Math.sqrt(Math.min(1, (ex * Math.max(0, x)) / 2.5))), lit = Buffer.alloc(tw * th * 4, 255), day = Buffer.alloc((tw >> 1) * (th >> 1) * 4, 255);
     for (let i = 0; i < tw * th; i++) for (let c = 0; c < 3; c++) lit[i * 4 + c] = sq(Z[(head + i) * 6 + c]);
     for (let j = 0; j < th >> 1; j++) for (let i = 0; i < tw >> 1; i++) { let s = 0; for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) for (let c = 0; c < 3; c++) s += Z[(head + (j * 2 + b) * tw + i * 2 + a) * 6 + 3 + c]; const v = sq(s / 12); for (let c = 0; c < 3; c++) day[(j * (tw >> 1) + i) * 4 + c] = v; }
     pics.push([`${room.id}.webp`, tw, th, lit, 0.86], [`${room.id}-day.webp`, tw >> 1, th >> 1, day, 0.8]);
@@ -79,6 +80,14 @@ async function main() {
   console.log(`written ${(total / 1024).toFixed(0)} KB`);
 }
 
+// paper hidden under a model is black; fill it from its surroundings, so nothing shows when the land folds flat
+function holes(Z, head, w, h) {
+  const lv = [{ w, h, d: new Float32Array(w * h * 6), k: new Float32Array(w * h) }]; for (let i = 0; i < w * h; i++) { const q = (head + i) * 6; if (Z[q + 3] + Z[q + 4] + Z[q + 5] > 0.12) { lv[0].k[i] = 1; for (let c = 0; c < 6; c++) lv[0].d[i * 6 + c] = Z[q + c]; } }
+  while (Math.max(lv.at(-1).w, lv.at(-1).h) > 1) { const a = lv.at(-1), W2 = Math.max(1, (a.w + 1) >> 1), H2 = Math.max(1, (a.h + 1) >> 1), b = { w: W2, h: H2, d: new Float32Array(W2 * H2 * 6), k: new Float32Array(W2 * H2) }; for (let y = 0; y < a.h; y++) for (let x = 0; x < a.w; x++) { const i = y * a.w + x, j = (y >> 1) * W2 + (x >> 1); if (a.k[i]) { b.k[j] += 1; for (let c = 0; c < 6; c++) b.d[j * 6 + c] += a.d[i * 6 + c]; } } for (let j = 0; j < W2 * H2; j++) if (b.k[j]) { for (let c = 0; c < 6; c++) b.d[j * 6 + c] /= b.k[j]; b.k[j] = 1; } lv.push(b); }
+  for (let l = lv.length - 2; l >= 0; l--) { const a = lv[l], b = lv[l + 1]; for (let y = 0; y < a.h; y++) for (let x = 0; x < a.w; x++) { const i = y * a.w + x; if (!a.k[i]) { const j = (y >> 1) * b.w + (x >> 1); for (let c = 0; c < 6; c++) a.d[i * 6 + c] = b.d[j * 6 + c]; } } }
+  for (let i = 0; i < w * h; i++) if (!lv[0].k[i]) for (let c = 0; c < 6; c++) Z[(head + i) * 6 + c] = lv[0].d[i * 6 + c];
+}
+
 // ---- encoding: quantise, delta, split into byte planes, gzip ----------------
 function curve(x) { x = Math.max(0, x); return Math.min(1, (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)); }
 function enc(x) { const y = curve(x); return Math.round(255 * (y <= 0.0031308 ? y * 12.92 : 1.055 * y ** (1 / 2.4) - 0.055)); }
@@ -102,7 +111,7 @@ function write(file, k, L, room, n, np) {
   for (let i = 0; i < n; i++) { const day = (0.93 * (L[i * 6 + 3] + L[i * 6 + 4] + L[i * 6 + 5])) / 3; for (let c = 0; c < 3; c++) { ch[c][i] = k.M[i] > 3 ? Math.round(255 * Math.min(1, k.A[i * 3 + c]) ** (1 / 2.2)) : enc(ex * (k.A[i * 3 + c] * L[i * 6 + c] + k.Eon[i * 3 + c])); ch[3 + c][i] = enc(ex * day); } }
   // drop the darkest of the three tries for each of the 3 positions, average the rest
   const probes = []; for (let x = 0; x < 3; x++) { const tries = [0, 1, 2].map((a) => { const at = (n + a * 18 + x * 6) * 6, v = Array.from(L.slice(at, at + 36)); return { v, sum: v.reduce((p, q) => p + q, 0) }; }).sort((a, b) => b.sum - a.sum); for (let i = 0; i < 36; i++) probes.push(+(((tries[0].v[i] + tries[1].v[i]) / 2) * ex).toFixed(4)); }
-  return pack(file, { v: n, i: k.I.length, g: k.G.length, c: q.c, s: q.s, probes, trail: k.trail, spots: k.spots }, [...q.out, ...normals(k.N, n), plane8(k.M), ...col3(ch[0], ch[1], ch[2]), ...col3(ch[3], ch[4], ch[5]), ...planes16([...k.I, ...k.G])]);
+  return pack(file, { v: n, i: k.I.length, g: k.G.length, c: q.c, s: q.s, probes, trail: k.trail, spots: k.spots, lv: k.land && { x: 55, w: 63, s: Array.from({ length: 63 }, (_, j) => Array.from({ length: 55 }, (_, i) => k.land.level(-k.land.W / 2 + ((i + 0.5) / 55) * k.land.W, ((j + 0.5) / 63) * k.land.L).toString(36)).join('')).join('') } }, [...q.out, ...normals(k.N, n), plane8(k.M), ...col3(ch[0], ch[1], ch[2]), ...col3(ch[3], ch[4], ch[5]), ...planes16([...k.I, ...k.G])]);
 }
 function writeParts(file, k, table) {
   const n = k.P.length / 3, q = quant(k.P, n), ch = Array.from({ length: 3 }, () => new Int32Array(n)), ao = new Int32Array(n); if (n > 65535) throw new Error('parts need <= 65535 vertices, got ' + n);

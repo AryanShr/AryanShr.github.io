@@ -49,25 +49,22 @@ export function person(E, o) {
     limb(E, M, [0.2 * s, -0.5, 0.02], [f[0] + kick(i + 1, 0.07), f[1] + kick(i + 5, 0.05), f[2]], 0.72, [0.25 * s, 0.1, 0.9], 0.1, o.legs ?? INK, o.foot ?? 'foot', [p.t > 0.4 ? 0.5 : 0, 0.18 * s, 0]);
   }
   const L = o.look ?? [0, 0], blink = !o.still && (t * 0.31) % 1 > 0.975 ? 0.12 : 1, big = 1 + (o.fear ?? 0) * 0.35;
-  if (!o.noEyes) for (const s of [-1, 1]) {
-    E.put('eye', mul(M, trs(0.15 * s, o.eyeY ?? 0.515, 0.37, 0, 0.32 * s, 0, 0.098 * big, 0.098 * big * blink, 0.098)));
-    E.put('pupil', mul(M, trs(0.15 * s + clamp(L[0], -1, 1) * 0.04 + 0.012 * s, (o.eyeY ?? 0.515) + clamp(L[1], -1, 1) * 0.045, 0.425, 0, 0.32 * s, 0, 0.045, 0.045 * blink, 0.05)));
-  }
+  if (!o.noEyes) for (const s of [-1, 1]) E.put('pupil', mul(M, trs(0.155 * s + clamp(L[0], -1, 1) * 0.05, (o.eyeY ?? 0.47) + clamp(L[1], -1, 1) * 0.045, 0.385, 0, 0.3 * s, 0, 0.055 * big, 0.075 * big * blink, 0.03)));
   return M;
 }
 export function aryan(E, o) { const M = person(E, o); E.put(o.pack ? 'pack' : 'satchel', M); return M; }
 
 // o: { x, y, z, yaw, s, t, n: how many chapters it has learned, step, k: walking 0..1, look, paint, shut: eye closed 0..1, arms }
 export function robot(E, o) {
-  const t = o.t, k = o.k ?? 0, a = o.step ?? 0, n = o.n, c = o.paint ?? VERMILION, bob = Math.abs(Math.sin(a)) * 0.05 * k + (n ? Math.sin(t * 2.4) * 0.012 : 0), dead = n < 1;
-  const M = mul(trs(o.x, o.y, o.z, 0, o.yaw ?? 0, 0, o.s ?? 1), trs(0, 0.62 + bob, 0, 0, 0, Math.sin(a) * 0.05 * k));
+  const t = o.t, k = o.k ?? 0, a = o.step ?? 0, n = o.friend ? 3.5 : o.n, c = o.paint ?? VERMILION, bob = Math.abs(Math.sin(a)) * 0.05 * k + (n ? Math.sin(t * 2.4) * 0.012 : 0), dead = n < 1;
+  const M = mul(trs(o.x, o.y, o.z, 0, o.yaw ?? 0, 0, o.s ?? 1), trs(0, 0.62 + bob - (o.tilt ? 0.3 * Math.sin(o.tilt) : 0), 0, 0, 0, Math.sin(a) * 0.05 * k + (o.tilt ?? 0)));
   for (const i of [0, 1]) { const s = i ? 1 : -1, q = Math.sin(a + i * Math.PI), f = [0.18 * s, -0.5 - bob + Math.max(0, Math.cos(a + i * Math.PI)) * 0.13 * k, q * 0.2 * k]; E.put('rod', mul(M, rod([0.17 * s, -0.24, 0], f, 0.06)), [0.1, 0.07, 0.065]); E.put('rfoot', mul(M, trs(f[0], f[1], f[2])), c); }
   E.put('rbody', M, c); if (n >= 1) { const b = (t * 1.1) % 1, p = b < 0.12 ? b / 0.12 : b < 0.3 ? 1 - (b - 0.12) / 0.18 : 0; E.put('rheart', mul(M, trs(0, 0, 0, 0, 0, 0, 1 + p * 0.12)), [1, 1, 1], 0.2 + p); }
   if (n >= 2) E.put('rcode', M); if (n >= 6) E.put('rscarf', M, [0.78, 0.03, 0.05]); if (n >= 7) E.put('rcrate', M); if (n >= 9) E.put('rbeads', M);
   const L = o.look ?? [0, 0], hd = mul(M, trs(0, 0.36, 0, dead ? 0.42 : -clamp(L[1], -1, 1) * 0.16, clamp(L[0], -1, 1) * 0.42, dead ? 0.24 : Math.sin(t * 1.3) * 0.03)); E.put('rhead', hd, c);
   if (n >= 3) { const bl = 1 - (o.shut ?? ((t * 0.27) % 1 > 0.965 ? 0.9 : 0)); E.put('reye', mul(hd, trs(0, 0.3 * (1 - bl), 0, 0, 0, 0, 1, bl, 1))); E.put('pupil', mul(hd, trs(clamp(L[0], -1, 1) * 0.075, 0.3 + clamp(L[1], -1, 1) * 0.06, 0.41, 0, 0, 0, 0.075, 0.075 * bl, 0.02))); } else E.put('rcross', hd);
   if (n >= 4) E.put('rstar', hd, [1, 1, 1], 0.1 + 0.1 * Math.sin(t * 3)); if (n >= 10) E.put('rvoice', mul(hd, trs(0, 0, 0, 0, 0, 0, 1, 1 + (o.talk ?? 0) * 0.5 * Math.sin(t * 19), 1)), [1, 1, 1], 0.1); if (n >= 12) E.put('rears', hd);
-  if (n >= 8) for (const i of [0, 1]) { const s = i ? 1 : -1, w = o.arms?.[i] ?? [0.56 * s, -0.24, 0.14 + Math.sin(a + i * Math.PI) * 0.2 * k], m = [0.5 * s, (w[1] + 0.12) / 2 - 0.02, w[2] / 2 - 0.06]; E.put('rod', mul(M, rod([0.38 * s, 0.12, 0], m, 0.05)), [0.1, 0.07, 0.065]); E.put('rod', mul(M, rod(m, w, 0.05)), [0.1, 0.07, 0.065]); E.put('rhand', mul(M, trs(w[0], w[1], w[2], 0, 0, s * 0.2)), c); }
+  if (n >= 8 || o.friend) for (const i of [0, 1]) { const s = i ? 1 : -1, w = o.arms?.[i] ?? [0.56 * s, -0.24, 0.14 + Math.sin(a + i * Math.PI) * 0.2 * k], m = [0.5 * s, (w[1] + 0.12) / 2 - 0.02, w[2] / 2 - 0.06]; E.put('rod', mul(M, rod([0.38 * s, 0.12, 0], m, 0.05)), [0.1, 0.07, 0.065]); E.put('rod', mul(M, rod(m, w, 0.05)), [0.1, 0.07, 0.065]); E.put('rhand', mul(M, trs(w[0], w[1], w[2], 0, 0, s * 0.2)), c); }
   return M;
 }
 export { P as POSES };

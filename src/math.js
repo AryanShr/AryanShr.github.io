@@ -42,3 +42,8 @@ export function project(vp, x, y, z, w, h) {
 }
 export const hexLin = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); };
 export const hexRgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
+// where the line of sight through a point of the picture meets the height h: [x, z]
+export function ground(cam, px, py, w, h, y = 0) {
+  let zx = cam.eye[0] - cam.at[0], zy = cam.eye[1] - cam.at[1], zz = cam.eye[2] - cam.at[2]; let l = Math.hypot(zx, zy, zz); zx /= l; zy /= l; zz /= l; let xx = zz, xz = -zx; l = Math.hypot(xx, xz); xx /= l; xz /= l; const yx = zy * xz, yy = zz * xx - zx * xz, yz = -zy * xx;
+  const f = 1 / Math.tan(cam.fov / 2), u = ((px / w) * 2 - 1 - cam.sx) / (f / (w / h)), v = (1 - (py / h) * 2 - cam.sy) / f, dx = xx * u + yx * v - zx, dy = yy * v - zy, dz = xz * u + yz * v - zz; if (dy > -1e-4) return null; const t = (y - cam.eye[1]) / dy; return [cam.eye[0] + dx * t, cam.eye[2] + dz * t];
+}
