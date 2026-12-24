@@ -53,10 +53,18 @@ void main(){
 const VS_FLAT = `#version 300 es
 layout(location=0) in vec3 p; layout(location=4) in vec4 r0; layout(location=5) in vec4 r1; layout(location=6) in vec4 r2; layout(location=7) in vec4 q;
 uniform mat4 VP; uniform vec3 C, S; out vec4 c; void main(){ vec4 l = vec4(p*S + C, 1.); c = q; gl_Position = VP*vec4(dot(r0,l), dot(r1,l), dot(r2,l), 1.); }`;
-// flat silhouettes take the colour of whichever band they stand in; q.a is how much ink to mix in (0 = keep the colour, -1 = only show it in the top band)
+// The page is one sheet of colour per floor, hinged on the slabs of the tower. Beside the
+// words (left of XP) an edge may sit higher or lower than its slab, so it never cuts through text.
+const EDGE = 'uniform vec4 SY, SL, XT; uniform float XP; float edge(int j){ return mix(SY[j], SL[j], clamp((XT[j] - gl_FragCoord.x)/max(XT[j] - XP, 1.), 0., 1.)); }';
+const VS_BG = `#version 300 es
+void main(){ gl_Position = vec4(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1., 0., 1.); }`;
+const FS_BG = `#version 300 es
+precision highp float; out vec4 o; ${EDGE} uniform vec3 BG[5];
+void main(){ vec3 c = BG[0]; for (int j = 0; j < 4; j++) c = mix(c, BG[j+1], clamp(edge(j) - gl_FragCoord.y + .5, 0., 1.)); o = vec4(c, 1.); }`;
+// flat silhouettes take the colour of whichever band they stand in; q.a is how much ink to mix in (0 = keep the colour, -1 = only show it in the top band, 1.4 = mix in 40% of their own colour)
 const FS_FLAT = `#version 300 es
-precision highp float; in vec4 c; out vec4 o; uniform float SY[4]; uniform vec3 BG[5], IN[5];
-void main(){ if (c.a < -.5 && gl_FragCoord.y < SY[0]) discard; if (c.a <= 0.) { o = vec4(c.rgb, 1.); return; } int i = 0; for (int j = 0; j < 4; j++) if (gl_FragCoord.y < SY[j]) i = j + 1; o = vec4(mix(BG[i], IN[i], c.a), 1.); }`;
+precision highp float; in vec4 c; out vec4 o; ${EDGE} uniform vec3 BG[5], IN[5];
+void main(){ if (c.a < -.5 && gl_FragCoord.y < edge(0)) discard; if (c.a <= 0.) { o = vec4(c.rgb, 1.); return; } int i = 0; for (int j = 0; j < 4; j++) if (gl_FragCoord.y < edge(j)) i = j + 1; o = vec4(mix(BG[i], c.a > 1. ? c.rgb : IN[i], c.a > 1. ? c.a - 1. : c.a), 1.); }`;
 const VS_FX = `#version 300 es
 layout(location=0) in vec2 p; layout(location=4) in vec4 r0; layout(location=5) in vec4 r1; layout(location=6) in vec4 r2; layout(location=7) in vec4 q; layout(location=8) in vec4 k;
 uniform mat4 VP; out vec2 u; flat out vec4 c, z; void main(){ u = p; c = q; z = k; vec4 l = vec4(p, 0., 1.); gl_Position = VP*vec4(dot(r0,l), dot(r1,l), dot(r2,l), 1.); }`;
@@ -87,12 +95,13 @@ async function unpack(url) {
 export function createEngine(canvas, force) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, stencil: false, powerPreference: 'default', failIfMajorPerformanceCaveat: !force });
   if (!gl) return null;
+  const blank = () => { gl.clearColor(0.941, 0.639, 0.71, 1); gl.clear(gl.COLOR_BUFFER_BIT); }; blank(); // the roof's pink, not black, until the first picture
   const prog = (vs, fs) => {
     const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(h)); }
     gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
     const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const k = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = gl.getUniformLocation(p, k); } return { p, u };
   };
-  const PS = prog(VS_STATIC, FS_STATIC), PD = prog(VS_DYN, FS_DYN), PF = prog(VS_FLAT, FS_FLAT), PX = prog(VS_FX, FS_FX);
+  const PS = prog(VS_STATIC, FS_STATIC), PD = prog(VS_DYN, FS_DYN), PF = prog(VS_FLAT, FS_FLAT), PB = prog(VS_BG, FS_BG), PX = prog(VS_FX, FS_FX);
   const mesh = ({ h, buf, I }) => {
     const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 20, 8);
@@ -103,7 +112,7 @@ export function createEngine(canvas, force) {
   const rooms = {}; let parts = null; const inst = gl.createBuffer(), quadVao = gl.createVertexArray();
   gl.bindVertexArray(quadVao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); for (let i = 4; i < 9; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null);
 
-  let VP = new Float32Array(16), eye = [0, 0, 1], torch = [0, 0, 1, 0]; const SY = new Float32Array(4), BG = new Float32Array(15), IN = new Float32Array(15); const batch = new Map(), fx = { d: new Float32Array(20 * 256), n: 0 };
+  let VP = new Float32Array(16), eye = [0, 0, 1], torch = [0, 0, 1, 0]; const SY = new Float32Array(4), SL = new Float32Array(4), XT = new Float32Array(4), bare = gl.createVertexArray(); let XP = 0; const cuts = (u) => { gl.uniform4fv(u.SY, SY); gl.uniform4fv(u.SL, SL); gl.uniform4fv(u.XT, XT); gl.uniform1f(u.XP, XP); gl.uniform3fv(u.BG, BG); }; const BG = new Float32Array(15), IN = new Float32Array(15); const batch = new Map(), fx = { d: new Float32Array(20 * 256), n: 0 };
   const bucket = (k) => { let b = batch.get(k); if (!b) batch.set(k, (b = { d: new Float32Array(16 * 32), n: 0 })); return b; };
   const E = {
     gl, rooms, y: 0, get vp() { return VP; }, stats: { draws: 0, tris: 0 },
@@ -112,14 +121,14 @@ export function createEngine(canvas, force) {
       parts = mesh(await unpack(url)); gl.bindVertexArray(parts.vao); gl.bindBuffer(gl.ARRAY_BUFFER, inst); for (let i = 4; i < 8; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null);
     },
     get ready() { return !!parts; },
-    size(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } },
+    size(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; blank(); } },
     // the camera first, so callers can project with E.vp before anything is drawn
     aim(cam) { eye = cam.eye; torch = cam.torch; VP = viewProj(cam.eye, cam.at, cam.fov, canvas.width / canvas.height, cam.sx, cam.sy); },
-    // bands: [{ bg, ink, low }] from the top down, low = lower edge in buffer pixels
-    begin(bands) {
-      E.stats.draws = E.stats.tris = 0; gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); let top = canvas.height;
-      for (let i = 0; i < 5; i++) { const b = bands[Math.min(i, bands.length - 1)], low = i >= bands.length - 1 ? 0 : Math.round(b.low); BG.set(b.bg, i * 3); IN.set(b.ink, i * 3); if (i < 4) SY[i] = low; if (top > low && top > 0) { gl.scissor(0, Math.max(0, low), canvas.width, top - Math.max(0, low)); gl.clearColor(b.bg[0], b.bg[1], b.bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT); } top = Math.min(top, low); }
-      gl.disable(gl.SCISSOR_TEST);
+    // bands: [{ bg, ink, low, text, x }] from the top down, in buffer pixels: low = lower edge at the tower, text = the same edge beside the words, x = where the tower starts
+    begin(bands, xp = 0) {
+      E.stats.draws = E.stats.tris = 0; gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); XP = xp;
+      for (let i = 0; i < 5; i++) { const b = bands[Math.min(i, bands.length - 1)], end = i >= bands.length - 1; BG.set(b.bg, i * 3); IN.set(b.ink, i * 3); if (i < 4) { SY[i] = end ? -9 : b.low; SL[i] = end ? -9 : b.text ?? b.low; XT[i] = b.x ?? 0; } }
+      gl.useProgram(PB.p); cuts(PB.u); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.bindVertexArray(bare); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); E.stats.draws++;
     },
     // l = { k: lights 0..1, tint, fog, fogColor }
     static(id, y, l, glass) {
@@ -136,7 +145,7 @@ export function createEngine(canvas, force) {
       if (!parts) { batch.clear(); return; } const r = rooms[id] ?? Object.values(rooms)[0], q = flat ? PF : PD, { u } = q, h = parts.h; if (!r && !flat) { for (const b of batch.values()) b.n = 0; return; }
       gl.useProgram(q.p); gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.C, h.c); gl.uniform3fv(u.S, h.s);
       if (!flat) { gl.uniform3fv(u.PA, r.on); gl.uniform3fv(u.PB, r.off); gl.uniform1f(u.K, l.k); gl.uniform4fv(u.T, torch); gl.uniform3fv(u.E, eye); gl.uniform3fv(u.Q, l.tint); gl.uniform1f(u.F, l.fog); gl.uniform3fv(u.H, l.fogColor); }
-      if (flat) { gl.uniform1fv(u.SY, SY); gl.uniform3fv(u.BG, BG); gl.uniform3fv(u.IN, IN); }
+      if (flat) { cuts(u); gl.uniform3fv(u.IN, IN); }
       gl.bindVertexArray(parts.vao); gl.bindBuffer(gl.ARRAY_BUFFER, inst);
       for (const [name, b] of batch) {
         if (!b.n) continue; const t = h.table[name]; if (!t) { console.warn('no part', name); b.n = 0; continue; }

@@ -21,8 +21,8 @@ export const GROUND = 7; // the street runs under this floor index
 
 // Where the burglar stands once he is off the rope: [x, z, yaw, idle pose, where he looks]
 export const STAND = {
-  desk: [1.42, -1.15, 0.55, 'stand', [0.9, 0.3]], forest: [1.45, -0.75, -0.35, 'sneak', [-0.7, 0.3]], payments: [1.46, -1.55, 0.2, 'stand', [1, -0.1]], counting: [2.25, -0.5, -0.3, 'stand', [-0.7, 0.4]],
-  archive: [-1.75, -1.5, 0.3, 'stand', [0.4, 0.8]], night: [-1.45, -0.7, 0.5, 'sneak', [0.9, 0]], engine: [2.32, -1.15, 0.25, 'steer', [0.6, 0.2]], evidence: [0.8, -3.55, 0, 'stand', [0, 0.9]],
+  desk: [1.42, -1.15, 0.55, 'stand', [0.9, 0.3]], forest: [1.45, -0.75, -0.35, 'sneak', [-0.7, 0.3]], payments: [1.46, -1.55, 0.2, 'stand', [1, -0.1]], counting: [3.52, -0.6, -0.5, 'stand', [-0.9, 0.3]],
+  archive: [-1.75, -1.5, 0.3, 'stand', [0.4, 0.8]], night: [-1.45, -0.7, 0.5, 'sneak', [0.9, 0]], engine: [2.32, -1.15, 0.25, 'steer', [0.6, 0.2]], evidence: [0.8, -3.55, 0, 'stand', [0, 0.9]], vault: [3.1, -0.6, -0.55, 'stand', [-0.9, 0.35]],
 };
 
 // Places the runtime needs to find again: [x, y, z] in floor space.
@@ -33,10 +33,10 @@ export const SPOTS = {
   bin: [-1.75, 0, -0.75],
   tubeOut: [[2.5, 1.7, -2.75], [2.5, 4.95, -2.75], [-3.2, 4.95, -2.75], [-3.2, 3.0, -2.75]],
   tubeDup: [[-2.35, 1.2, -2.1], [-1.75, 1.2, -2.1], [-1.75, 1.2, -0.75], [-1.75, 0.86, -0.75]],
-  columns: [[-3.8, 'Revenue'], [-1.9, 'Demand gen'], [0, 'Payroll'], [1.9, 'Assets'], [3.8, 'Equity']], colZ: -4.3,
+  columns: [[-4.05, 'Revenue'], [-2.4, 'Demand gen'], [-0.75, 'Payroll'], [0.9, 'Assets'], [2.55, 'Equity']], colZ: -4.3,
   // 11 along the back, 4 on each side: 19 cabinets, 100 drawers each
   cabinets: [...Array.from({ length: 11 }, (_, i) => [-4.45 + i * 0.89, -5.2, 0, 0.87]), ...Array.from({ length: 4 }, (_, i) => [-4.72, -4.35 + i * 1.06, Math.PI / 2, 1.04]), ...Array.from({ length: 4 }, (_, i) => [4.72, -4.35 + i * 1.06, -Math.PI / 2, 1.04])],
-  gate: [2.7, 0, -1.6],
+  gate: [2.0, 0, -0.62],
   craneZ: -3.2,
   helm: [3.3, 0, -1.5],
   containers: Array.from({ length: 15 }, (_, i) => [-3.62 + (i % 5) * 1.81, 0.3 + Math.floor(i / 5) * 1.27, -4.4]),

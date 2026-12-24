@@ -12,3 +12,4 @@ section { border-top: 2px solid; margin-top: 34px; padding-top: 14px; display: g
 dl { display: grid; grid-template-columns: 11em 1fr; gap: 6px 16px; margin: 0; } dt { font-weight: 700; } dd { margin: 0; }
 @media (max-width: 640px) { article, dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } h4 span { display: block; margin: 0; } }
 @media print { html { background: #fff; } body { font-size: 10.5pt; line-height: 1.35; padding: 0; max-width: none; } nav { display: none; } h1 { font-size: 30pt; } h2 { font-size: 14pt; color: #000; } h3, h4 { font-size: 11pt; } section { margin-top: 12pt; padding-top: 6pt; gap: 6pt; border-top-width: 1pt; break-inside: auto; } article, li { break-inside: avoid; } .lead { font-size: 12pt; } }
+.nb { white-space: nowrap; }

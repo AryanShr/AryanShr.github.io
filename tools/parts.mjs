@@ -43,7 +43,12 @@ export const parts = {
   // front desk
   phone: part((k) => { k.box(0, -0.3, 0, 0.32, 0.6, 0.05, INK, { r: 0.04, seg: 2, tess: 0 }); k.box(0, -0.26, 0.026, 0.27, 0.5, 0.01, '#7fe0d0', { r: 0.02, tess: 0 }); }),
   mask: part((k) => { k.sph(0, 0, 0, 0.26, SKIN, { seg: 14, s: [0.85, 1.1, 0.35] }); for (const s of [-1, 1]) k.sph(0.09 * s, 0.05, 0.08, 0.035, INK, { seg: 8 }); k.torus(0, -0.07, 0.07, 0.07, 0.014, INK, { arc: PI, rz: PI, seg: 8, ts: 5 }); k.box(0, -0.62, 0, 0.04, 0.36, 0.03, '#a8733f', { r: 0, tess: 0 }); }),
-  nope: part((k) => { k.text('NOPE', 0, -0.3, -0.1, 0.92, 0.2, '#fff0d6', { bevel: 0.02, tess: 0, track: 0.02 }); }),
+  // verdicts, as rubber stamps: ink plate, border, letters. The colour comes from the page.
+  ...Object.fromEntries([['dup', 'DUPLICATE', 0.52], ['paid', 'PAID', 0.8], ['short', '−₹1', 1.0], ['blocked', 'BLOCKED', 0.72], ['clean', 'CLEAN', 0.72], ['flagged', 'FLAGGED', 0.92], ['nope', 'NOPE', 0.86], ['hello', 'COME IN', 0.62]].map(([id, word, size]) => [id, part((k) => {
+    const o = { r: 0.01, tess: 0 }, t = size * 0.075, w = k.textWidth(word, size, 'rozha', 0.03) / 2 + size * 0.3, h = size * 0.56; k.box(0, -h - t * 2, -0.06, (w + t * 2) * 2, (h + t * 2) * 2, 0.1, INK, { r: 0.05, tess: 0 });
+    for (const q of [-1, 1]) { k.box(0, q * h - t / 2, 0.02, w * 2 + t, t, 0.08, '#fff0d6', o); k.box(q * w, -h, 0.02, t, h * 2, 0.08, '#fff0d6', o); }
+    k.text(word, 0, -size * 0.35, -0.02, size, 0.14, '#fff0d6', { bevel: 0.014, tess: 0, track: 0.03 });
+  })])),
   // payments
   btn: part((k) => k.lathe(0, 0, 0, [[0.46, 0], [0.46, 0.12], [0.42, 0.2], [0.3, 0.26], [0, 0.28]], RED, { seg: 26, smooth: true, tess: 0 })),
   capsule: part((k) => { k.lathe(0, -0.26, 0, [[0, 0], [0.11, 0.01], [0.145, 0.05], [0.145, 0.12], [0.12, 0.13], [0.12, 0.39], [0.145, 0.4], [0.145, 0.47], [0.11, 0.51], [0, 0.52]], '#ffffff', { seg: 14, tess: 0 }); }),
