@@ -1,6 +1,6 @@
 // What moves on each floor. Every function draws one frame from the clock, the
 // scroll position inside the floor (c.q, 0..1) and the demo state in S.
-import { SPOTS, HOLE } from './layout.js';
+import { SPOTS, STAND } from './layout.js';
 import { trs, mul, apply, rod, mix, clamp, smooth, backOut, bounceOut, TAU, hexLin } from './math.js';
 import { person, POSES } from './burglar.js';
 import { walk } from './lib/iforest.js';
@@ -14,7 +14,7 @@ function along(p, u) { let L = 0; const l = []; for (let i = 0; i < p.length - 1
 export const S = { // demo state, written by demos.js
   desk: { at: -9, kind: null, ok: false }, forest: { model: null, born: -9, x: [0, 0, 0, 0], score: 0.4 },
   pay: { caps: [], paidAt: -9, press: -9 }, count: { at: -9, col: 4 }, archive: { at: -9, picks: [], none: false },
-  night: { at: -9, ok: true }, engine: { gone: -9, i: 7, back: -9 }, evidence: { on: -1, lift: new Float32Array(10) }, vault: { open: 0 },
+  night: { at: -9, ok: true }, engine: { gone: -9, i: 7, back: -9 }, evidence: { on: -1, tips: [], lift: new Float32Array(10) }, vault: { open: 0 },
 };
 
 function cctv(E, c, x, y, z, s) { // follows the pointer, blinks when interested
@@ -40,7 +40,7 @@ const TREES = [[-4.1, -3.5, 0.95], [-3.0, -2.5, 0.9], [-2.0, -4.2, 1.02], [2.0, 
 function layout(tree, i) { // turn a trained tree into twigs; same branching, laid out in 3D
   const [bx, bz, sc] = TREES[i], out = [], r = (k) => { const v = Math.sin((i + 1) * 91.7 + k * 47.3) * 43758.5; return v - Math.floor(v); }; let id = 0;
   const go = (n, p, dir, yaw, L, depth, path) => {
-    const e = [p[0] + Math.sin(dir) * Math.cos(yaw) * L, p[1] + Math.cos(dir) * L, p[2] + Math.sin(dir) * Math.sin(yaw) * L * 0.75], rad = 0.12 * sc * 0.72 ** depth + 0.012; out.push({ m: rod(p, e, rad), depth, path, e, leaf: n.f === undefined, size: n.size, k: r(id++) });
+    const e = [p[0] + Math.sin(dir) * Math.cos(yaw) * L, p[1] + Math.cos(dir) * L, p[2] + Math.sin(dir) * Math.sin(yaw) * L * 0.75], rad = 0.12 * sc * 0.72 ** depth + 0.012; out.push({ m: rod(p, e, rad), p, depth, path, e, leaf: n.f === undefined, size: n.size, k: r(id++) });
     if (n.f !== undefined) { const q = 0.34 + r(id) * 0.3, w = yaw + 1.1 + r(id + 9) * 1.2, l2 = depth ? L * 0.77 : 0.86 * sc; go(n.l, e, dir * 0.72 + q, w, l2, depth + 1, path + '0'); go(n.r, e, dir * 0.72 + q, w + Math.PI, l2, depth + 1, path + '1'); }
   };
   go(tree, [bx, 0.05, bz], 0.03, i, 1.15 * sc, 0, ''); return out;
@@ -49,8 +49,9 @@ D.forest = (E, c) => {
   const f = S.forest; if (f.model) TREES.forEach((T, i) => {
     let L = GROW.get(i); if (!L || L.m !== f.model) GROW.set(i, (L = { m: f.model, t: layout(f.model.forest[i], i) })); const { path } = walk(f.model.forest[i], f.x), lit = path.join(''), g = clamp((c.t - f.born - i * 0.05) / 1.1) * 7, odd = clamp((f.score - 0.5) * 5); blob(E, c.y, T[0], T[1], 0.7 * T[2], 0.45);
     for (const n of L.t) {
-      const k = clamp(g - n.depth); if (k <= 0) continue; const on = lit.startsWith(n.path), h = on ? 1 : 0, col = on ? [mix(0.95, 1, odd), mix(0.75, 0.04, odd), mix(0.22, 0.02, odd)] : [0.2, 0.09, 0.045]; let m = n.m; if (k < 1) { m = m.slice(); m[1] *= k; m[5] *= k; m[9] *= k; } E.put('twig', m, col, h * 0.9 * c.on);
-      if (n.leaf && k > 0.9) { const s = (0.13 + Math.min(n.size, 9) * 0.022) * TREES[i][2] * (on ? 1.35 + Math.sin(c.t * 6) * 0.12 : 1), v = 0.75 + n.k * 0.5; E.put('leaf', trs(n.e[0], n.e[1], n.e[2], 0, n.k * 6, 0, s * 1.15, s * 0.9, s), on ? col : [0.07 * v, 0.46 * v, 0.16 * v], h * 1.1 * c.on); if (on) E.glow(trs(n.e[0], n.e[1], n.e[2] + 0.1, 0, 0, 0, 0.55), col, 0, 0, 0, 0, 0.55 * c.on); }
+      const k = clamp(g - n.depth); if (k <= 0) continue; const on = lit.startsWith(n.path), h = on ? 1 : 0, col = on ? [1, mix(0.56, 0.05, odd), mix(0.03, 0.02, odd)] : [0.085, 0.036, 0.02]; let m = n.m; if (k < 1) { m = m.slice(); m[1] *= k; m[5] *= k; m[9] *= k; } E.put('twig', m, col, h * 1.25);
+      if (on && g > 6.5) { const run = (c.t * (0.75 + odd * 0.9) + i * 0.37) % 1 * (lit.length + 1) - n.depth; if (run > 0 && run < 1) { const at = [0, 1, 2].map((q) => mix(n.p[q], n.e[q], run)); E.put('ball', trs(at[0], at[1], at[2] + 0.06, 0, 0, 0, 0.1), [1, 0.93, 0.7], 2.4); E.glow(trs(at[0], at[1], at[2] + 0.16, 0, 0, 0, 0.7), col, 0, 0, 0, 0, 0.9); } }
+      if (n.leaf && k > 0.9) { const s = (0.13 + Math.min(n.size, 9) * 0.022) * TREES[i][2] * (on ? 1.35 + Math.sin(c.t * 6) * 0.12 : 1), v = 0.75 + n.k * 0.5; E.put('leaf', trs(n.e[0], n.e[1], n.e[2], 0, n.k * 6, 0, s * 1.15, s * 0.9, s), on ? col : [0.045 * v, 0.33 * v, 0.12 * v], h * 1.5); if (on) E.glow(trs(n.e[0], n.e[1], n.e[2] + 0.1, 0, 0, 0, 0.95), col, 0, 0, 0, 0, 0.85); }
     }
   });
   for (const s of [-1, 1]) E.glow(trs(s * 3.2, 2.7, -2.6, 0, 0, 0, 1.9, -2.6, 1), [1, 1, 0.75], 0, 1, 0.55, 1.3, 0.1 * c.on);
@@ -59,7 +60,7 @@ D.forest = (E, c) => {
 D.payments = (E, c) => {
   const s = S.pay, [bx, , bz] = SPOTS.button, press = clamp(1 - (c.t - s.press) * 5); E.put('btn', trs(bx, 1.22 - press * 0.12, bz, 0, 0, 0, 1), C.white, press * 0.5);
   s.caps = s.caps.filter((q) => c.t - q.t < 3.4);
-  for (const q of s.caps) { const a = c.t - q.t; let p, col = q.dup ? C.cream : C.gold;
+  for (const q of s.caps) { const a = c.t - q.t; if (a < 0) continue; let p, col = q.dup ? C.cream : C.gold;
     if (a < 1.5) p = along(SPOTS.tubeOut, a / 1.5); else if (!q.dup || a < 1.75) continue; else if (a < 2.35) { p = along(SPOTS.tubeDup, (a - 1.75) / 0.6); col = C.red; } else { const k = a - 2.35; p = { at: [SPOTS.bin[0] + q.r * 0.2, Math.max(0.3 + q.r * 0.3, 0.8 - k * k * 6), SPOTS.bin[2]], flat: false }; col = C.red; }
     E.put('capsule', trs(...p.at, p.flat && p.axis === 'z' ? Math.PI / 2 : 0, 0, p.flat && p.axis === 'x' ? Math.PI / 2 : 0), col, 0.25);
   }
@@ -73,7 +74,7 @@ D.counting = (E, c) => {
   const s = S.count, a = c.t - s.at, stolen = a > 0 && a < 3.2, belt = c.t * (0.55 + c.speed * 2);
   SPOTS.columns.forEach(([x], i) => { const n = STACK[i] - (stolen && i === s.col ? 1 : 0); for (let j = 0; j < n; j++) E.put('coin', trs(x + Math.sin(j * 9.1 + i) * 0.03, 1.12 + j * 0.105, SPOTS.colZ + Math.cos(j * 5.3 + i) * 0.03, 0, j, 0, 1.18, 1, 1.18)); const u = (belt * 0.9 + i * 0.37) % 1, top = 1.12 + STACK[i] * 0.105; if (u < 0.85) E.put('coin', trs(x, mix(4.3, top, u * u * 1.38), SPOTS.colZ, u * 9 * (1 - u), 0, u * 5 * (1 - u), 1.1)); });
   for (let i = 0; i < 15; i++) { const x = 5 - ((belt * 1.6 + i * 0.68) % 10.2); if (Math.abs(x) < 4.9) E.put('coin', trs(x, 4.55, SPOTS.colZ, 0, i, 0, 0.95)); }
-  if (stolen) { const x = SPOTS.columns[s.col][0], k = clamp(a * 1.6), p = [mix(x, 0.7, k), mix(2.6, 2.6, k) + Math.sin(k * Math.PI) * 0.9, mix(SPOTS.colZ, -1.3, k)], back = smooth(2.2, 3.1, a), q = [mix(p[0], x, back), mix(p[1], 1.12 + STACK[s.col] * 0.105, back) + Math.sin(back * Math.PI) * 1.1, mix(p[2], SPOTS.colZ, back)]; E.put('coin', trs(...q, 1.3 * (1 - back), c.t * 6, 0, 1.18), C.white, 0.2); E.glow(trs(x, 2.6, SPOTS.colZ + 0.6, 0, 0, 0, 1.0, 1.8, 1), [1, 0.12, 0.04], 0, 0, 0, 0, a > 0.35 ? 0.55 + Math.sin(c.t * 18) * 0.35 : 0); }
+  if (stolen) { const x = SPOTS.columns[s.col][0], k = clamp(a * 1.6), p = [mix(x, STAND.counting[0] + 0.92, k), mix(2.6, 1.42, k) + Math.sin(k * Math.PI) * 0.9, mix(SPOTS.colZ, STAND.counting[1] + 0.12, k)], back = smooth(2.2, 3.1, a), q = [mix(p[0], x, back), mix(p[1], 1.12 + STACK[s.col] * 0.105, back) + Math.sin(back * Math.PI) * 1.1, mix(p[2], SPOTS.colZ, back)]; E.put('coin', trs(...q, 1.3 * (1 - back), c.t * 6, 0, 1.18), C.white, 0.2); E.glow(trs(x, 2.6, SPOTS.colZ + 0.6, 0, 0, 0, 1.0, 1.8, 1), [1, 0.12, 0.04], 0, 0, 0, 0, a > 0.35 ? 0.55 + Math.sin(c.t * 18) * 0.35 : 0); }
   cctv(E, c, -4.6, 4.9, -2.4);
 };
 const DRAWERS = (() => { const o = []; for (const [cx, cz, ry, w] of SPOTS.cabinets) { const M = trs(cx, 0, cz, 0, ry); for (let r = 0; r < 20; r++) for (let q = 0; q < 5; q++) { const h = Math.sin(o.length * 12.9) * 43758.5, v = h - Math.floor(h); o.push({ m: mul(M, trs(-w / 2 + (w / 5) * (q + 0.5), 0.1 + (r + 0.5) * 0.248, 0.29, 0, 0, 0, (w / 5) * 0.96, 0.236, 0.2)), c: shade([0.1, 0.47, 0.66], (0.78 + v * 0.4) * (0.62 + 0.38 * Math.sin((r / 19) * Math.PI) ** 0.5)), g: 0, n: ry ? [Math.sign(ry), 0, 0] : [0, 0, 1] }); } } return o; })();

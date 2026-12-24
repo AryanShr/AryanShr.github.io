@@ -19,6 +19,12 @@ export const FLOORS = [
 ];
 export const GROUND = 7; // the street runs under this floor index
 
+// Where the burglar stands once he is off the rope: [x, z, yaw, idle pose, where he looks]
+export const STAND = {
+  desk: [1.42, -1.15, 0.55, 'stand', [0.9, 0.3]], forest: [1.45, -0.75, -0.35, 'sneak', [-0.7, 0.3]], payments: [1.46, -1.55, 0.2, 'stand', [1, -0.1]], counting: [2.25, -0.5, -0.3, 'stand', [-0.7, 0.4]],
+  archive: [-1.75, -1.5, 0.3, 'stand', [0.4, 0.8]], night: [-1.45, -0.7, 0.5, 'sneak', [0.9, 0]], engine: [2.32, -1.15, 0.25, 'steer', [0.6, 0.2]], evidence: [0.8, -3.55, 0, 'stand', [0, 0.9]],
+};
+
 // Places the runtime needs to find again: [x, y, z] in floor space.
 export const SPOTS = {
   scanner: { p: [2.85, 0, -3.0], ry: -0.42 },

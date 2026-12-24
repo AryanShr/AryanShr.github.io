@@ -10,7 +10,7 @@ const jobs = process.argv.slice(2), run = async (a) => {
   p.on('console', (l) => ['error', 'warning'].includes(l.type()) && console.log(name, l.type(), l.text().slice(0, 300))); p.on('pageerror', (e) => console.log(name, 'pageerror', e.stack.slice(0, 500)));
   await p.goto(base + '?debug&gl'); await p.waitForFunction(() => document.documentElement.dataset.ready || document.documentElement.classList.contains('flat'), null, { timeout: 25000 }).catch(() => console.log(name, 'never became ready'));
   await p.evaluate(([d, q]) => { const s = window.bank?.stops, i = Math.floor(d), f = d - i; if (s) scrollTo({ top: f ? s[i].out + (s[i + 1].in - s[i].out) * f : s[i].in + (s[i].out - s[i].in) * q, behavior: 'instant' }); }, [+d, +q]);
-  await p.waitForTimeout(1500); if (sel) { await p.click(sel); await p.waitForTimeout(+(process.env.WAIT ?? 1700)); }
+  await p.waitForTimeout(+(process.env.DWELL ?? 1500)); if (sel) { await p.click(sel); await p.waitForTimeout(+(process.env.WAIT ?? 1700)); }
   await p.screenshot({ path: `shots/${name}.png` }); console.log(name, JSON.stringify(await p.evaluate(() => ({ s: +window.bank?.st.s.toFixed(3), q: +window.bank?.st.q.toFixed(2), ...window.bank?.E?.stats, wide: document.documentElement.scrollWidth - innerWidth, tall: document.documentElement.scrollHeight / innerHeight | 0 })))); await c.close();
 };
 const lanes = [0, 1, 2].map(async () => { while (jobs.length) await run(jobs.shift()); }); await Promise.all(lanes); await b.close();

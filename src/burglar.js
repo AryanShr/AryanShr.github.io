@@ -10,10 +10,18 @@ const P = {
   reach: { t: 0.55, h: [[-0.8, -0.1, 0.2], [1.02, 0.42, 0.3]], f: [[-0.5, -1.02, 0.02], [0.02, -1.16, 0.1]] },
   shrug: { t: 0.02, h: [[-0.86, 0.12, 0.32], [0.86, 0.12, 0.32]], f: [[-0.22, -1.1, 0.06], [0.22, -1.1, 0.06]] },
   phone: { t: 0.12, h: [[-0.6, -0.25, 0.3], [0.5, 0.5, 0.66]], f: [[-0.24, -1.08, 0.05], [0.26, -1.02, 0.08]] },
+  press: { t: 0.1, h: [[-0.55, -0.1, 0.3], [1.0, 0.3, -0.1]], f: [[-0.21, -0.98, 0.04], [0.21, -0.98, 0.04]] },
+  steer: { t: 0.04, h: [[0.62, 0.42, 0.34], [0.98, 0.62, -0.02]], f: [[-0.21, -0.98, 0.04], [0.21, -0.98, 0.04]] },
+  cheer: { t: 0, h: [[-0.62, 0.95, 0.2], [0.62, 0.95, 0.2]], f: [[-0.21, -0.98, 0.04], [0.21, -0.98, 0.04]] },
   stand: { t: 0, h: [[-0.6, -0.3, 0.2], [0.6, -0.3, 0.2]], f: [[-0.21, -0.98, 0.04], [0.21, -0.98, 0.04]] },
 };
 const L3 = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
 export const blend = (a, b, k) => { a = typeof a === 'string' ? P[a] : a; b = typeof b === 'string' ? P[b] : b; return { t: mix(a.t, b.t, k), h: [L3(a.h[0], b.h[0], k), L3(a.h[1], b.h[1], k)], f: [L3(a.f[0], b.f[0], k), L3(a.f[1], b.f[1], k)] }; };
+
+// the same pose with both feet on the floor
+export const ground = (p, k) => { p = typeof p === 'string' ? P[p] : p; return { t: mix(p.t, Math.min(p.t, 0.6) * 0.18, k), h: p.h, f: [L3(p.f[0], P.stand.f[0], k), L3(p.f[1], P.stand.f[1], k)] }; };
+// one step of a trot: feet swing, hands swing against them
+export const stride = (p, a, k) => { const s = Math.sin(a), c = Math.cos(a), up = (v) => Math.max(0, v) * 0.24 * k; return { t: p.t, h: [[p.h[0][0], p.h[0][1], p.h[0][2] - s * 0.3 * k], [p.h[1][0], p.h[1][1], p.h[1][2] + s * 0.3 * k]], f: [[p.f[0][0], p.f[0][1] + up(c), p.f[0][2] + s * 0.4 * k], [p.f[1][0], p.f[1][1] + up(-c), p.f[1][2] - s * 0.4 * k]] }; };
 
 // two-bone limb through a soft elbow
 function limb(E, M, a, b, len, bend, r, c, endPart, endRot) {

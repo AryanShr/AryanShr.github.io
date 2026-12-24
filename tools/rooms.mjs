@@ -2,7 +2,7 @@
 // parts.mjs and is placed at run time by src/floors.js.
 import { Kit, rng, lin, flat } from './geo.mjs';
 import * as THREE from 'three';
-import { W, H, D, SLAB, WALL, HOLE, FLOORS, SPOTS as S } from '../src/layout.js';
+import { W, H, D, SLAB, WALL, HOLE, FLOORS, GROUND, SPOTS as S } from '../src/layout.js';
 
 const X = W / 2, PAPER = '#fff3da';
 const hole = (x, z) => x > HOLE.x0 && x < HOLE.x1 && z > HOLE.z0 && z < HOLE.z1;
@@ -10,6 +10,7 @@ const amb = (top, bot, front) => ({ top: lin3(top), bot: lin3(bot), front: lin3(
 const lin3 = ([hex, k]) => lin(hex).map((v) => v * k);
 
 // Floor slab, walls and ceiling, cut open at the front like a section drawing.
+const LETTER = { desk: '#a3230f', forest: '#125236', payments: '#6a3a20', counting: '#4c5611', archive: '#0b5570', night: '#3d2b82', engine: '#6b430a', evidence: '#4d4b40', vault: '#7a1450' };
 function shell(k, c, o = {}) {
   const f = FLOORS.find((q) => q.id === k.name), face = (g) => ({ mat: 'glow', on: flat(g), off: flat(g, 0.86), ghost: true });
   const fx = o.open ? X + WALL : X;
@@ -36,7 +37,14 @@ function shell(k, c, o = {}) {
   k.grid([-X - WALL, -SLAB, -D], [0, 0, D], [0, SLAB + h, 0], 1.6, c.skin ?? c.wall);
   // floor plate lettering on the cut face
   const t = { ghost: true, tess: 0, curve: 5, mat: 'glow', on: flat(c.letter ?? f.ink), off: flat(c.letter ?? f.ink) };
-  if (k.name !== 'roof') { k.text('₹' + f.note, -X - 0.22, -SLAB + 0.2, 0, 0.6, 0.02, '#000000', { ...t, align: 'left' }); k.text(f.name, -X + 0.1 + k.textWidth('₹' + f.note, 0.6), -SLAB + 0.21, 0, 0.5, 0.02, '#000000', { ...t, align: 'left' }); }
+  const plate = (n, y) => { const g = FLOORS[n]; if (!g) return; const ink = { ...t, on: flat(LETTER[g.id]), off: flat(LETTER[g.id]) }, x = -X + 0.42, w = k.textWidth('₹' + g.note, 0.6); k.text('₹' + g.note, x, y + 0.2, 0, 0.6, 0.02, '#000000', { ...ink, align: 'left' }); k.text(g.name, x + w + 0.32, y + 0.21, 0, 0.5, 0.02, '#000000', { ...ink, align: 'left' }); const e = x + w + 0.32 + k.textWidth(g.name, 0.5) + 0.3; k.poly([[e, y + 0.56], [e + 0.2, y + 0.24], [e + 0.4, y + 0.56]], 0.01, 0, 0, 0.004, '#000000', { ...ink, curve: 1 }); };
+  const i = FLOORS.indexOf(f); if (i !== GROUND) plate(i + 1, -SLAB); else k.text('Below the street', -X + 0.42, -SLAB + 0.23, 0, 0.44, 0.02, '#000000', { ...t, align: 'left' });
+  // the first room under the street has nothing above it, so it brings its own lid
+  if (i === GROUND + 1) {
+    k.grid([-X - WALL, H, 0], [W + 2 * WALL, 0, 0], [0, SLAB, 0], 12, '#000000', face(PAPER)); k.grid([-fx - WALL, H + SLAB, 0], [W + 2 * WALL, 0, 0], [0, 0, -D], 0.4, '#000000', { ...face('#6d6a58'), skip: (u, v) => hole(u - X - WALL, -v) });
+    k.grid([-1, H, HOLE.z0], [2, 0, 0], [0, SLAB, 0], 0.4, c.hatch ?? c.floor); k.grid([-1, H, HOLE.z1], [0, 0, -2], [0, SLAB, 0], 0.4, c.hatch ?? c.floor); k.grid([1, H, HOLE.z0], [0, 0, 2], [0, SLAB, 0], 0.4, c.hatch ?? c.floor);
+    k.grid([X + WALL, H, 0], [0, 0, -D], [0, SLAB, 0], 1.6, c.skin ?? c.wall); k.grid([-X - WALL, H, -D], [0, 0, D], [0, SLAB, 0], 1.6, c.skin ?? c.wall); plate(i, H);
+  }
 }
 const pendant = (k, x, z, drop, c, on, off, r = 0.55) => {
   const y = H - drop; k.cyl(x, y + 0.35, z, 0.025, drop - 0.35, '#2b2b2b', { b: 0, seg: 6, tess: 2 });

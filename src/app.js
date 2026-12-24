@@ -1,18 +1,18 @@
 // Scroll is the rope. The page scrolls natively; this file turns the scroll
 // position into a depth inside the tower and draws it.
-import { FLOORS, GROUND, ROPE_Z, W } from './layout.js';
+import { FLOORS, GROUND, ROPE_Z, SPOTS, STAND, W } from './layout.js';
 import { createEngine } from './engine.js';
 import { hexRgb, mix, clamp, smooth, damp, project } from './math.js';
 import { camera, baseY, edgeY, rope, skyline } from './view.js';
-import { burglar, blend } from './burglar.js';
-import { S, drawFloor } from './floors.js';
+import { burglar, blend, ground, stride } from './burglar.js';
+import { S, drawFloor, blob } from './floors.js';
 import { initDemos } from './demos.js';
 
 const root = document.documentElement, $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const query = new URLSearchParams(location.search), cv = $('#stage'), secs = $$('.floor'), panels = secs.map((s) => $('.panel', s)), links = $$('#lift a');
 const wide = matchMedia('(min-width: 900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const PAL = FLOORS.map((f) => ({ bg: hexRgb(f.bg), ink: hexRgb(f.ink) }));
-const HOLD = [0.3, 0.5, 0.6, 0.5, 0.5, 0.55, 0.55, 0.5, 0.9, 1.0]; // screens of scroll spent on each floor
+const HOLD = [0.3, 0.5, 0.6, 0.5, 0.5, 0.55, 0.55, 0.5, 0.9, 0.5]; // screens of scroll spent on each floor
 
 const st = { paused: calm.matches, clock: 0, wake: 0, s: 0, i: 0, q: 0, speed: 0, react: null, hot: null }, ptr = { x: 0, y: 0, on: false, seen: -9 };
 const view = { span: 8.8, sx: 0.3, roof: 3.1, mid: 2.55, push: 0 };
@@ -28,15 +28,15 @@ function measure() {
   vh = innerHeight; const desk = wide.matches; vw = root.clientWidth; cw = cv.clientWidth || vw; ch = cv.clientHeight || vh; cx = cv.getBoundingClientRect().left;
   dpr = Math.min(devicePixelRatio || 1, desk ? 2 : 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr));
   if (desk) {
-    const left = panels[1].getBoundingClientRect().right + 26, room = vw - left - 44; view.span = Math.max(8.6, (11.1 * ch) / room); view.sx = clamp((left + Math.max(room, (11.1 * ch) / view.span) / 2) / vw * 2 - 1, 0, 0.6); view.mid = 2.55; view.roof = 3.15;
+    const left = panels[1].getBoundingClientRect().right + 26, room = vw - left - 92; view.span = Math.max(8.6, (11.1 * ch) / room); view.sx = clamp((left + Math.max(room, (11.1 * ch) / view.span) / 2) / vw * 2 - 1, 0, 0.6); view.mid = 2.55; view.roof = 3.15;
   } else { view.span = Math.max(8, (10.7 * ch) / cw); view.sx = 0; view.mid = view.roof = view.span / 2 - 0.4; for (let n = 0; n < 4; n++) { view.mid += ((edge(4, 4, -0.42) - ch) / ch) * -view.span; } view.roof = view.mid + 0.1; }
   const T = scrollY;
   if (desk) {
     const pitch = edge(4, 4) - edge(3, 4), mid = (edge(4, 4) + edge(3, 4)) / 2; const geo = panels.map((p, i) => { const h = p.offsetHeight, fits = h < vh - 90, c = i ? mid : vh * 0.47, t = fits ? Math.max(70, c - h / 2) : vh - h - 26; return { h, t, up: Math.max(30, pitch / 2 - (c - t)), down: Math.max(30, pitch / 2 + (c - t) - h) }; });
-    geo.forEach((g, i) => { const fall = i < 9 ? (edge(i, i) - edge(i, i + 1)) - pitch : 0, down = i === 9 ? vh - g.t - g.h : g.down + Math.max(0, fall); g.d = down; secs[i].style.height = `${Math.round(g.up + g.h + down + HOLD[i] * vh)}px`; panels[i].style.marginTop = `${Math.round(g.up)}px`; panels[i].style.marginBottom = `${Math.round(down)}px`; panels[i].style.setProperty('--t', `${Math.round(g.t)}px`); });
+    st.tops = geo.map((g) => g.t); geo.forEach((g, i) => { const fall = i < 9 ? (edge(i, i) - edge(i, i + 1)) - pitch : 0, down = i === 9 ? vh - g.t - g.h : g.down + Math.max(0, fall); g.d = down; secs[i].style.height = `${Math.round(g.up + g.h + down + HOLD[i] * vh)}px`; panels[i].style.marginTop = `${Math.round(g.up)}px`; panels[i].style.marginBottom = `${Math.round(down)}px`; panels[i].style.setProperty('--t', `${Math.round(g.t)}px`); });
     stops = secs.map((e, i) => { const g = geo[i], top = e.getBoundingClientRect().top + T, bottom = top + e.offsetHeight, late = Math.min(g.t, 70) - g.t; return { in: Math.max(0, top + g.up - g.t + (g.h >= vh - 90 ? g.t - 70 : 0)), out: bottom - g.d - g.h - g.t }; });
   } else {
-    panels.forEach((p, i) => { p.style.marginTop = p.style.marginBottom = secs[i].style.height = ''; });
+    st.tops = null; panels.forEach((p, i) => { p.style.marginTop = p.style.marginBottom = secs[i].style.height = ''; });
     const tops = secs.map((e) => e.getBoundingClientRect().top + T); stops = tops.map((t, i) => ({ in: i ? t - (ch < vh ? ch + (vh - ch) * 0.3 : vh * 0.4) : 0, out: i < 9 ? tops[i + 1] - vh * 0.93 : t + secs[9].offsetHeight - vh })); stops[9].out = Math.min(stops[9].out, stops[9].in + vh * 0.55); stops.forEach((q, i) => { if (q.out < q.in + 40) q.out = q.in + 40; if (i && q.in < stops[i - 1].out + 60) q.in = stops[i - 1].out + 60; });
   }
 }
@@ -47,21 +47,32 @@ function locate(y) {
   const f = clamp((y - a.out) / Math.max(1, b.in - a.out)); return { s: i + f, i, q: 1, f };
 }
 
+// and back again: [floor, progress through it, progress to the next] -> scroll position
+const place = ([i, q, f]) => (f && i < 9 ? mix(stops[i].out, stops[i + 1].in, f) : mix(stops[i].in, stops[i].out, q));
+// the floor being read right now, whatever the layout is
+const reading = () => { let i = 0; secs.forEach((e, k) => { if (e.getBoundingClientRect().top <= innerHeight * 0.5) i = k; }); return i; };
+const anchor = () => { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return null; } };
+
 // ---------- one frame ----------
-const lamps = FLOORS.map(() => ({ k: 0.1, on: false, at: -9, tint: [1, 1, 1], fog: 0, fogColor: [0, 0, 0] })); lamps[0].k = 1; lamps[0].on = true;
-const swing = { a: 0, v: 0 }; let last = 0, drawn = 0, slow = 0, look = [0, 0], torch = 0, tx = 0, ty = 0, lastY = 0, busy = 0, dirty = true, here = -1;
+const lamps = FLOORS.map(() => ({ k: 0.4, on: false, at: -9, tint: [1, 1, 1], fog: 0, fogColor: [0, 0, 0] })); lamps[0].k = 1; lamps[0].on = true;
+const DIM = 0.4, swing = { a: 0, v: 0 }, foot = { k: 0, x: 0, v: 0, step: 0 }, played = new Set(); let beat = 1 / 60, fine = 0, tries = 0, since = 0, going = false;
+let last = 0, drawn = 0, slow = 0, look = [0, 0], torch = 0, tx = 0, ty = 0, lastY = 0, busy = 0, dirty = true, here = -1;
 export const poke = () => { busy = performance.now() + 5000; dirty = true; };
 function lamp(l, want, dt) { // tubes flicker on, then settle
   if (want !== l.on) { l.on = want; l.at = st.clock; } const a = st.clock - l.at;
-  l.k = want ? (st.paused ? 1 : a < 0.05 ? 0.8 : a < 0.13 ? 0.15 : a < 0.2 ? 0.7 : a < 0.29 ? 0.25 : damp(l.k, 1, 14, dt)) : st.paused ? 0.12 : damp(l.k, 0.12, 7, dt);
+  l.k = want ? (st.paused ? 1 : a < 0.05 ? 0.8 : a < 0.13 ? 0.15 : a < 0.2 ? 0.7 : a < 0.29 ? 0.25 : damp(l.k, 1, 14, dt)) : st.paused ? DIM : damp(l.k, DIM, 7, dt);
 }
 function frame(now) {
-  requestAnimationFrame(frame); const y = scrollY, moved = y !== lastY, dt = Math.min(0.05, (now - last) / 1000 || 0.016); if (moved) { poke(); lastY = y; }
+  if (!E) return; requestAnimationFrame(frame); const y = scrollY, moved = y !== lastY, dt = Math.min(0.05, (now - last) / 1000 || 0.016); if (moved) { poke(); lastY = y; }
   const awake = !st.paused || now < st.wake; if (!awake && !dirty) { last = now; return; } if (now > busy && (now - drawn < 30 || now > busy + 60000)) return; // 30 fps when nobody is doing anything, nothing at all after a minute
   if (awake) st.clock += dt; const T = st.clock, L = locate(y); last = now; drawn = now; dirty = false;
   const before = st.s; st.s = st.paused ? (L.f ? (L.f < 0.5 ? L.i : L.i + 1) : L.s) : Math.abs(L.s - st.s) < 0.0004 ? L.s : damp(st.s, L.s, 17, dt); st.i = L.i; st.q = st.paused && L.f >= 0.5 ? 0 : L.q; if (st.s !== L.s && !st.paused) dirty = true;
-  const s = st.s, near = Math.round(s), v = (st.s - before) / dt; st.speed = damp(st.speed, Math.min(1, Math.abs(v) / 2), 5, dt); view.push = near === 9 ? smooth(0.1, 0.75, st.q) : 0;
-  if (near !== here) { here = near; links.forEach((a, i) => (i === near ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); if (!wide.matches) $('meta[name=theme-color]').content = FLOORS[near].bg; onFloor(near); }
+  const s = st.s, near = Math.round(s), v = (st.s - before) / dt; st.speed = damp(st.speed, Math.min(1, Math.abs(v) / 2), 5, dt);
+  // how long he has been on this floor; the vault opens on its own clock
+  const rest = Math.abs(s - near) < 0.1; if (!rest) since = T; const stay = st.paused ? 9 : T - since, open = near === 9 ? (rest ? clamp(stay / 4.6) : 0) : 0; view.push = !wide.matches ? 0 : st.paused ? open * 0.5 : damp(view.push, smooth(0.35, 1, open) * 0.5, 3, dt);
+  const pass = (L.f > 0.02 && L.f < 0.98) || (st.tops?.[near] ?? 99) < 60; if (going !== pass) { going = pass; root.classList.toggle('going', going); }
+  if (near !== here) arrive(near);
+  if (rest && !st.paused && stay > 1.5 && !played.has(near)) { played.add(near); demos.auto(FLOORS[near].id); }
 
   const seen = now / 1000 - ptr.seen, sway = st.paused ? [0, 0] : [Math.sin(T * 0.23) * 0.008, Math.sin(T * 0.31) * 0.004]; if (ptr.on && !st.paused) { sway[0] += (ptr.x / vw - 0.5) * -0.05; sway[1] += (ptr.y / vh - 0.5) * 0.03; }
   torch = damp(torch, ptr.on && seen < 5 ? 1 : 0, 6, dt); tx = damp(tx, ptr.x, 22, dt); ty = damp(ty, ptr.y, 22, dt);
@@ -72,29 +83,42 @@ function frame(now) {
 
   // the burglar: down the rope at a steady pace, thin enough to fit through the hatch
   const tight = L.f || Math.abs(s - near) > 0.02 ? smooth(0, 0.16, s - Math.floor(s)) * (1 - smooth(0.84, 1, s - Math.floor(s))) : 0, i = Math.min(9, Math.floor(s + 1e-6)), f = s - i, top = (r) => baseY(r) + (r ? 3.75 : 1.12), low = (r) => baseY(r) + (r === 9 ? 1.02 : r ? 2.05 : 0.72), q = i === L.i || s === near ? (near < L.i ? 1 : near > L.i ? 0 : st.q) : 1;
-  const land = near === 9 ? smooth(0, 0.42, st.q) : 0, by = f > 0.001 ? mix(low(i), top(Math.min(9, i + 1)), f) : mix(top(i), low(i), i === 9 ? land : q); swing.v += (-swing.a * 26 - swing.v * 2.2 + (st.paused ? 0 : v * -0.9 + Math.sin(T * 1.1) * 0.35)) * dt; swing.a = clamp(swing.a + swing.v * dt, -0.35, 0.35);
-  const R = st.react && T < st.react.until ? st.react : null, rk = R ? smooth(0, 0.18, T - R.at) * (1 - smooth(-0.35, 0, T - R.until)) : 0; let pose = blend(near === 0 && s < 0.5 ? 'sneak' : 'hang', 'up', near === 0 && s < 0.5 ? smooth(0.02, 0.2, s) : tight); if (land) pose = blend(pose, near === 9 && st.q > 0.62 ? 'shrug' : 'stand', smooth(0.75, 1, land)); if (rk) pose = blend(pose, R.pose, rk * (1 - tight));
-  const bp = project(E.vp, 0, by, ROPE_Z, cw, ch), aim = ptr.on ? [clamp((tx - cx - bp[0]) / (vw * 0.22), -1, 1), clamp((bp[1] - ty) / (ch * 0.3), -1, 1)] : near === 9 ? [0.9, 0.3] : [-0.8, 0.1]; look = [damp(look[0], aim[0], 9, dt), damp(look[1], aim[1], 9, dt)];
-  const B = burglar(E, { x: Math.sin(swing.a) * 0.9, y: by, z: ROPE_Z, yaw: near === 9 ? 0.55 * land : 0.12 + look[0] * 0.12, swing: swing.a * 0.6, pose, t: st.paused && !awake ? 1 : T, look, fear: rk * (R?.fear ?? 0), still: st.paused && !awake });
-  if (land < 0.9) rope(E, [0, s < 0.9 ? 2.02 : Math.min(2.02, by + view.span * 1.3), ROPE_Z], B.ring, swing.a * 0.4); else rope(E, [0, by + view.span * 1.3, ROPE_Z], [0, by + 1.7, ROPE_Z], 0.05);
+  const land = near === 9 ? smooth(0, 0.2, open) : 0, by = f > 0.001 ? mix(low(i), top(Math.min(9, i + 1)), f) : mix(top(i), low(i), i === 9 ? land : q); swing.v += (-swing.a * 26 - swing.v * 2.2 + (st.paused ? 0 : v * -0.9 + Math.sin(T * 1.1) * 0.35)) * dt; swing.a = clamp(swing.a + swing.v * dt, -0.35, 0.35);
+  const R = st.react && T < st.react.until ? st.react : null, rk = R ? smooth(0, 0.18, T - R.at) * (1 - smooth(-0.35, 0, T - R.until)) : 0; let pose = blend(near === 0 && s < 0.5 ? 'sneak' : 'hang', 'up', near === 0 && s < 0.5 ? smooth(0.02, 0.2, s) : tight); if (land) pose = blend(pose, blend('stand', 'shrug', smooth(0.7, 0.8, open)), smooth(0.75, 1, land));
+  // off the rope, over to the machine, and back on when the page moves again
+  const spot = STAND[FLOORS[near].id], want = spot && rest && stay > 0.25 ? 1 : 0, gy = baseY(near) + 1.02, goal = near === 8 && S.evidence.on >= 0 ? clamp(SPOTS.exhibits[S.evidence.on][1], -3.6, 2.9) : (spot?.[0] ?? 0);
+  foot.k = st.paused ? want : clamp(foot.k + clamp(want - foot.k, -dt / 0.3, dt / 0.62)); if (foot.k < 0.05 || st.paused) { foot.x = goal; foot.v = 0; } else { foot.v = damp(foot.v, clamp((goal - foot.x) * 4, -3.8, 3.8), 9, dt); foot.x += foot.v * dt; foot.step += Math.abs(foot.v) * dt * 4.4; }
+  const fk = spot ? foot.k : 0, e = smooth(0, 1, fk), hop = Math.sin(fk * Math.PI); if (fk) { pose = blend(pose, stride(ground(spot[3], 1), foot.step, clamp(Math.abs(foot.v) / 2)), e); pose = blend(pose, 'cheer', hop * 0.55); }
+  if (rk) pose = blend(pose, fk > 0.5 ? ground(R.pose, 1) : R.pose, rk * (1 - tight));
+  const px = mix(Math.sin(swing.a) * 0.9, foot.x, e), py = mix(by, gy, fk ** 1.7) + hop * (want ? 0.5 : 0.25), pz = mix(ROPE_Z, spot?.[1] ?? ROPE_Z, e);
+  const bp = project(E.vp, px, py, pz, cw, ch), aim = ptr.on ? [clamp((tx - cx - bp[0]) / (vw * 0.22), -1, 1), clamp((bp[1] - ty) / (ch * 0.3), -1, 1)] : near === 9 ? [0.9, 0.3] : (fk && spot[4]) || [-0.8, 0.1]; look = [damp(look[0], aim[0], 9, dt), damp(look[1], aim[1], 9, dt)];
+  const B = burglar(E, { x: px, y: py, z: pz, yaw: near === 9 ? 0.55 * land : mix(0.12 + look[0] * 0.12, (spot?.[2] ?? 0) + look[0] * 0.2 + clamp(foot.v * 0.4, -1.2, 1.2), e), swing: swing.a * 0.6 * (1 - e), pose, t: st.paused && !awake ? 1 : T, look, fear: rk * (R?.fear ?? 0), still: st.paused && !awake });
+  if (land < 0.9) rope(E, [0, s < 0.9 ? 2.02 : Math.min(2.02, by + view.span * 1.3), ROPE_Z], B.ring.map((v, n) => mix(v, [Math.sin(swing.a) * 0.6, baseY(near) + 0.95, ROPE_Z][n], smooth(0, 0.4, fk))), swing.a * 0.4); else rope(E, [0, by + view.span * 1.3, ROPE_Z], [0, by + 1.7, ROPE_Z], 0.05);
+  if (fk > 0.3) blob(E, baseY(near), px, pz, 0.62, 0.5 * fk);
   E.flush(FLOORS[near].id, lamps[near]);
 
   const half = view.span / 2 + 0.9; for (let r = 0; r < 10; r++) {
     const b = baseY(r); if (b > cam.at[1] + half || b + (r ? 5.8 : 9) < cam.at[1] - half) { if (Math.abs(r - s) > 1.4) lamps[r].on = false; continue; }
     if (!E.rooms[FLOORS[r].id]) continue; lamp(lamps[r], Math.abs(r - s) < 0.3, dt); E.static(FLOORS[r].id, b, lamps[r]); E.y = b;
-    drawFloor(E, FLOORS[r].id, { t: T, y: 0, q: r === near ? q : r < near ? 1 : 0, on: lamps[r].k, look, speed: st.speed, still: st.paused }); E.flush(FLOORS[r].id, lamps[r]); E.static(FLOORS[r].id, b, lamps[r], true); E.y = 0;
+    drawFloor(E, FLOORS[r].id, { t: T, y: 0, q: r === 9 ? open : r === near ? q : r < near ? 1 : 0, on: lamps[r].k, look, speed: st.speed, still: st.paused }); E.flush(FLOORS[r].id, lamps[r]); E.static(FLOORS[r].id, b, lamps[r], true); E.y = 0;
   }
   E.flushFx(); hover(now);
-  // drop resolution if the machine is struggling
-  if (now < busy && dt < 0.05) { slow = slow * 0.96 + (dt > 0.0235 ? 0.04 : 0); if (slow > 0.6 && quality > 0.5) { quality *= 0.8; slow = 0; dpr = Math.min(devicePixelRatio || 1, 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr)); } }
+  // drop resolution if the machine cannot keep up with its own display, and try again later
+  if (now < busy && dt < 0.05) { slow = slow * 0.96 + (dt > Math.max(beat, 1 / 60) * 1.4 ? 0.04 : 0); fine = slow < 0.08 ? fine + dt : 0; if (slow > 0.6 && quality > 0.5) sharpen(quality * 0.8); else if (fine > 8 && quality < 1 && tries < 2) { tries++; sharpen(Math.min(1, quality * 1.25)); } }
 }
+
+function sharpen(q) { quality = q; slow = fine = 0; dpr = Math.min(devicePixelRatio || 1, 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr)); }
+function arrive(i) { here = i; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); if (!wide.matches) $('meta[name=theme-color]').content = FLOORS[i].bg; demos.enter(FLOORS[i].id); }
 
 // ---------- things you can press in the scene itself ----------
 const tip = $('#tip'); let spots = [];
 function hover(now) {
   let best = null; if (ptr.on && !ptr.blocked && now / 1000 - ptr.seen < 8) { const near = Math.round(st.s); if (Math.abs(st.s - near) < 0.05) { let d = 1; for (const h of spots) { if (FLOORS[near].id !== h.floor) continue; const p = project(E.vp, h.p[0], h.p[1] + baseY(near), h.p[2], cw, ch), k = Math.hypot(p[0] + cx - ptr.x, p[1] - ptr.y) / ((h.r * ch) / view.span); if (k < d) { d = k; best = { ...h, sx: p[0] + cx, sy: p[1] }; } } } }
-  if (best?.key !== st.hot?.key) { best?.over?.(true); if (!best) st.hot?.over?.(false); root.style.cursor = best?.run ? 'pointer' : ''; tip.textContent = best?.tip ?? tip.textContent; tip.classList.toggle('on', !!best?.tip); } st.hot = best;
-  if (best) tip.style.transform = `translate(${Math.round(best.sx)}px, ${Math.round(best.sy - (best.r * ch) / view.span)}px) translate(-50%, -110%)`;
+  if (best?.key !== st.hot?.key) { best?.over?.(true); if (!best) st.hot?.over?.(false); root.style.cursor = best?.run ? 'pointer' : ''; } st.hot = best;
+  // the label: whatever is under the pointer, or the exhibit that is lit
+  let tag = best?.tip ? best : null; if (!tag && S.evidence.on >= 0 && Math.abs(st.s - 8) < 0.05) { const [, x, y] = SPOTS.exhibits[S.evidence.on], low = y > 3, p = project(E.vp, x, y + (low ? -0.06 : 1.28) + baseY(8), -4.1, cw, ch); tag = { tip: S.evidence.tips[S.evidence.on], sx: p[0] + cx, sy: p[1], r: 0, low }; }
+  if (tag && tip.textContent !== tag.tip) tip.textContent = tag.tip; if (tip.classList.contains('on') !== !!tag) tip.classList.toggle('on', !!tag);
+  if (tag) tip.style.transform = `translate(${Math.round(clamp(tag.sx, cx + 90, cx + cw - 90))}px, ${Math.round(tag.sy - (tag.r * ch) / view.span)}px) translate(-50%, ${tag.low ? 0 : -110}%)`;
 }
 addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; ptr.x = e.clientX; ptr.y = e.clientY; if (!ptr.on) { tx = ptr.x; ty = ptr.y; } ptr.on = true; ptr.seen = performance.now() / 1000; ptr.blocked = !!e.target.closest?.('.panel, .bar, .lift, footer'); poke(); }, { passive: true });
 root.addEventListener('pointerleave', () => { ptr.on = false; dirty = true; });
@@ -108,20 +132,31 @@ menu.addEventListener('click', () => openLift(!lift.classList.contains('open')))
 
 // ---------- demos ----------
 const demos = initDemos({ st, S, mail, say: () => poke(), wake: (sec) => { st.wake = performance.now() + sec * 1000; poke(); }, act: (pose, fear, sec) => { st.react = { pose, fear, at: st.clock, until: st.clock + sec }; } }); spots = demos.spots;
-function onFloor(i) { demos.enter(FLOORS[i].id); }
+
+// ---------- remember the depth, so reload and Back return to the same step ----------
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const mark = () => { const L = E && stops.length ? locate(scrollY) : { i: reading(), q: 0.2, f: 0 }; try { history.replaceState({ ...history.state, at: [L.i, L.q, L.f] }, ''); } catch { /* private modes */ } };
+const go = (at) => { if (at && E) scrollTo({ top: place(at), behavior: 'instant' }); else (at ? secs[at[0]] : anchor())?.scrollIntoView({ behavior: 'instant' }); };
+let still = 0; addEventListener('scroll', () => { clearTimeout(still); still = setTimeout(mark, 250); }, { passive: true }); addEventListener('pagehide', mark); document.addEventListener('click', (e) => { if (e.target.closest?.('a[href^="#"]')) mark(); }, true); addEventListener('popstate', (e) => go(e.state?.at));
 
 // ---------- start: text first, tower when it is ready, still pictures if it never is ----------
-const flat = (why) => { E = null; root.classList.remove('js', 'live'); root.classList.add('js', 'flat'); panels.forEach((p, i) => { p.style.marginTop = p.style.marginBottom = secs[i].style.height = ''; }); if (query.has('debug')) console.warn('flat:', why); };
+function flat(why) { // no WebGL, a lost context, or a very slow line: the same page with pictures
+  const at = root.classList.contains('live') ? [here, 0, 0] : scrollY > 40 ? null : history.state?.at; E = null; root.classList.remove('live', 'going'); root.classList.add('flat'); tip.classList.remove('on'); panels.forEach((p, i) => { p.style.marginTop = p.style.marginBottom = secs[i].style.height = ''; }); if (query.has('debug')) console.warn('flat:', why);
+  if (at?.[0] || anchor()) go(at); setInterval(() => { st.clock += 0.1; const i = reading(); st.s = st.i = i; if (i !== here) arrive(i); }, 100);
+}
 async function start() {
   if (query.has('flat') || typeof DecompressionStream === 'undefined') return flat('unsupported');
   try { E = createEngine(cv, query.has('gl')); } catch (e) { E = null; } if (!E) return flat('no webgl');
-  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); flat('context lost'); });
-  const url = (id) => `assets/world/${id}.bin${VERSION ? '?v=' + VERSION : ''}`, left = FLOORS.map((f, i) => i), first = clamp(secs.findIndex((e) => '#' + e.id === location.hash), 0, 9);
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (E) flat('context lost'); });
+  const url = (id) => `assets/world/${id}.bin${VERSION ? '?v=' + VERSION : ''}`, left = FLOORS.map((f, i) => i), was = history.state?.at, first = was ? was[0] : Math.max(0, secs.indexOf(anchor()));
+  // the display's own rhythm, taken while nothing is being drawn yet
+  { const d = []; let p = 0; const tick = (t) => { if (p) d.push(t - p); p = t; if (d.length < 14) requestAnimationFrame(tick); else beat = clamp(d.sort((a, b) => a - b)[4] / 1000, 1 / 144, 1 / 29); }; requestAnimationFrame(tick); }
   try { await Promise.race([Promise.all([E.parts(url('parts')), E.room(FLOORS[first].id, url(FLOORS[first].id)), document.fonts.ready]), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 15000))]); } catch (e) { return flat(e.message); }
-  left.splice(first, 1); const anchor = location.hash && $(location.hash.replace(/[^#\w-]/g, '')); root.classList.add('live'); measure(); if (anchor) anchor.scrollIntoView({ behavior: 'instant' }); st.s = locate(scrollY).s; requestAnimationFrame(frame); poke();
-  let t = 0; const again = () => { clearTimeout(t); t = setTimeout(() => { if (!E) return; const L = locate(scrollY), keep = L.s; measure(); const n = stops[Math.floor(keep)]; if (Math.abs(locate(scrollY).s - keep) > 0.3) scrollTo({ top: mix(n.in, n.out, L.q), behavior: 'instant' }); poke(); }, 120); };
-  let w0 = innerWidth, h0 = innerHeight; addEventListener('resize', () => { if (!wide.matches && innerWidth === w0 && Math.abs(innerHeight - h0) < 140) return; w0 = innerWidth; h0 = innerHeight; again(); }); new ResizeObserver(() => { const sum = panels.reduce((a, p) => a + p.offsetHeight, 0); if (Math.abs(sum - st.sum) > 6) again(); st.sum = sum; }).observe($('#main')); panels.forEach((p) => new ResizeObserver(() => { const sum = panels.reduce((a, q) => a + q.offsetHeight, 0); if (Math.abs(sum - st.sum) > 6) { st.sum = sum; again(); } }).observe(p)); st.sum = panels.reduce((a, p) => a + p.offsetHeight, 0);
-  const work = async () => { while (left.length && E) { left.sort((a, b) => Math.abs(a - st.s - 0.4) - Math.abs(b - st.s - 0.4)); const i = left.shift(); try { await E.room(FLOORS[i].id, url(FLOORS[i].id)); poke(); } catch { await new Promise((r) => setTimeout(r, 1500)); left.push(i); } } }; await Promise.all([work(), work()]); root.dataset.ready = '1';
+  if (!E) return; left.splice(first, 1); const goal = anchor(), at = scrollY > 40 && !goal ? [reading(), 0.2, 0] : was; root.classList.add('live'); measure(); if (at || goal) go(at); st.s = locate(scrollY).s; requestAnimationFrame(frame); poke();
+  // new size: same step, new page. New words in a panel: hold the floor still around them.
+  let t = 0, turned = false; const again = (wait, size) => { turned ||= size; clearTimeout(t); t = setTimeout(() => { if (!E) return; const y0 = scrollY, L = locate(y0), a = stops[L.i].in; measure(); const b = stops[L.i], y = turned || L.f ? place([L.i, L.q, L.f]) : clamp(y0 + b.in - a, b.in, b.out); turned = false; if (Math.abs(y - scrollY) >= 1) scrollTo({ top: y, behavior: 'instant' }); poke(); }, wait); }, sum = () => panels.reduce((a, p) => a + p.offsetHeight, 0);
+  let w0 = innerWidth, h0 = innerHeight; addEventListener('resize', () => { if (!wide.matches && innerWidth === w0 && Math.abs(innerHeight - h0) < 140) return; w0 = innerWidth; h0 = innerHeight; again(120, true); }); st.sum = sum(); panels.forEach((p) => new ResizeObserver(() => { const n = sum(); if (Math.abs(n - st.sum) > 6) { st.sum = n; again(0); } }).observe(p));
+  const miss = {}, work = async () => { while (left.length && E) { left.sort((a, b) => Math.abs(a - st.s - 0.4) - Math.abs(b - st.s - 0.4)); const i = left.shift(); try { await E.room(FLOORS[i].id, url(FLOORS[i].id)); poke(); } catch { miss[i] = (miss[i] ?? 0) + 1; if (miss[i] < 5) { await new Promise((r) => setTimeout(r, 1000 * miss[i])); left.push(i); } } } }; await Promise.all([work(), work()]); root.dataset.ready = '1';
 }
 start();
 if (query.has('debug')) window.bank = { st, S, view, demos, get E() { return E; }, get stops() { return stops; }, locate, measure };
