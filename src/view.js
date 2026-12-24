@@ -34,10 +34,10 @@ for (let l = 0; l < 3; l++) {
     x += w / 2 + R() * 1.4;
   }
 }
-slab(0, G - 0.12, -12.4, 170, 0.34, 1, 0.55); SHAPES.at(-1).x0 = 1e9; // the street always runs the whole width
+slab(0, G - 0.12, -12.4, 170, 0.34, 1, 0.55);
 for (let i = 0; i < 54; i++) { const r = 0.35 + R() * 1.5, y = G - 1.4 - R() * 22; const x = (R() - 0.5) * 66; SHAPES.push({ m: trs(x, y, -10.5 - R() * 2, 0, 0, R() * 3, r, r * 0.62, 0.3), x0: x - r, y0: y - r, y1: y + r, z: -10, p: 'ball', c: K, k: 0.2 + R() * 0.1 }); }
 // the sun goes down behind the roof sign as you do
-// clear = 0..1: how far anything that would run behind the words (left of xp, 0..1 across the picture) has faded
+// clear = 0..1: how far anything that starts left of the tower (xp, 0..1 across the picture), where the words are, has faded
 export function skyline(E, eyeY, half, sun, xp, clear) {
   for (const q of SHAPES) { const reach = half * (1 + (-q.z) / 19) + 2; if (q.y0 > eyeY + reach || q.y1 < eyeY - reach) continue; let k = q.k; if (clear > 0 && project(E.vp, q.x0, eyeY, q.z, 1, 1)[0] < xp) { if (clear >= 1) continue; k = k > 1 ? 1 + (k - 1) * (1 - clear) : k * (1 - clear); } E.put(q.p, q.m, q.c, k); }
   if (sun) E.put('disc', trs(2.0, 0.2, -11, 0, 0, 0, 2.0), [0.985, 0.71, 0.17], -1);

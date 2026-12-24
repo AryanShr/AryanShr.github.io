@@ -12,9 +12,9 @@ const len3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 function along(p, u) { let L = 0; const l = []; for (let i = 0; i < p.length - 1; i++) L += l[i] = len3(p[i], p[i + 1]); let d = clamp(u) * L, i = 0; while (i < l.length - 1 && d > l[i]) d -= l[i++]; const k = d / l[i], a = p[i], b = p[i + 1]; return { at: [0, 1, 2].map((n) => mix(a[n], b[n], k)), flat: Math.abs(b[1] - a[1]) < 0.1, axis: Math.abs(b[0] - a[0]) > Math.abs(b[2] - a[2]) ? 'x' : 'z' }; }
 
 export const S = { // demo state, written by demos.js
-  desk: { at: -9, kind: null, ok: false }, forest: { model: null, born: -9, x: [0, 0, 0, 0], score: 0.4, flagAt: -9, solo: 1 },
+  desk: { at: -9, kind: null, ok: false }, forest: { model: null, born: -9, x: [0, 0, 0, 0], score: 0.4, flagAt: -9, solo: 1, bot: false, dash: -9 },
   pay: { caps: [], paidAt: -9, dupAt: -9, press: -9 }, count: { at: -9, col: 4 }, archive: { at: -9, picks: [], names: [], head: '', none: false },
-  night: { at: -9, ok: true }, punch: { at: -9, x: 0, y: 2.5, sec: 2 }, pins: [], slip: null, thud: -9, engine: { gone: -9, i: 7, back: -9 }, evidence: { on: -1, tips: [], lift: new Float32Array(10) }, vault: { open: 0 },
+  night: { at: -9, ok: true }, punch: { at: -9, x: 0, y: 2.5, sec: 2 }, pins: [], slip: null, thud: -9, engine: { gone: -9, i: 7, back: -9 }, evidence: { on: -1, k: 0, tips: [], lift: new Float32Array(10) }, vault: { open: 0 },
 };
 
 function cctv(E, c, x, y, z, s) { // follows the pointer, blinks when interested
@@ -23,9 +23,9 @@ function cctv(E, c, x, y, z, s) { // follows the pointer, blinks when interested
 const blob = (E, y, x, z, r, a = 0.4, ry = 0.012) => E.glow(trs(x, y + ry, z, -Math.PI / 2, 0, 0, r), [0, 0, 0], 1, 0, 0.1, 0, a);
 
 // a verdict, stamped onto the scene: comes down big, lands with a thud, leaves
-function word(E, c, part, x, y, z, a, life, col, tilt = -0.07) {
-  if (a <= 0 || a >= life) return; if (c.main) S.thud = Math.max(S.thud, c.t - a + 0.13); const u = clamp(a / 0.13), k = c.still ? 1 : (u < 1 ? mix(2.1, 0.93, u * u) : mix(0.93, 1, smooth(0.13, 0.26, a))) * (1 - smooth(life - 0.2, life, a) ** 2);
-  E.put(part, trs(x, y, z + (1 - u) * 0.8, 0, -0.14, tilt + (1 - u) * 0.12, k), col, 0.55);
+function word(E, c, part, x, y, z, a, life, col, tilt = -0.07, from = 1.8, size = 1) {
+  if (a <= 0 || a >= life) return; if (c.main) S.thud = Math.max(S.thud, c.t - a + 0.13); const u = clamp(a / 0.13), k = c.still ? 1 : (u < 1 ? mix(from, 0.93, u * u) : mix(0.93, 1, smooth(0.13, 0.26, a))) * (1 - smooth(life - 0.2, life, a) ** 2);
+  E.put(part, trs(x, y, z + (1 - u) * 0.8, 0, -0.14, tilt + (1 - u) * 0.12, k * size), col, 0.55);
 }
 const BAD = [1, 0.2, 0.12], GOOD = [0.35, 1, 0.45];
 
@@ -59,7 +59,7 @@ D.forest = (E, c) => {
     for (const n of L.t) {
       const k = clamp(g - n.depth); if (k <= 0) continue; const on = lit.startsWith(n.path), h = on ? 1 : 0, col = on ? (me ? [1, mix(0.56, 0.04, odd), 0.03] : [mix(0.085, 1, dim), mix(0.036, 0.56, dim), 0.03]) : [0.085, 0.036, 0.02]; let m = n.m; if (k < 1) { m = m.slice(); m[1] *= k; m[5] *= k; m[9] *= k; } E.put('twig', m, col, h * 1.25 * dim);
       if (on && g > 6.5 && dim > 0.3) { const run = (c.t * (0.75 + odd * 0.9) + i * 0.37) % 1 * (lit.length + 1) - n.depth; if (run > 0 && run < 1) { const at = [0, 1, 2].map((q) => mix(n.p[q], n.e[q], run)); E.put('ball', trs(at[0], at[1], at[2] + 0.06, 0, 0, 0, 0.1), [1, 0.93, 0.7], 2.4); E.glow(trs(at[0], at[1], at[2] + 0.16, 0, 0, 0, 0.7), col, 0, 0, 0, 0, 0.9); } }
-      if (n.leaf && k > 0.9) { const s = (0.13 + Math.min(n.size, 9) * 0.022) * TREES[i][2] * (on ? 1.35 + Math.sin(c.t * 6) * 0.12 : 1), v = 0.75 + n.k * 0.5; E.put('leaf', trs(n.e[0], n.e[1], n.e[2], 0, n.k * 6, 0, s * 1.15, s * 0.9, s), on ? col : [0.045 * v, 0.33 * v, 0.12 * v], h * 1.5 * dim); if (on) E.glow(trs(n.e[0], n.e[1], n.e[2] + 0.1, 0, 0, 0, me ? 1.1 + odd * 0.7 : 0.95), col, 0, 0, 0, 0, 0.85 * dim); if (on && me && c.main) S.pins.push({ at: [n.e[0], n.e[1] + 0.3, n.e[2]], text: 'You', bad: odd > 0.5 }); }
+      if (n.leaf && k > 0.9) { const s = (0.13 + Math.min(n.size, 9) * 0.022) * TREES[i][2] * (on ? 1.35 + Math.sin(c.t * 6) * 0.12 : 1), v = 0.75 + n.k * 0.5; E.put('leaf', trs(n.e[0], n.e[1], n.e[2], 0, n.k * 6, 0, s * 1.15, s * 0.9, s), on ? col : [0.045 * v, 0.33 * v, 0.12 * v], h * 1.5 * dim); if (on) E.glow(trs(n.e[0], n.e[1], n.e[2] + 0.1, 0, 0, 0, me ? 1.1 + odd * 0.7 : 0.95), col, 0, 0, 0, 0, 0.85 * dim); if (on && me && c.main) S.pins.push({ at: [n.e[0], n.e[1] + 0.3, n.e[2]], text: f.bot ? 'Bot' : 'You', me: true, bad: odd > 0.5 }); }
     }
   });
   word(E, c, 'flagged', -0.2, 4.1, -1.4, c.t - f.flagAt, 2.6, BAD); if (odd > 0) E.glow(trs(0, 2.6, -0.6, 0, 0, 0, 7), [0.5, 0.02, 0], 0, 0, 0, 0, 0.35 * odd);
@@ -74,7 +74,7 @@ D.payments = (E, c) => {
     E.put('capsule', trs(...p.at, p.flat && p.axis === 'z' ? Math.PI / 2 : 0, 0, p.flat && p.axis === 'x' ? Math.PI / 2 : 0), col, 0.25);
   }
   const [ix, , iz] = SPOTS.inbox, a = c.t - s.paidAt; E.put('needle', trs(ix, 1.62, iz + 0.56, 0, 0, Math.sin(c.t * 2) * 0.6 - 0.4, 2)); if (a > 0 && a < 1e6) { const k = bounceOut(a * 1.4); E.put('sack', trs(ix, mix(1.7, 1.02, k), iz + 0.86, 0, 0, 0, 0.86)); if (a < 1.6) E.glow(trs(ix, 1.2, iz + 1.2, 0, 0, 0, 1.4), [1, 0.75, 0.25], 0, 0, 0, 0, 0.9 * (1 - a / 1.6)); }
-  word(E, c, 'paid', ix + 0.15, 3.75, iz + 1.1, a, 3, GOOD, 0.06); word(E, c, 'dup', -0.72, 1.95, -0.4, c.t - s.dupAt, 1.7, BAD);
+  word(E, c, 'paid', ix + 0.15, 3.75, iz + 1.1, a, 3, GOOD, 0.06); word(E, c, 'dup', -0.95, 1.95, -0.4, c.t - s.dupAt, 1.7, BAD, -0.07, 1.25, 0.84);
   // ambient mail: the tube is never idle
   if (!s.caps.length) { const u = (c.t * 0.16) % 1.6; if (u < 1) { const p = along(SPOTS.tubeOut, u); E.put('capsule', trs(...p.at, 0, 0, p.flat ? Math.PI / 2 : 0), C.teal); } }
   cctv(E, c, 4.6, 4.4, -3.4);
@@ -111,9 +111,9 @@ D.night = (E, c) => {
   // WinSec at the gate
   const hit = a > 1.15 && a < 1.5 ? 1 - Math.abs((a - 1.3) / 0.2) : 0, live = a < 5; M = bot(E, c, gx + 0.35, gz - 1.05, 0, [0.35, 0.85, 0.62], [[-0.35, 0.1, 0.35], [0.12, 0.72 - clamp(hit) * 0.75, 0.86]], { y: 0.12, eye: live && a > 1.15 && !s.ok ? [1, 0.1, 0.05] : [1, 0.95, 0.4] }); E.put('stamp', mul(M, trs(0.12, 0.1 - clamp(hit) * 0.75, 0.88)));
   const card = (x, y, z, rz, col, gl = 0) => E.put('card', trs(x, y, z, -1.35, 0, rz, 0.92), col, gl);
-  if (live) { const x = a < 1 ? mix(gx - 1.4, gx + 0.38, smooth(0, 1, a)) : gx + 0.38; if (a < 1.5) card(x, 0.76, gz + 0.22, 0, C.white); else if (s.ok) card(mix(gx + 0.38, gx + 1.75, smooth(1.5, 2.6, a)), 0.76 - smooth(2.4, 2.9, a) * 0.8, gz + 0.22, 0, C.green, 0.25); else { const k = a - 1.5; card(gx + 0.38 - k * 1.6, Math.max(0.12, 0.76 + k * 3.2 - k * k * 6), gz + 0.22 + k * 0.7, k * 5 * (k < 0.75 ? 1 : 0.75 / k), C.red, 0.3); } if (a > 1.2 && a < 2.6) E.glow(trs(gx + 0.38, 1.1, gz + 0.8, 0, 0, 0, 1.5), s.ok ? [0.2, 1, 0.4] : [1, 0.1, 0.05], 0, 0, 0, 0, 0.8 * (1 - (a - 1.2) / 1.4)); }
+  if (live) { const fly = clamp(a / 0.38), x = a < 0.38 ? mix(STAND.night[0] + 0.95, gx - 1.2, fly) : mix(gx - 1.2, gx + 0.38, smooth(0.38, 1.05, a)); if (a < 1.5) card(x, mix(1.45, 0.76, fly) + Math.sin(fly * Math.PI) * 0.55, gz + 0.22, (1 - fly) * 5, C.white); else if (s.ok) card(mix(gx + 0.38, gx + 1.75, smooth(1.5, 2.6, a)), 0.76 - smooth(2.4, 2.9, a) * 0.8, gz + 0.22, 0, C.green, 0.25); else { const k = Math.min(a - 1.5, 0.72); card(gx + 0.38 - k * 1.7, Math.max(0.12, 0.76 + k * 3.2 - k * k * 6), gz + 0.22 + k * 0.25, k * 5, C.red, 0.3); } if (a > 1.2 && a < 2.6) E.glow(trs(gx + 0.38, 1.1, gz + 0.8, 0, 0, 0, 1.5), s.ok ? [0.2, 1, 0.4] : [1, 0.1, 0.05], 0, 0, 0, 0, 0.8 * (1 - (a - 1.2) / 1.4)); }
   { const down = live && !s.ok ? bounceOut((a - 1.2) * 2.6) * (1 - smooth(4.3, 4.9, a)) : 0, ang = mix(1.45, 0.02, clamp(down)), px = gx + 1.8, py = 1.28, pz = gz + 0.95; E.put('rod', rod([px, 0, pz], [px, 1.4, pz], 0.09), C.ink); for (let i = 0; i < 6; i++) { const r = 0.25 + i * 0.44; E.put('cube', trs(px - Math.cos(ang) * r, py + Math.sin(ang) * r, pz, 0, 0, -ang, 0.45, 0.17, 0.08), i % 2 ? C.cream : C.red, live && !s.ok ? 0.35 : 0); } }
-  if (live) word(E, c, s.ok ? 'clean' : 'blocked', gx - 0.1, 3.95, gz + 0.9, a - 1.2, 2.8, s.ok ? GOOD : BAD);
+  if (live) word(E, c, s.ok ? 'clean' : 'blocked', gx - 0.75, 3.95, gz + 0.9, a - 1.2, 2.8, s.ok ? GOOD : BAD);
   if (!live) { const k = (t * 0.22) % 1; card(mix(gx - 1.4, gx + 1.4, k), 0.76, gz + 0.22, 0, k > 0.62 ? shade(C.green, 1.2) : C.white); }
   cctv(E, c, 4.6, 4.6, -4.9);
 };
@@ -128,12 +128,16 @@ D.engine = (E, c) => {
   if (a < 1.6 && b < 0) E.glow(trs(tx, ty + 0.5, tz + 0.9, 0, 0, 0, 1.6), [1, 0.15, 0.04], 0, 0, 0, 0, 0.6 + Math.sin(c.t * 20) * 0.3); cctv(E, c, -4.4, 4.2, -2.4);
 };
 D.evidence = (E, c) => {
-  const s = S.evidence; SPOTS.exhibits.forEach(([part, x, y], i) => { const k = (s.lift[i] = mix(s.lift[i], s.on === i ? 1 : 0, 0.12)); E.put(part, trs(x, y + k * 0.12, -4.75 + k * 0.7, 0, Math.sin(c.t * 1.4) * 0.5 * k - 0.1, 0, 1.12 + k * 0.22), C.white, k * 0.22); if (k > 0.02) { E.glow(trs(x, y + 0.55, -4.95, 0, 0, 0, 1.25), [1, 0.85, 0.5], 0, 0, 0, 0, 0.55 * k); } });
+  const s = S.evidence, [hx, hz] = c.him; s.k = 0; SPOTS.exhibits.forEach(([part, x, y], i) => {
+    const lit = s.on === i, near = lit && c.main && (c.still || Math.abs(clamp(x, -3.6, 2.9) - hx) < 0.4), u = (s.lift[i] = c.still ? (near ? 1 : 0) : clamp(s.lift[i] + (near ? c.dt / 0.42 : -c.dt / 0.3))), k = smooth(0, 1, u);
+    E.put(part, trs(mix(x, hx, k), mix(y, 2.16, k) + Math.sin(u * Math.PI) * 0.35, mix(-4.75, hz + 0.1, k), 0, k * Math.sin(c.t * 1.6) * 0.55 - 0.1, 0, mix(1.12, 1.95, k)), C.white, (lit ? 0.12 : 0) + k * 0.14);
+    if (lit) E.glow(trs(x, y + 0.55, -4.95, 0, 0, 0, 1.25), [1, 0.85, 0.5], 0, 0, 0, 0, 0.5); if (k > 0.02) E.glow(trs(hx, 3.0, hz - 0.5, 0, 0, 0, 2.3), [1, 0.8, 0.4], 0, 0, 0, 0, 0.5 * k); if (near) { s.k = k; if (c.main && k > 0.05) S.slip = { at: [hx + (hx > 0.2 ? -3.2 : 3.2), 3.1, hz + 0.6], k: backOut(clamp(k * 1.1)), text: s.tips[i], side: true }; }
+  });
   E.glow(trs(-3.2, 2.2, -1.7, 0, 0, 0, 1.2, -1.5, 1), [1, 0.85, 0.55], 0, 1, 0.32, 1.2, 0.18); cctv(E, c, 4.6, 4.9, -2.2);
 };
 D.vault = (E, c) => {
-  const v = S.vault, [x, y, z] = SPOTS.door, o = (v.open = c.still ? 1 : smooth(0.24, 0.66, c.q)), turn = smooth(0, 0.3, c.q) * 7, M = trs(x - 2.3, y, z + 0.32, 0, -o * 2.05); if (o < 0.999 || true) { E.put('door', M); E.put('wheel', mul(M, trs(2.3, 0, 0.22, 0, 0, turn))); }
-  const r = c.still ? 1 : smooth(0.6, 0.93, c.q), ry = Math.PI * (1 - r) - 0.12, K = trs(x, 0.39, mix(-4.3, -3.62, r), 0, ry, 0, 1.06); E.put('chair', K);
+  const v = S.vault, [x, y, z] = SPOTS.door, o = (v.open = c.still ? 1 : smooth(0.18, 0.58, c.q)), turn = smooth(0, 0.24, c.q) * 7, M = trs(x - 2.3, y, z + 0.32, 0, -o * 2.05); if (o < 0.999 || true) { E.put('door', M); E.put('wheel', mul(M, trs(2.3, 0, 0.22, 0, 0, turn))); }
+  const r = c.still ? 1 : smooth(0.52, 0.86, c.q), ry = Math.PI * (1 - r) - 0.12, K = trs(x, 0.39, mix(-4.3, -3.62, r), 0, ry, 0, 1.06); E.put('chair', K);
   const wave = r > 0.98 ? Math.sin(c.t * 7) * 0.16 : 0, pose = { t: 0, h: [[-0.42, -0.2, 0.62], r > 0.9 ? [0.78, 0.62 + wave * 0.4, 0.36] : [0.42, -0.2, 0.62]], f: [[-0.26, -0.72, 0.86], [0.26, -0.72, 0.86]] }; person(E, { who: 'host', x: 0, y: 0, z: 0, yaw: 0, pose, t: c.t, look: c.look, hand: 'palm', sleeve: [0.013, 0.27, 0.42], legs: [0.02, 0.03, 0.06], s: 1, still: true, at: mul(K, trs(0, 1.32, 0.02)) });
   E.put('laptop', mul(K, trs(-0.1, 0.98, 0.62, 0, Math.PI, 0))); E.glow(trs(x, 2.6, -3.0, 0, 0, 0, 3.4), [1, 0.72, 0.25], 0, 0, 0, 0, 0.3 * o); cctv(E, c, -4.5, 5.0, -2.2);
 };
