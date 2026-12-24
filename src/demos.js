@@ -38,7 +38,7 @@ export function initDemos({ st, S, say: speak, rub, room, height, url, wake, act
     setInterval(() => { if (Math.abs(st.s - 6) < 0.5) { if (held < 0) light(st.paused ? 0 : Math.floor(Math.max(0, T() - tour) / 2.2) % rows.length); } else rows.forEach((r) => r.classList.remove('on')); }, 150); }
 
   // Storm Pass: one press, a line that keeps dropping, one payment
-  { const box = $('#d-pay'), P = S.pay, n = { sent: 0, paid: 0, dup: 0 }, later = (sec, fn) => setTimeout(fn, sec * 1000), show = () => { $('#p-sent').textContent = n.sent; $('#p-paid').textContent = n.paid; $('#p-dup').textContent = n.dup; }; let any = false, again = 0; const flash = (t, k) => { P.flashText = [t, k]; clearTimeout(box.f); box.f = setTimeout(() => { P.flashText = null; }, 1700); };
+  { const box = $('#d-pay'), P = S.pay, n = { sent: 0, paid: 0, dup: 0 }, later = (sec, fn) => setTimeout(fn, sec * 1000), show = () => { $('#p-sent').textContent = n.sent; $('#p-paid').textContent = n.paid; $('#p-dup').textContent = n.dup; Object.assign(P, n); }; let any = false, again = 0; const flash = (t, k) => { P.flashText = [t, k]; clearTimeout(box.f); box.f = setTimeout(() => { P.flashText = null; }, 1700); };
     const send = (dup, wait) => { if (P.caps.length < 40) P.caps.push({ t: T() + wait, dup }); later(wait, () => { n.sent++; show(); }); later(wait + 1.55, () => { if (dup) { n.dup++; flash('Seen it. Ignored', 'bad'); } else { n.paid++; flash('Paid ₹500', 'good'); } show(); }); };
     const run = (self) => { if (!self) mine('storm', box); any = true; again = 0; for (let k = 0; k < 5; k++) send(k > 0, k * 0.42); P.flash = T() + 0.35; wake(6); say(box, 'You pressed once. Lightning hits the line, so it is sent again, and again…'); act(box, 'caught', 1.6); after(box, 3700, () => { say(box, 'Five arrived with the same key. One was paid, four were ignored.'); act(box, 'cheer', 1.1); }); };
     const same = () => { if (!any) return run(); mine('storm', box); send(true, 0); wake(4); again++; after(box, 60, () => say(box, ['Same key as before. Already paid, so it is ignored.', 'Still the same key. Still one payment.', 'The robot counts beads. It remembers.', 'Your thumb must be tired.'][Math.min(3, again - 1)])); };
@@ -61,5 +61,5 @@ export function initDemos({ st, S, say: speak, rub, room, height, url, wake, act
 
   // the edge of the map
   { const box = $('#d-draw'); $('button', box).addEventListener('click', rub); plays.edge = { box, run: () => { speak('What should I learn next?', 12); wake(8); } }; }
-  return { spots, auto, enter(id) { if (id === 'camp') speak('Come on, it’s this way.', 60); else if (!['jungle', 'city', 'edge'].includes(id)) S.say = null; if (id === 'stars') load(url('assets/data/anime.txt')).catch(() => {}); } };
+  return { spots, auto, enter(id) { if (id === 'camp') speak('Come on, it’s this way.', 60); else S.say = null; if (id === 'stars') load(url('assets/data/anime.txt')).catch(() => {}); } };
 }

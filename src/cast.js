@@ -52,7 +52,7 @@ export function person(E, o) {
   if (!o.noEyes) for (const s of [-1, 1]) E.put('pupil', mul(M, trs(0.155 * s + clamp(L[0], -1, 1) * 0.05, (o.eyeY ?? 0.47) + clamp(L[1], -1, 1) * 0.045, 0.385, 0, 0.3 * s, 0, 0.055 * big, 0.075 * big * blink, 0.03)));
   return M;
 }
-export function aryan(E, o) { const M = person(E, o); E.put(o.pack ? 'pack' : 'satchel', M); return M; }
+export function aryan(E, o) { const M = person(E, o); E.put(o.pack ? 'pack' : 'satchel', M); if (o.flag) E.put('banner', M); return M; }
 
 // o: { x, y, z, yaw, s, t, n: how many chapters it has learned, step, k: walking 0..1, look, paint, shut: eye closed 0..1, arms }
 export function robot(E, o) {

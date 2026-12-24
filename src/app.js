@@ -16,26 +16,32 @@ const PAL = CHAPTERS.map((c) => hexRgb(c.bg)), idOf = (i) => CHAPTERS[i].id;
 const HOLD = [0.25, 0.5, 0.5, 0.45, 0.5, 0.45, 0.7, 0.4, 0.45, 0.45, 0.5, 0.5, 0.45, 0.5]; // screens of scroll spent in each chapter
 // how far into its panel he stops, and where the robot stands beside him
 const STAND = { camp: 7.5, beach: 8.9, machine: 8.4, hands: 8.4, stars: 8.6, swamp: 7.6, ridge: 8.4, river: 5.3, canyon: 4.3, storm: 7.8, jungle: 7.2, camp4: 6.7, city: 6.4, edge: 4.6 };
-const BOT = { camp: [-1.3, 0.55], beach: [-1.35, 0.5], machine: [0.95, 0.35], hands: [-0.95, 0.35], stars: [-1.0, 0.3], swamp: [-1.0, 0.35], ridge: [-0.95, 0.3], river: [-1.0, 0.35], canyon: [-0.95, 0.1], storm: [0.95, 0.4], jungle: [-0.95, 0.3], camp4: [0.95, 0.4], city: [-0.95, 0.3], edge: [-1.0, 0.2] };
+const BOT = { camp: [-1.55, 0.6], beach: [-1.6, 0.6], machine: [1.3, 0.4], hands: [-1.3, 0.4], stars: [-1.3, 0.4], swamp: [-1.3, 0.4], ridge: [-1.25, 0.4], river: [-1.3, 0.3], canyon: [-1.3, 0.1], storm: [1.3, 0.4], jungle: [-1.25, 0.4], camp4: [1.3, 0.4], city: [-1.3, 0.4], edge: [-1.35, 0.2] };
 const GAIN = [, 'a heartbeat', 'instructions', 'an eye', 'taste', 'a new coat', 'a scarf', 'a strong back', 'hands', 'a memory', 'a voice', 'friends', 'a sixth sense'];
 
 const st = { paused: calm.matches, clock: 0, wake: 0, s: 0, g: STAND.camp, i: 0, q: 0, react: null, hot: null }, ptr = { x: 0, y: 0, on: false, seen: -9 };
-const view = { span: 16, sx: 0.3, sy: 0, x: 0, z: 9.2, pitch: 0.7, yaw: -0.24 };
+// one camera per chapter: how steeply it looks down, how far it stands to the side, how close it comes
+const SHOT = { camp: [0.62, -0.24, 1], beach: [0.62, -0.26, 1], machine: [0.76, -0.32, 1], hands: [0.47, -0.12, 1.04], stars: [0.5, -0.26, 1.02], swamp: [0.7, -0.2, 1], ridge: [0.5, -0.32, 1.02], river: [0.9, -0.14, 1], canyon: [0.52, -0.36, 1.02], storm: [0.6, -0.18, 1], jungle: [0.8, -0.28, 1], camp4: [0.6, -0.14, 1.04], city: [0.46, -0.24, 1.04], edge: [0.66, -0.2, 1.12] };
+const view = { span: 16, sx: 0.3, sy: 0, x: 0, z: 9.2, pitch: 0.7, yaw: -0.24 }; let shots = [];
 let E = null, vw = 1, vh = 1, cw = 1, ch = 1, cx = 0, dpr = 1, quality = 1, stops = [], cam = null;
 
 // ---------- email, assembled here so scrapers do not get it for free ----------
 const mail = ['aryanshrivastav603', 'gmail.com'].join('@');
 for (const a of $$('[data-mail]')) a.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('I walked your map');
 
+secs.forEach((e, i) => { if (i) { const n = document.createElement('span'); n.className = 'numeral'; n.setAttribute('aria-hidden', 'true'); n.textContent = i; e.prepend(n); } });
+
 // ---------- layout: measure once, then scrolling is arithmetic ----------
 function measure() {
   vh = innerHeight; const desk = wide.matches; vw = root.clientWidth; cw = cv.clientWidth || vw; ch = cv.clientHeight || vh; cx = cv.getBoundingClientRect().left;
   dpr = Math.min(devicePixelRatio || 1, 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr)); const at_ = (x, w, y = 0) => project(E.vp, x, y, -w, cw, ch);
-  if (desk) { view.span = 16; view.sx = 0.3; // the sheet starts right of the words; its near corner may leave the picture, the landscape may not
-    const left = panels[1].getBoundingClientRect().right + 30 - cx, right = vw - 22 - cx; view.yaw = -0.24; view.pitch = 0.64; view.x = 0; view.z = 9.4; view.sy = 0;
-    for (let n = 0; n < 6; n++) { E.aim(camera(0, view)); const a = Math.min(at_(-W / 2, 9)[0], at_(-W / 2, 4)[0]), b = Math.max(at_(5.4, 5)[0], at_(5.4, 9)[0]), k = (b - a) / (right - left); view.span = clamp(view.span * k, 13.5, 30); E.aim(camera(0, view)); const c = (Math.min(at_(-W / 2, 9)[0], at_(-W / 2, 4)[0]) + Math.max(at_(5.4, 5)[0], at_(5.4, 9)[0])) / 2; view.sx = clamp(view.sx + (((left + right) / 2 - c) / cw) * 2, -0.2, 0.9); }
-    view.sx += 0.02; for (let n = 0; n < 4; n++) { E.aim(camera(0, view)); view.sy = clamp(view.sy + ((at_(-W / 2 + 1, 0.55)[1] - (ch - 16)) / ch) * 2, -0.6, 0.6); } view.span = Math.max(view.span, ch / 92) * 1.07;
-  } else { view.yaw = -0.16; view.pitch = 0.76; view.x = 0; view.sx = 0; view.sy = 0; view.span = 16; const pad = 6; for (let n = 0; n < 5; n++) { E.aim(camera(0, view)); const a = at_(-5.7, 6)[0], b = at_(5.7, 6)[0]; view.span = Math.max(13, view.span * ((b - a) / (cw - pad * 2))); E.aim(camera(0, view)); view.sx += ((cw / 2 - (at_(-5.7, 6)[0] + at_(5.7, 6)[0]) / 2) / cw) * 2; view.sy = clamp(view.sy + ((ch * 0.65 - at_(0, 7.4)[1]) / ch) * -2, -0.5, 0.5); } }
+  const left = panels[4].getBoundingClientRect().right + 30 - cx, right = vw - 22 - cx;
+  shots = CHAPTERS.map((c) => { const [pitch, yaw, near] = SHOT[c.id], v = { span: 16, sx: desk ? 0.3 : 0, sy: 0, x: 0, z: 9.4, pitch: desk ? pitch : mix(0.76, pitch, 0.5), yaw: desk ? yaw : yaw * 0.62 }, aim = () => E.aim(camera(0, v));
+    if (desk) { // the sheet starts right of the words; its near corner may leave the picture, the landscape may not
+      const ends = () => [Math.min(at_(-W / 2, 14.5)[0] + 22, at_(-W / 2, 10)[0], at_(-W / 2, 4)[0]), Math.max(at_(5.4, 5)[0], at_(5.4, 9)[0])]; for (let n = 0; n < 7; n++) { aim(); const [a, b] = ends(); v.span = clamp(v.span * ((b - a) / (right - left)), 13, 34); aim(); const [p, q] = ends(); v.sx = clamp(v.sx + (((left + right) / 2 - (p + q) / 2) / cw) * 2, -0.3, 1); }
+      v.span = (Math.max(v.span, ch / 92) * 1.06) / near; v.sx += 0.02; for (let n = 0; n < 5; n++) { aim(); v.sy = clamp(v.sy + ((at_(-W / 2 + 1, 0.55)[1] - (ch - 16)) / ch) * 2, -0.8, 0.8); }
+    } else for (let n = 0; n < 6; n++) { aim(); const a = at_(-5.7, 6)[0], b = at_(5.7, 6)[0]; v.span = Math.max(12, v.span * ((b - a) / (cw - 10))); aim(); v.sx += ((cw / 2 - (at_(-5.7, 6)[0] + at_(5.7, 6)[0]) / 2) / cw) * 2; v.sy = clamp(v.sy + ((ch * 0.66 - at_(0, 7.4)[1]) / ch) * -2, -0.6, 0.6); }
+    return v; }); Object.assign(view, shots[clamp(Math.round(st.s), 0, LAST)]);
   const Y = scrollY;
   if (desk) {
     const top = 74, low = 22, gap = Math.round(vh * 0.3); let y = 0; stops = panels.map((p, i) => { const h = p.offsetHeight, fits = h <= vh - top - low, t = fits ? i ? Math.max(top, (vh - h) / 2 + 14) : Math.max(top, (vh - h) / 2) : vh - low - h, up = i ? gap + Math.max(0, top - 20) : Math.max(t, top), down = i === LAST ? Math.max(60, vh * 0.28) : gap, hold = HOLD[i] * vh, H = Math.round(up + h + hold + down), sec = secs[i]; sec.style.height = H + 'px'; p.style.marginTop = Math.round(up) + 'px'; p.style.marginBottom = Math.round(down) + 'px'; p.style.setProperty('--t', Math.round(t) + 'px'); const o = { in: Math.max(0, y + up - Math.max(t, top)), out: y + H - down - h - t }; y += H; return o; });
@@ -64,7 +70,7 @@ const heightAt = (i, x, z) => { const l = E?.rooms[idOf(i)]?.h.lv; if (!l) retur
 
 // ---------- one frame ----------
 const played = new Set(), learned = new Map(); let beat = 1 / 60, fine = 0, tries = 0, since = 0, open = 9, last = 0, drawn = 0, slow = 0, lastY = 0, busy = 0, dirty = true, here = -1, look = [0, 0], tx = 0, ty = 0;
-let busyName = false; const me = { yaw: 0.2, step: 0, v: 0, go: 0, hop: 0, y: 0 }, bot = { x: 0, z: 0, yaw: 0.2, step: 0, k: 0, y: 0, born: -9 }, dot = { x: 0.3, z: -7, hx: 0, hz: -7 }, pen = { u: 0, at: 0, own: false, me: 0 };
+const where = $('#where'), heads = panels.map((p, i) => (i ? $('h2', p) : null)); let busyName = -1, nameOff = false; const me = { yaw: 0.2, step: 0, v: 0, go: 0, hop: 0, y: 0 }, bot = { x: 0, z: 0, yaw: 0.2, step: 0, k: 0, y: 0, born: -9 }, dot = { x: 0.3, z: -7, hx: 0, hz: -7 }, pen = { u: 0, at: 0, own: false, me: 0 };
 export const poke = () => { busy = performance.now() + 5000; dirty = true; };
 const turn = (a, b, k, dt) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return a + d * (1 - Math.exp(-k * dt)); };
 
@@ -79,9 +85,10 @@ function frame(now) {
   if (open < 1) open = st.paused ? 9 : open + (dt / 2.6) * (st.s > 0.03 ? 6 : 1); const op = open < 1 ? 1 - (1 - smooth(0, 1, open)) ** 1.6 : 1;
   if (!wide.matches || cw < vw) { const i = clamp(Math.floor(s), 0, LAST), f = smooth(0.35, 0.65, s - i), a = PAL[i], b = PAL[Math.min(LAST, i + 1)]; cv.style.backgroundColor = `rgb(${a.map((v, k) => Math.round(mix(v, b[k], f) * 255)).join(' ')})`; }
 
-  { const r = panels[near].getBoundingClientRect(), under = wide.matches && r.top < 66 && r.bottom > 0 || P.f > 0.02 && P.f < 0.98; if (busyName !== under) { busyName = under; root.classList.toggle('going', under); } }
+  { const h = heads[near], r = h?.getBoundingClientRect(), gone = !!r && rest && r.bottom < (wide.matches ? 64 : cw < vw ? 60 : ch + 6); { const under = wide.matches && [near - 1, near, near + 1].some((k) => { const q = panels[k]?.getBoundingClientRect(); return q && q.top < 64 && q.bottom > 8; }); if (nameOff !== under) { nameOff = under; root.classList.toggle('under', under); } } if (busyName !== (gone ? near : -1)) { busyName = gone ? near : -1; root.classList.toggle('where', gone); if (gone) { where.textContent = h.textContent; where.style.setProperty('--w', CHAPTERS[near].ink); where.style.setProperty('--i', CHAPTERS[near].bg); } } }
 
   // the camera sways a little and follows the pointer a little
+  { const i = clamp(Math.floor(s), 0, LAST), a = shots[i], b = shots[Math.min(LAST, i + 1)], f = smooth(0.1, 0.9, s - i); for (const k in a) view[k] = mix(a[k], b[k], f); }
   const seen = now / 1000 - ptr.seen, V = { ...view }; tx = damp(tx, ptr.x, 14, dt); ty = damp(ty, ptr.y, 14, dt); if (!st.paused) { V.yaw += Math.sin(T0 * 0.21) * 0.012; V.pitch += Math.sin(T0 * 0.29) * 0.006; if (ptr.on) { V.yaw += (tx / vw - 0.5) * -0.05; V.pitch += (ty / vh - 0.5) * 0.03; } }
   const cs = s + (rest || P.f ? 0 : 0) + (P.f ? 0 : (st.q - 0.5) * 0.02); cam = camera(cs, V); E.aim(cam);
   const wd = world(s, N, -(st.g + 0.2), op), R = wd.roll, rl = roll(s, N, op), up = (z) => riseAt(R, z); E.begin();
@@ -95,28 +102,28 @@ function frame(now) {
   // Aryan: follows the walk, turns round when he stops
   const dg = st.g - was, speed = Math.abs(dg) / dt; me.v = damp(me.v, speed, 10, dt); let p, head; const edge = near === LAST && rest && S.line.length > 1;
   if (edge) { const n = S.line.length - 1, goal = Math.max(0, n - 4); pen.me = Math.min(goal, pen.me + dt * 7.5); const i = Math.floor(pen.me), f = pen.me - i, a = S.line[i], b = S.line[Math.min(n, i + 1)]; p = [mix(a[0], b[0], f), 0, mix(a[1], b[1], f) + at(LAST)]; head = Math.atan2(b[0] - a[0], b[1] - a[1]); me.v = pen.me < goal - 0.05 ? 3 : 0; me.step += me.v * dt * 3.2; } else { pen.me = 0; p = walk(st.g); const a = walk(st.g + 0.25), b = walk(st.g - 0.25); head = Math.atan2(a[0] - b[0], a[2] - b[2]) + (dg < 0 ? Math.PI : 0); me.step += Math.min(speed, 9) * dt * 3.0; }
-  me.go = damp(me.go, me.v > 0.35 ? 1 : 0, 9, dt); const px = p[0], pz = p[2], fig = 0.74, dip = up(pz) * (open < 1 ? backOut(clamp((open - 0.62) / 0.3)) : 1), scr = project(E.vp, px, p[1] + 1, pz, cw, ch);
+  me.go = damp(me.go, me.v > 0.35 ? 1 : 0, 9, dt); const px = p[0], pz = p[2], fig = 0.98, dip = up(pz) * (open < 1 ? backOut(clamp((open - 0.62) / 0.3)) : 1), scr = project(E.vp, px, p[1] + 1, pz, cw, ch);
   const aim = ptr.on && seen < 20 ? [clamp((tx - cx - scr[0]) / (vw * 0.2), -1, 1), clamp((scr[1] - ty) / (ch * 0.3), -1, 1)] : [-0.5, 0.1]; look = [damp(look[0], aim[0], 7, dt), damp(look[1], aim[1], 7, dt)];
   me.yaw = turn(me.yaw, me.go > 0.5 ? head : V.yaw + 0.1 + look[0] * 0.55, me.go > 0.5 ? 12 : 6, dt); me.y = Math.abs(p[1] - me.y) > 3 ? p[1] : damp(me.y, p[1], 22, dt);
   const R0 = st.react && T0 < st.react.until ? st.react : null, rk = R0 ? smooth(0, 0.16, T0 - R0.at) * (1 - smooth(-0.3, 0, T0 - R0.until)) : 0; let pose = stride(blend('stand', 'stand', 0), me.step, me.go), hop = me.go * Math.abs(Math.sin(me.step)) * 0.07;
   if (near === 1 && rest && !st.paused) { let j = 0; for (let i = 0; i < 3; i++) { const b = ((T0 + i * 1.03) % 3.1) / 1.15; if (T0 - (S.down[i] ?? -99) > 9 && b > 0.5 && b < 1) j = Math.max(j, Math.sin((b - 0.5) * 2 * Math.PI)); } hop += j * 0.75; pose = blend(pose, 'cheer', j * 0.8); }
-  if (rk) pose = blend(pose, R0.pose, rk); me.hop = hop;
-  if (dip > 0.03) { shade(px, me.y * up(pz), pz, 0.5, 0.5 * (1 - Math.min(0.6, hop))); aryan(E, { x: px, y: me.y * up(pz) + 0.81 * dip + hop, z: pz, yaw: me.yaw, pose, t: st.paused && !awake ? 1 : T0, look, s: fig * Math.max(0.05, dip), pack: near >= 7 || near === 0 && s < 0.45, still: st.paused && !awake }); }
+  if (rk) pose = blend(pose, R0.pose, rk); me.hop = hop; const lead = near >= 10 || near === 0 && s < 0.3;
+  if (dip > 0.03) { shade(px, me.y * up(pz), pz, 0.66, 0.5 * (1 - Math.min(0.6, hop))); aryan(E, { x: px, y: me.y * up(pz) + 1.085 * fig * dip + hop, z: pz, yaw: me.yaw, pose, t: st.paused && !awake ? 1 : T0, look, s: fig * Math.max(0.05, dip), pack: near >= 7 || near === 0 && s < 0.45, flag: lead, still: st.paused && !awake }); }
 
   // the robot: finished at base camp, taken apart on the way back to 2022, rebuilt one lesson at a time
   const f0 = s < 1 ? s : 1, passed = s > near + 0.12, got = learned.has(near) || passed; if (near > 0 && rest && !learned.has(near) && (stay > 1.5 || st.paused)) { learned.set(near, T0); bot.born = T0; if (!st.paused) poke(); }
   const n = near === 0 ? Math.round(mix(12, 0, smooth(0.08, 0.5, f0))) : got ? Math.min(12, near) : near - 1, lies = near <= 1 && n < 1 && s > 0.3, off = BOT[id];
-  { let bx, bz; if (edge) { const i = Math.max(0, pen.me - 4.2), k = Math.floor(i), a = S.line[k], b = S.line[Math.min(S.line.length - 1, k + 1)]; bx = mix(a[0], b[0], i - k); bz = mix(a[1], b[1], i - k) + at(LAST); if (pen.me < 1) { bx = px + off[0]; bz = pz + off[1]; } } else if (lies) { bx = walk(L + STAND.beach)[0] + off[0]; bz = -(L + STAND.beach) + off[1]; } else { const b = walk(st.g - 1.25), k = me.go; bx = mix(px + off[0], b[0] - 0.15, k); bz = mix(pz + off[1], b[2], k); }
+  { let bx, bz; if (edge) { const i = Math.max(0, pen.me - 5.8), k = Math.floor(i), a = S.line[k], b = S.line[Math.min(S.line.length - 1, k + 1)]; bx = mix(a[0], b[0], i - k); bz = mix(a[1], b[1], i - k) + at(LAST); if (pen.me < 1) { bx = px + off[0]; bz = pz + off[1]; } } else if (lies) { bx = walk(L + STAND.beach)[0] + off[0]; bz = -(L + STAND.beach) + off[1]; } else { const b = walk(st.g - 1.75), k = me.go; bx = mix(px + off[0], b[0] - 0.15, k); bz = mix(pz + off[1], b[2], k); }
     const far = Math.hypot(bx - bot.x, bz - bot.z) > 7; const ox = bot.x, oz = bot.z; bot.x = far || st.paused ? bx : damp(bot.x, bx, 9, dt); bot.z = far || st.paused ? bz : damp(bot.z, bz, 9, dt); const v = far ? 0 : Math.hypot(bot.x - ox, bot.z - oz) / dt; bot.k = damp(bot.k, v > 0.4 ? 1 : 0, 9, dt); bot.step += Math.min(v, 9) * dt * 4.2;
     const bi = clamp(Math.floor(-bot.z / L), 0, LAST), hy = Math.max(heightAt(bi, bot.x, bot.z - at(bi)), Math.abs(bot.z - pz) < 1.6 && (id === 'canyon') ? p[1] : 0); bot.y = Math.abs(hy - bot.y) > 3 ? hy : damp(bot.y, hy, 16, dt); bot.yaw = turn(bot.yaw, bot.k > 0.5 ? Math.atan2(bot.x - ox, bot.z - oz) : V.yaw - 0.15 + (n >= 3 ? look[0] * 0.35 : 0), 8, dt);
     const pop = T0 - bot.born, jump = pop < 0.7 ? Math.sin(clamp(pop / 0.7) * Math.PI) * 0.55 : 0, u = up(bot.z) * (open < 1 ? backOut(clamp((open - 0.74) / 0.24)) : 1), day = CHAPTERS[near].id, paint = near >= 5 && n >= 5 ? hexLin(PAINT[day]) : VERMILION; bot.paint = (bot.paint ?? paint).map((c, i) => (st.paused ? paint[i] : damp(c, paint[i], 5, dt)));
-    if (u > 0.03) { shade(bot.x, bot.y * up(bot.z), bot.z, 0.46, 0.5); robot(E, { x: bot.x, y: bot.y * up(bot.z) + jump, z: bot.z, yaw: bot.yaw, s: 0.9 * u * (pop < 0.5 ? 1 + 0.18 * Math.sin((pop / 0.5) * Math.PI) : 1), t: T0, n, k: bot.k, step: bot.step, look: n >= 3 ? dotLook(dt) : [0.1, 0], paint: bot.paint, talk: T0 - S.sayAt < 2.4 ? 1 : 0, arms: rk && n >= 8 ? [[-0.5, 0.45, 0.3], [0.5, 0.45, 0.3]] : near === 0 && rest ? [[-0.56, -0.24, 0.14], [0.62, 0.42 + Math.sin(T0 * 6) * 0.08, 0.2]] : undefined }); }
+    if (u > 0.03) { shade(bot.x, bot.y * up(bot.z), bot.z, 0.6, 0.5); robot(E, { x: bot.x, y: bot.y * up(bot.z) + jump, z: bot.z, yaw: bot.yaw, s: 1.18 * u * (pop < 0.5 ? 1 + 0.18 * Math.sin((pop / 0.5) * Math.PI) : 1), t: T0, n, k: bot.k, step: bot.step, look: n >= 3 ? dotLook(dt) : [0.1, 0], paint: bot.paint, talk: T0 - S.sayAt < 2.4 ? 1 : 0, arms: rk && n >= 8 ? [[-0.5, 0.45, 0.3], [0.5, 0.45, 0.3]] : near === 0 && rest ? [[-0.56, -0.24, 0.14], [0.62, 0.42 + Math.sin(T0 * 6) * 0.08, 0.2]] : undefined }); }
     if (pop > 0 && pop < 0.9) E.glow(trs(bot.x, bot.y * up(bot.z) + 0.05, bot.z, -Math.PI / 2, 0, 0, 0.4 + pop * 1.8, 0.4 + pop * 1.8, 1), [1, 0.78, 0.25], 0, 2, 0.72, 0.2, 0.9 * (1 - pop / 0.9)); }
   E.flush(id);
 
   // life in the panels around him
   S.tags.length = 0; for (let i = Math.max(0, near - 1); i <= Math.min(LAST, near + 1); i++) { const c = idOf(i); if (!E.rooms[c] || !LIFE[c] || at(i) < rl.z || Math.abs(i - s) > 0.9) continue; const K = painter(E, R); K.set(i); LIFE[c](K, { E, t: T0, main: i === near && rest && open > 1, stay, him: [px, me.y, pz - at(i)], hop, spots: E.rooms[c].h.spots, y: (x, z) => heightAt(i, x, z), walk: (w) => { const q = walk(i * L + w); return [q[0], q[1], -w]; }, dot: c === 'hands' && i === near ? pointer(i, dt) : null }, E); E.flush(c); }
-  if (near === LAST && rest) sketch(dt, stay); if (near > 0 && T0 - bot.born < 3.4 && learned.get(near) === bot.born && GAIN[near]) S.tags.push({ p: [bot.x, bot.y * up(bot.z) + 1.75, bot.z], text: '+ ' + GAIN[near], kind: 'good' }); if (s > 0.2 && s < 0.62) S.tags.push({ p: [px, me.y + 2.1, pz], text: 'Back to 2022' });
+  if (near === LAST && rest) sketch(dt, stay); if (near > 0 && T0 - bot.born < 3.4 && learned.get(near) === bot.born && GAIN[near]) S.tags.push({ p: [bot.x, bot.y * up(bot.z) + 2.25, bot.z], text: '+ ' + GAIN[near], kind: 'good' }); if (s > 0.2 && s < 0.62) S.tags.push({ p: [px, me.y + 2.75, pz], text: 'Back to 2022' });
   E.flushFx(); hover(now); labels(near, up, T0);
   // drop resolution if the machine cannot keep up with its own display, and try again later
   if (now < busy && dt < 0.05) { slow = slow * 0.96 + (dt > Math.max(beat, 1 / 60) * 1.4 ? 0.04 : 0); fine = slow < 0.08 ? fine + dt : 0; if (slow > 0.6 && quality > 0.5) sharpen(quality * 0.8); else if (fine > 8 && quality < 1 && tries < 2) { tries++; sharpen(Math.min(1, quality * 1.25)); } }
@@ -130,20 +137,20 @@ function pointer(i, dt) { const g = ptr.on && !ptr.blocked && performance.now() 
 const START = [0.6, -4.9]; export const rub = () => { S.line = [[...START, st.clock]]; pen.me = 0; pen.u = 0; pen.own = true; poke(); };
 function sketch(dt, stay) {
   if (!S.line.length) { S.line = [[...START, st.clock]]; pen.u = 0; pen.own = false; } const e = S.line[S.line.length - 1]; let to = null; const live = ptr.on && !ptr.blocked && performance.now() / 1000 - ptr.seen < 0.5 ? ground(cam, ptr.x - cx, ptr.y, cw, ch, 0) : null;
-  if (live && Math.abs(live[0]) < 6 && live[1] - at(LAST) < -2.2 && live[1] - at(LAST) > -16) { to = [live[0], live[1] - at(LAST)]; pen.own = true; } else if (!pen.own && stay > 0.8 && pen.u < 1) { pen.u = Math.min(1, pen.u + dt / 6); to = [0.6 + 4.2 * Math.sin(pen.u * 5.6) * (1 - pen.u * 0.3), -4.9 - pen.u * 6.6]; }
+  if (live && Math.abs(live[0]) < 6 && live[1] - at(LAST) < -2.2 && live[1] - at(LAST) > -16) { to = [live[0], live[1] - at(LAST)]; pen.own = true; } else if (!pen.own && stay > 0.8 && pen.u < 1) { pen.u = Math.min(1, pen.u + dt / 6); to = [0.6 - 4.7 * Math.sin(pen.u * 4.3) + pen.u * 1.6, -4.9 - pen.u * 4.4 - Math.sin(pen.u * 9) * 0.5]; }
   if (st.paused) return; if (to) { let n = 0, [x, z] = e; while (n++ < 3) { const d = Math.hypot(to[0] - x, to[1] - z); if (d < 0.26) break; x += ((to[0] - x) / d) * 0.24; z += ((to[1] - z) / d) * 0.24; S.line.push([x, z, st.clock]); } while (S.line.length > 330) { S.line.shift(); pen.me = Math.max(0, pen.me - 1); } poke(); }
 }
 
 function sharpen(q) { quality = q; slow = fine = 0; dpr = Math.min(devicePixelRatio || 1, 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr)); }
-let tidy = () => {}; function arrive(i) { here = i; tidy(); st.react = null; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); $('meta[name=theme-color]').content = CHAPTERS[i].bg; cv.style.touchAction = i === LAST ? 'none' : ''; demos.enter(idOf(i)); poke(); }
+let tidy = () => {}; function arrive(i) { here = i; tidy(); st.react = null; links.forEach((a, k) => { a.classList.toggle('got', k < i); k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); $('meta[name=theme-color]').content = CHAPTERS[i].bg; cv.style.touchAction = i === LAST ? 'none' : ''; demos.enter(idOf(i)); poke(); }
 
 // ---------- words pinned to things on the map ----------
 const tags = $('#tags'), bubble = $('#bubble'), pool = [];
 function labels(near, up, T0) {
-  const px = ch / view.span, kept = [], pins = px > 34 ? S.tags : S.tags.filter((p) => p.kind || !kept.push(p) || kept.length < 3); // small screens: the label that matters and two more
-  pins.forEach((p, i) => { const el = (pool[i] ??= tags.appendChild(document.createElement('span'))), q = project(E.vp, ...p.p, cw, ch), w = el.offsetWidth / 2 + 6, x = clamp(q[0] + cx, cx + w, cx + cw - w); if (el.textContent !== p.text) el.textContent = p.text; if (el.className !== p.kind) el.className = p.kind ?? ''; el.hidden = q[1] < 0 || q[1] > ch; el.style.transform = `translate(${x.toFixed(1)}px, ${q[1].toFixed(1)}px) translate(-50%, -100%)`; });
+  const px = ch / view.span, kept = [], pins = px > 34 ? S.tags : S.tags.filter((p) => (p.kind && p.kind !== 'more') || (kept.push(p), kept.length < 2)); // small screens: the label that matters and two more
+  pins.forEach((p, i) => { const el = (pool[i] ??= tags.appendChild(document.createElement('span'))), q = project(E.vp, ...p.p, cw, ch), w = el.offsetWidth / 2 + 6, x = clamp(q[0] + cx, cx + w, cx + cw - w); if (el.textContent !== p.text) el.textContent = p.text; if (el.className !== p.kind) el.className = p.kind ?? ''; el.hidden = q[1] < (px > 34 ? 24 : 92) || q[1] > ch; el.style.transform = `translate(${x.toFixed(1)}px, ${q[1].toFixed(1)}px) translate(-50%, -100%)`; });
   for (let i = pins.length; i < pool.length; i++) pool[i].hidden = true;
-  const a = T0 - S.sayAt, on = S.say && a > 0 && a < (S.sayFor ?? 6) && open > 1; if (bubble.hidden === !!on) bubble.hidden = !on; if (on) { if (bubble.textContent !== S.say) bubble.textContent = S.say; const q = project(E.vp, bot.x, bot.y * up(bot.z) + 1.55, bot.z, cw, ch), k = st.paused ? 1 : backOut(clamp(a / 0.3)), w = bubble.offsetWidth; const left = BOT[idOf(near)][0] < 0; bubble.classList.toggle('left', left); bubble.style.transform = `translate(${clamp(left ? q[0] + cx - w + 34 : q[0] + cx - 32, cx + 8, cx + cw - w - 8).toFixed(1)}px, ${Math.max(q[1] - 10, bubble.offsetHeight + 62).toFixed(1)}px) translateY(-100%) scale(${k.toFixed(3)})`; bubble.style.transformOrigin = left ? 'calc(100% - 28px) 100%' : '28px 100%'; }
+  const a = T0 - S.sayAt, on = S.say && a > 0 && a < (S.sayFor ?? 6) && open > 1; if (bubble.hidden === !!on) bubble.hidden = !on; if (on) { if (bubble.textContent !== S.say) bubble.textContent = S.say; const q = project(E.vp, bot.x, bot.y * up(bot.z) + 2.1, bot.z, cw, ch), k = st.paused ? 1 : backOut(clamp(a / 0.3)), w = bubble.offsetWidth; const left = BOT[idOf(near)][0] < 0; bubble.classList.toggle('left', left); bubble.style.transform = `translate(${clamp(left ? q[0] + cx - w + 34 : q[0] + cx - 32, cx + 8, cx + cw - w - 8).toFixed(1)}px, ${Math.max(q[1] - 10, bubble.offsetHeight + 62).toFixed(1)}px) translateY(-100%) scale(${k.toFixed(3)})`; bubble.style.transformOrigin = left ? 'calc(100% - 28px) 100%' : '28px 100%'; }
 }
 
 // ---------- things you can press on the map itself ----------
