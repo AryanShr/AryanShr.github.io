@@ -9,5 +9,6 @@ export function camera(s, v) {
 }
 // how much paper is still rolled up, and where the roll touches the table. open: 0..1, the opening shot
 export const roll = (s, n, open = 1) => { const z = -(s * L + L + 5.4), end = -(n * L) + 2.5, zz = Math.max(z, end), left = clamp((zz + n * L) / (n * L)); return { z: open < 1 ? mix(1.2, zz, open) : zz, r: 0.3 + 0.55 * Math.sqrt(left) }; };
-export const world = (s, n, walked, open = 1, near = 1.3) => ({ roll: [roll(s, n, open).z, 0.7, 5.6, -(s * L) + near], front: open < 1 ? mix(2, -(s * L + L - 0.6), clamp(open * 1.25 - 0.25)) : -(s * L + L - 0.6), walked, ink: [0.13, 0.17, 0.29] });
+// the near side folds flat, and sooner between two chapters, so nothing stands in front of the walkers
+export const world = (s, n, walked, open = 1) => ({ roll: [roll(s, n, open).z, 0.7, 5.6, Math.max(walked + 3.4, -(s * L) + 0.6 - 6.5 * Math.sin((s - Math.floor(s)) * Math.PI))], front: open < 1 ? mix(2, -(s * L + L - 0.6), clamp(open * 1.25 - 0.25)) : -(s * L + L - 0.6), walked, ink: [0.13, 0.17, 0.29] });
 export { W, L };

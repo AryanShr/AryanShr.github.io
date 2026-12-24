@@ -17,6 +17,7 @@ const HOLD = [0.25, 0.5, 0.5, 0.45, 0.5, 0.45, 0.7, 0.4, 0.45, 0.45, 0.5, 0.5, 0
 // how far into its panel he stops, and where the robot stands beside him
 const STAND = { camp: 7.5, beach: 8.9, machine: 8.4, hands: 8.4, stars: 8.6, swamp: 7.6, ridge: 8.4, river: 5.3, canyon: 4.3, storm: 7.8, jungle: 7.2, camp4: 4.9, city: 6.4, edge: 4.6 };
 const BOT = { camp: [-1.55, 0.6], beach: [-1.6, 0.6], machine: [1.3, 0.4], hands: [-1.3, 0.4], stars: [-1.3, 0.4], swamp: [-1.3, 0.4], ridge: [-1.25, 0.4], river: [-1.3, 0.3], canyon: [-1.3, 0.1], storm: [1.3, 0.4], jungle: [-1.25, 0.4], camp4: [-1.3, 0.2], city: [-1.3, 0.4], edge: [-1.35, 0.2] };
+const ALSO = { 7: 'First job: a real backpack', 10: 'Leading the way: he carries the flag' };
 const GAIN = [, 'a heartbeat', 'instructions', 'an eye', 'taste', 'a new coat', 'a scarf', 'a strong back', 'hands', 'a memory', 'a voice', 'friends', 'a sixth sense'];
 
 const st = { paused: calm.matches, clock: 0, wake: 0, s: 0, g: STAND.camp, i: 0, q: 0, react: null, hot: null }, ptr = { x: 0, y: 0, on: false, seen: -9 };
@@ -35,7 +36,7 @@ secs.forEach((e, i) => { if (i) { const n = document.createElement('span'); n.cl
 // ---------- layout: measure once, then scrolling is arithmetic ----------
 function measure() {
   vh = innerHeight; const desk = wide.matches; vw = root.clientWidth; cw = cv.clientWidth || vw; ch = cv.clientHeight || vh; cx = cv.getBoundingClientRect().left;
-  dpr = Math.min(devicePixelRatio || 1, 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr)); const at_ = (x, w, y = 0) => project(E.vp, x, y, -w, cw, ch);
+  dpr = Math.min(devicePixelRatio || 1, 2); E.size(Math.round(cw * dpr), Math.round(ch * dpr)); const at_ = (x, w, y = 0) => project(E.vp, x, y, -w, cw, ch);
   const left = panels[4].getBoundingClientRect().right + 30 - cx, right = vw - 22 - cx;
   shots = CHAPTERS.map((c) => { const [pitch, yaw, near] = SHOT[c.id], v = { span: 16, sx: desk ? 0.3 : 0, sy: 0, x: 0, z: 9.4, pitch: desk ? pitch : mix(0.76, pitch, 0.5), yaw: desk ? yaw : yaw * 0.62 }, aim = () => E.aim(camera(0, v));
     if (desk) { // the sheet starts right of the words; its near corner may leave the picture, the landscape may not
@@ -71,7 +72,7 @@ const heightAt = (i, x, z) => { const l = E?.rooms[idOf(i)]?.h.lv; if (!l) retur
 
 // ---------- one frame ----------
 const played = new Set(), learned = new Map(); let beat = 1 / 60, fine = 0, tries = 0, since = 0, open = 9, last = 0, drawn = 0, slow = 0, lastY = 0, busy = 0, dirty = true, here = -1, look = [0, 0], tx = 0, ty = 0;
-const where = $('#where'), heads = panels.map((p, i) => (i ? $('h2', p) : null)); let busyName = -1, nameOff = false; const me = { yaw: 0.2, step: 0, v: 0, go: 0, hop: 0, y: 0, sx: 0, side: true }, bot = { x: 0, z: 0, yaw: 0.2, step: 0, k: 0, y: 0, born: -9 }, dot = { x: 0.3, z: -7, hx: 0, hz: -7 }, pen = { u: 0, at: 0, own: false, me: 0 };
+const where = $('#where'), heads = panels.map((p, i) => (i ? $('h2', p) : null)); const films_ = panels.map((p) => $('.film', p)); let busyName = -1, nameOff = false, bandOf = -1; const me = { yaw: 0.2, step: 0, v: 0, go: 0, hop: 0, y: 0, sx: 0, side: true }, bot = { x: 0, z: 0, yaw: 0.2, step: 0, k: 0, y: 0, born: -9 }, dot = { x: 0.3, z: -7, hx: 0, hz: -7 }, pen = { u: 0, at: 0, own: false, me: 0 };
 export const poke = () => { busy = performance.now() + 5000; dirty = true; };
 const turn = (a, b, k, dt) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return a + d * (1 - Math.exp(-k * dt)); };
 
@@ -86,7 +87,7 @@ function frame(now) {
   if (open < 1) open = st.paused ? 9 : open + (dt / 2.6) * (st.s > 0.03 ? 6 : 1); const op = open < 1 ? 1 - (1 - smooth(0, 1, open)) ** 1.6 : 1;
   if (!wide.matches || cw < vw) { const i = clamp(Math.floor(s), 0, LAST), f = smooth(0.35, 0.65, s - i), a = PAL[i], b = PAL[Math.min(LAST, i + 1)]; cv.style.backgroundColor = `rgb(${a.map((v, k) => Math.round(mix(v, b[k], f) * 255)).join(' ')})`; }
 
-  { const h = heads[near], r = h?.getBoundingClientRect(), gone = !!r && rest && r.bottom < (wide.matches ? 64 : cw < vw ? 60 : ch + 6); { const under = wide.matches && [near - 1, near, near + 1].some((k) => { const q = panels[k]?.getBoundingClientRect(); return q && q.top < 64 && q.bottom > 8; }); if (nameOff !== under) { nameOff = under; root.classList.toggle('under', under); } } if (busyName !== (gone ? near : -1)) { busyName = gone ? near : -1; root.classList.toggle('where', gone); if (gone) { where.textContent = h.textContent; where.style.setProperty('--w', CHAPTERS[near].ink); where.style.setProperty('--i', CHAPTERS[near].bg); } } }
+  { const h = heads[near], r = h?.getBoundingClientRect(), gone = !!r && rest && r.bottom < (wide.matches ? 64 : cw < vw ? 60 : ch + 6); { const top = wide.matches ? [near - 1, near, near + 1].find((k) => { const q = panels[k]?.getBoundingClientRect(); return q && q.top < 64 && q.bottom > 8; }) : undefined, under = top !== undefined; if (nameOff !== under) { nameOff = under; root.classList.toggle('under', under); } if (under && bandOf !== top) { bandOf = top; root.classList.toggle('film-on', !!films_[top]); root.style.setProperty('--band', CHAPTERS[top].bg); } } if (busyName !== (gone ? near : -1)) { busyName = gone ? near : -1; root.classList.toggle('where', gone); if (gone) { where.textContent = h.textContent; where.style.setProperty('--w', CHAPTERS[near].ink); where.style.setProperty('--i', CHAPTERS[near].bg); } } }
 
   // the camera sways a little and follows the pointer a little
   { const i = clamp(Math.floor(s), 0, LAST), a = shots[i], b = shots[Math.min(LAST, i + 1)], f = smooth(0.1, 0.9, s - i); for (const k in a) view[k] = mix(a[k], b[k], f); }
@@ -103,7 +104,7 @@ function frame(now) {
   // Aryan: follows the walk, turns round when he stops
   const dg = st.g - was, speed = Math.abs(dg) / dt; me.v = damp(me.v, speed, 10, dt); let p, head; const edge = near === LAST && rest && S.line.length > 1;
   if (edge) { const n = S.line.length - 1, goal = Math.max(0, n - 4); pen.me = st.paused ? goal : Math.min(goal, pen.me + dt * 7.5); const i = Math.floor(pen.me), f = pen.me - i, a = S.line[i], b = S.line[Math.min(n, i + 1)]; p = [mix(a[0], b[0], f), 0, mix(a[1], b[1], f) + at(LAST)]; head = Math.atan2(b[0] - a[0], b[1] - a[1]); me.v = pen.me < goal - 0.05 ? 3 : 0; me.step += me.v * dt * 3.2; } else { pen.me = 0; p = walk(st.g); const a = walk(st.g + 0.25), b = walk(st.g - 0.25); head = Math.atan2(a[0] - b[0], a[2] - b[2]) + (dg < 0 ? Math.PI : 0); me.step += Math.min(speed, 9) * dt * 3.0; }
-  me.go = damp(me.go, me.v > 0.35 ? 1 : 0, 9, dt); const px = p[0], pz = p[2], fig = 0.98, dip = up(pz) * (open < 1 ? backOut(clamp((open - 0.62) / 0.3)) : 1), scr = project(E.vp, px, p[1] + 1, pz, cw, ch); me.sx = scr[0];
+  me.go = damp(me.go, me.v > 0.35 ? 1 : 0, 9, dt); const px = p[0], pz = p[2], fig = 0.8 + 0.22 * clamp((s < 0.3 ? 12 : s - 1) / 10), dip = open < 1 ? backOut(clamp((open - 0.62) / 0.3)) : 1, scr = project(E.vp, px, p[1] + 1, pz, cw, ch); me.sx = scr[0];
   const aim = ptr.on && seen < 20 ? [clamp((tx - cx - scr[0]) / (vw * 0.2), -1, 1), clamp((scr[1] - ty) / (ch * 0.3), -1, 1)] : [-0.5, 0.1]; look = [damp(look[0], aim[0], 7, dt), damp(look[1], aim[1], 7, dt)];
   me.yaw = turn(me.yaw, me.go > 0.5 ? head : V.yaw + 0.1 + look[0] * 0.55, me.go > 0.5 ? 12 : 6, dt); me.y = Math.abs(p[1] - me.y) > 3 ? p[1] : damp(me.y, p[1], 22, dt);
   const R0 = st.react && T0 < st.react.until ? st.react : null, rk = R0 ? smooth(0, 0.16, T0 - R0.at) * (1 - smooth(-0.3, 0, T0 - R0.until)) : 0; let pose = stride(blend('stand', 'stand', 0), me.step, me.go), hop = me.go * Math.abs(Math.sin(me.step)) * 0.07;
@@ -117,14 +118,14 @@ function frame(now) {
   { let bx, bz; if (edge) { const i = Math.max(0, pen.me - 5.8), k = Math.floor(i), a = S.line[k], b = S.line[Math.min(S.line.length - 1, k + 1)]; bx = mix(a[0], b[0], i - k); bz = mix(a[1], b[1], i - k) + at(LAST); if (pen.me < 1) { bx = px + off[0]; bz = pz + off[1]; } } else if (lies) { bx = walk(L + STAND.beach)[0] + off[0]; bz = -(L + STAND.beach) + off[1]; } else { const b = walk(st.g - 1.75), k = me.go; bx = mix(px + off[0], b[0] - 0.15, k); bz = mix(pz + off[1], b[2], k); }
     const far = Math.hypot(bx - bot.x, bz - bot.z) > 7; const ox = bot.x, oz = bot.z; bot.x = far || st.paused ? bx : damp(bot.x, bx, 9, dt); bot.z = far || st.paused ? bz : damp(bot.z, bz, 9, dt); const v = far ? 0 : Math.hypot(bot.x - ox, bot.z - oz) / dt; bot.k = damp(bot.k, v > 0.4 ? 1 : 0, 9, dt); bot.step += Math.min(v, 9) * dt * 4.2;
     const bi = clamp(Math.floor(-bot.z / L), 0, LAST), hy = Math.max(heightAt(bi, bot.x, bot.z - at(bi)), Math.abs(bot.z - pz) < 1.6 && (id === 'canyon') ? p[1] : 0); bot.y = Math.abs(hy - bot.y) > 3 ? hy : damp(bot.y, hy, 16, dt); bot.yaw = turn(bot.yaw, bot.k > 0.5 ? Math.atan2(bot.x - ox, bot.z - oz) : V.yaw - 0.15 + (n >= 3 ? look[0] * 0.35 : 0), 8, dt);
-    const pop = T0 - bot.born, jump = pop < 0.7 ? Math.sin(clamp(pop / 0.7) * Math.PI) * 0.55 : 0, u = up(bot.z) * (open < 1 ? backOut(clamp((open - 0.74) / 0.24)) : 1), day = CHAPTERS[near].id, paint = near >= 5 && n >= 5 ? hexLin(PAINT[day]) : VERMILION; bot.paint = (bot.paint ?? paint).map((c, i) => (st.paused ? paint[i] : damp(c, paint[i], 5, dt)));
+    const pop = T0 - bot.born, jump = pop < 0.7 ? Math.sin(clamp(pop / 0.7) * Math.PI) * 0.55 : 0, u = open < 1 ? backOut(clamp((open - 0.74) / 0.24)) : 1, day = CHAPTERS[near].id, paint = near >= 5 && n >= 5 ? hexLin(PAINT[day]) : VERMILION; bot.paint = (bot.paint ?? paint).map((c, i) => (st.paused ? paint[i] : damp(c, paint[i], 5, dt)));
     if (u > 0.03) { shade(bot.x, bot.y * up(bot.z), bot.z, 0.6, 0.5); robot(E, { x: bot.x, y: bot.y * up(bot.z) + jump, z: bot.z, yaw: bot.yaw, s: 1.18 * u * (pop < 0.5 ? 1 + 0.18 * Math.sin((pop / 0.5) * Math.PI) : 1), t: T0, n, k: bot.k, step: bot.step, look: n >= 3 ? dotLook(dt) : [0.1, 0], paint: bot.paint, talk: T0 - S.sayAt < 2.4 ? 1 : 0, arms: rk && n >= 8 ? [[-0.5, 0.45, 0.3], [0.5, 0.45, 0.3]] : near === 0 && rest ? [[-0.56, -0.24, 0.14], [0.62, 0.42 + Math.sin(T0 * 6) * 0.08, 0.2]] : undefined }); }
     if (pop > 0 && pop < 0.9) E.glow(trs(bot.x, bot.y * up(bot.z) + 0.05, bot.z, -Math.PI / 2, 0, 0, 0.4 + pop * 1.8, 0.4 + pop * 1.8, 1), [1, 0.78, 0.25], 0, 2, 0.72, 0.2, 0.9 * (1 - pop / 0.9)); }
   E.flush(id);
 
   // life in the panels around him
-  S.tags.length = 0; for (let i = Math.max(0, near - 1); i <= Math.min(LAST, near + 1); i++) { const c = idOf(i); if (!E.rooms[c] || !LIFE[c] || at(i) < rl.z || Math.abs(i - s) > 0.9) continue; const K = painter(E, R); K.set(i); LIFE[c](K, { E, t: T0, still: st.paused, main: i === near && rest && open > 1, stay, him: [px, me.y, pz - at(i)], hop, spots: E.rooms[c].h.spots, y: (x, z) => heightAt(i, x, z), walk: (w) => { const q = walk(i * L + w); return [q[0], q[1], -w]; }, dot: c === 'hands' && i === near ? pointer(i, dt) : null }, E); E.flush(c); }
-  if (near === LAST && rest) sketch(dt, stay); if (near > 0 && T0 - bot.born < 3.4 && learned.get(near) === bot.born && GAIN[near] && bubble.hidden) S.tags.push({ p: [bot.x, bot.y * up(bot.z) + 2.25, bot.z], text: '+ ' + GAIN[near], kind: 'good' }); if (s > 0.2 && s < 0.62) S.tags.push({ p: [px, me.y + 2.75, pz], text: 'Back to 2022' });
+  S.tags.length = 0; for (let i = Math.max(0, near - 1); i <= Math.min(LAST, near + 1); i++) { const c = idOf(i); if (!E.rooms[c] || !LIFE[c] || at(i) < rl.z || Math.abs(i - s) > 0.9) continue; const K = painter(E, R); K.set(i); LIFE[c](K, { E, t: T0, still: st.paused, main: i === near && rest && open > 1, stay, him: [px, me.y, pz - at(i)], bot: [bot.x, bot.y, bot.z - at(i)], hop, spots: E.rooms[c].h.spots, y: (x, z) => heightAt(i, x, z), walk: (w) => { const q = walk(i * L + w); return [q[0], q[1], -w]; }, dot: c === 'hands' && i === near ? pointer(i, dt) : null }, E); E.flush(c); }
+  if (near === LAST && rest) sketch(dt, stay); if (near > 0 && T0 - bot.born < 3.4 && learned.get(near) === bot.born && GAIN[near] && bubble.hidden) S.tags.push({ p: [bot.x, bot.y * up(bot.z) + 2.25, bot.z], text: '+ ' + GAIN[near], kind: 'good' }); if (rest && stay > 1.2 && stay < 5 && ALSO[near] && !st.paused) S.tags.push({ p: [px, me.y * up(pz) + 2.5 * fig / 0.98 + 0.25, pz], text: ALSO[near], kind: 'good' }); hint(near, rest, stay); if (s > 0.2 && s < 0.62) S.tags.push({ p: [px, me.y + 2.75, pz], text: 'Back to 2022' });
   E.flushFx(); hover(now); labels(near, up, T0);
   // drop resolution if the machine cannot keep up with its own display, and try again later
   if (now < busy && dt < 0.05) { slow = slow * 0.96 + (dt > Math.max(beat, 1 / 60) * 1.4 ? 0.04 : 0); fine = slow < 0.08 ? fine + dt : 0; if (slow > 0.6 && quality > 0.5) sharpen(quality * 0.8); else if (fine > 8 && quality < 1 && tries < 2) { tries++; sharpen(Math.min(1, quality * 1.25)); } }
@@ -142,8 +143,17 @@ function sketch(dt, stay) {
   if (st.paused && !live) return; if (to) { let n = 0, [x, z] = e; while (n++ < 3) { const d = Math.hypot(to[0] - x, to[1] - z); if (d < 0.26) break; x += ((to[0] - x) / d) * 0.24; z += ((to[1] - z) / d) * 0.24; S.line.push([x, z, st.clock]); } while (S.line.length > 330) { S.line.shift(); pen.me = Math.max(0, pen.me - 1); } poke(); }
 }
 
-function sharpen(q) { quality = q; slow = fine = 0; dpr = Math.min(devicePixelRatio || 1, 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr)); }
+// draw into a corner of the canvas and stretch that corner: its size never changes, so nothing flickers and Safari keeps its picture
+function sharpen(q) { quality = q; slow = fine = 0; E.quality = q; cv.style.transform = `scale(${1 / q})`; }
 let tidy = () => {}; function arrive(i) { here = i; tidy(); st.react = null; links.forEach((a, k) => { a.classList.toggle('got', k < i); k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); $('meta[name=theme-color]').content = CHAPTERS[i].bg; cv.style.touchAction = i === LAST ? 'none' : ''; demos.enter(idOf(i)); poke(); }
+
+// after a while, one thing that can be pressed says so, until somebody has pressed something here
+const pressed = new Set(); let hinted = null;
+function hint(near, rest, stay) {
+  if (!rest || st.paused || stay < 7 || stay > 13 || pressed.has(near) || st.hot) { hinted = null; return; }
+  if (!hinted) { let far = 0; for (const h of spots) { if (h.at !== idOf(near) || !h.run || !h.tip) continue; const w = typeof h.p === 'function' ? h.p() : h.p; if (!w) continue; const q = project(E.vp, w[0], w[1], w[2] + at(near), cw, ch); if (q[0] < cw * 0.42 && wide.matches || q[0] < 40 || q[0] > cw - 70 || q[1] < 110 || q[1] > ch - 90) continue; const d = Math.min(cw * 0.2, Math.hypot(q[0] - me.sx, q[1] - ch * 0.5)); if (d > far) { far = d; hinted = h; } } }
+  if (hinted) { const w = typeof hinted.p === 'function' ? hinted.p() : hinted.p; if (w) S.tags.push({ p: [w[0], w[1] + hinted.r * 0.75, w[2] + at(near)], text: (matchMedia('(hover: none)').matches ? 'Tap: ' : 'Click: ') + hinted.tip.toLowerCase(), kind: 'hint' }); }
+}
 
 // ---------- words pinned to things on the map ----------
 const tags = $('#tags'), bubble = $('#bubble'), pool = [];
@@ -165,7 +175,7 @@ function hover(now) {
 const OFF = '.panel, .bar, .trail, footer', move = (e) => { ptr.x = e.clientX; ptr.y = e.clientY; if (!ptr.on) { tx = ptr.x; ty = ptr.y; } ptr.on = true; ptr.seen = performance.now() / 1000; ptr.blocked = !!e.target.closest?.(OFF); poke(); };
 addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e); else if (here === LAST && e.target === cv) { move(e); ptr.blocked = false; } }, { passive: true }); addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') ptr.on = false; });
 root.addEventListener('pointerleave', () => { ptr.on = false; dirty = true; });
-addEventListener('click', (e) => { if (!E || e.target.closest('.panel, .bar, .trail, footer, a, button, input, textarea')) return; if (e.pointerType === 'touch' || !ptr.on) { ptr.x = e.clientX; ptr.y = e.clientY; const on = ptr.on, seen = ptr.seen; ptr.on = true; ptr.blocked = false; ptr.seen = performance.now() / 1000; hover(performance.now()); ptr.on = on; ptr.seen = seen; } st.hot?.run?.(); poke(); });
+addEventListener('click', (e) => { if (!E || e.target.closest('.panel, .bar, .trail, footer, a, button, input, textarea')) return; if (e.pointerType === 'touch' || !ptr.on) { ptr.x = e.clientX; ptr.y = e.clientY; const on = ptr.on, seen = ptr.seen; ptr.on = true; ptr.blocked = false; ptr.seen = performance.now() / 1000; hover(performance.now()); ptr.on = on; ptr.seen = seen; } if (st.hot?.run) pressed.add(Math.round(st.s)); st.hot?.run?.(); poke(); });
 
 // a box that gets the focus is shown whole, also in a panel longer than the screen
 document.addEventListener('focusin', (e) => { if (!E || !e.target.closest?.('.panel') || e.target.classList.contains('panel')) return; setTimeout(() => { const low = e.target.getBoundingClientRect().bottom - innerHeight + 14; if (low > 0) scrollBy({ top: low, behavior: 'instant' }); }, 80); });
@@ -218,4 +228,4 @@ async function start() {
   tidy = () => { if (!E) return; for (let i = 0; i < N; i++) if (E.rooms[idOf(i)] && near(i) > keep() + 2) { E.rooms[idOf(i)].drop(); want.add(i); } else if (!E.rooms[idOf(i)] && near(i) < 1.6 && !want.has(i) && !flying.has(i)) { miss[i] = 0; want.add(i); } if (want.size && hands < 2) work(); }; await Promise.all([work(), work()]); root.dataset.ready = '1';
 }
 start();
-if (query.has('debug')) window.map = { st, S, view, demos, learned, get E() { return E; }, get stops() { return stops; }, locate, measure, place };
+if (query.has('debug')) window.map = { st, S, view, demos, learned, sharpen, get E() { return E; }, get stops() { return stops; }, locate, measure, place };

@@ -6,14 +6,14 @@ import { viewProj } from './math.js';
 // Everything stands up only near the walker: flat ink on blank paper just behind the
 // roll, white relief next, full colour once he gets there.
 //   R = [roll line z, gap before anything rises, rise length, z where the near side folds flat again], F = colour front z
-const RISE = `float rise(float z){ float d = clamp((z - R.x - R.y)/R.z, 0., 1.), u = d - 1., e = clamp((R.w - z)/3., 0., 1.); return (1. + 2.4*u*u*u + 1.4*u*u)*e*e*(3. - 2.*e); }
+const RISE = `float rise(float z){ float d = clamp((z - R.x - R.y)/R.z, 0., 1.), u = d - 1., e = clamp((R.w - z)/2., 0., 1.); return (1. + 2.4*u*u*u + 1.4*u*u)*e; } // the near side is a straight crease, so the layers never cross while it folds
 float front(vec3 P){ return P.z - F + (sin(P.x*1.3 + P.z*.7)*.5 + sin(P.x*2.9 - P.z*2.1)*.26 + sin(P.x*.55)*.6)*.8; }`;
 const VS_LAND = `#version 300 es
-layout(location=0) in vec3 p; layout(location=1) in vec4 n; layout(location=2) in vec3 a; layout(location=3) in vec3 b;
+layout(location=0) in vec3 p; layout(location=1) in vec4 n; layout(location=2) in vec4 a; layout(location=3) in vec3 b;
 uniform mat4 VP; uniform vec3 C, S; uniform float Z, F; uniform vec4 R; uniform vec2 D;
 out vec3 A, B, P; out vec2 U; out float r; flat out float M;
 ${RISE}
-void main(){ vec3 q = p*S + C; P = vec3(q.x, q.y, q.z + Z); r = rise(P.z); U = vec2(q.x/D.x + .5, -q.z/D.y); M = floor(n.w*127. + .5); A = a; B = b; P.y *= r; if (M > 3.5) P.y += q.y*.012*(1. - clamp(r, 0., 1.)); gl_Position = VP*vec4(P, 1.); }`;
+void main(){ vec3 q = p*S + C; P = vec3(q.x, q.y, q.z + Z); r = rise(P.z + (a.w*255. - 128.)/16.); U = vec2(q.x/D.x + .5, -q.z/D.y); M = floor(n.w*127. + .5); A = a.rgb; B = b; P.y *= r; if (M > 3.5) P.y += q.y*.035*(1. - clamp(r, 0., 1.)); gl_Position = VP*vec4(P, 1.); }`;
 const TONE = `
 vec3 tone(vec3 x){ x = max(x, 0.); vec3 y = clamp((x*(2.51*x + .03))/(x*(2.43*x + .59) + .14), 0., 1.); return mix(y*12.92, 1.055*pow(y, vec3(1./2.4)) - .055, step(.0031308, y)); }`;
 const FS_LAND = `#version 300 es
@@ -75,7 +75,7 @@ async function unpack(url) {
   for (let a = 0; a < 3; a++) p16(v, s16, a, 10);
   for (let a = 0; a < 4; a++) p8(v, b8, 8 + a, 20);
   for (const o of h.table ? [12] : [12, 16]) { p8(v, b8, o + 1, 20); p8(v, b8, o, 20, o + 1); p8(v, b8, o + 2, 20, o + 1); }
-  if (h.table) p8(v, b8, 15, 20);
+  p8(v, b8, 15, 20);
   const I = new Uint16Array(h.i + h.g); p16(h.i + h.g, I, 0, 1);
   return { h, buf, I };
 }
@@ -93,7 +93,7 @@ export function createEngine(canvas, force) {
   const mesh = ({ h, buf, I }) => {
     const vao = gl.createVertexArray(), bufs = [gl.createBuffer(), gl.createBuffer()]; gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, bufs[0]); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 20, 8);
-    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, h.table ? 4 : 3, gl.UNSIGNED_BYTE, true, 20, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 20, 12);
     if (!h.table) { gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.UNSIGNED_BYTE, true, 20, 16); }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufs[1]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, h, bufs };
   };
@@ -107,14 +107,14 @@ export function createEngine(canvas, force) {
   let VP = new Float32Array(16), eye = [0, 0, 1]; const batch = new Map(), fx = { d: new Float32Array(20 * 256), n: 0 };
   const bucket = (k) => { let b = batch.get(k); if (!b) batch.set(k, (b = { d: new Float32Array(16 * 32), n: 0 })); return b; };
   const E = {
-    gl, rooms, get vp() { return VP; }, stats: { draws: 0, tris: 0 },
+    gl, rooms, get vp() { return VP; }, quality: 1, stats: { draws: 0, tris: 0 },
     async room(id, base, v = '') { const [d, lm, ln] = await Promise.all([unpack(`${base}${id}.bin${v}`), picture(`${base}${id}.webp${v}`), picture(`${base}${id}-day.webp${v}`)]), m = mesh(d), p = d.h.probes, on = [], off = []; for (let i = 0; i < p.length; i += 6) { on.push(p[i], p[i + 1], p[i + 2]); off.push(p[i + 3], p[i + 4], p[i + 5]); } rooms[id] = { ...m, lm, ln, drop() { for (const b of m.bufs) gl.deleteBuffer(b); gl.deleteVertexArray(m.vao); gl.deleteTexture(lm); gl.deleteTexture(ln); delete rooms[id]; }, on: new Float32Array(on), off: new Float32Array(off) }; },
     async parts(url) { parts = mesh(await unpack(url)); gl.bindVertexArray(parts.vao); gl.bindBuffer(gl.ARRAY_BUFFER, inst); for (let i = 4; i < 8; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null); },
     get ready() { return !!parts; },
     size(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } },
     // the camera first, so callers can project with E.vp before anything is drawn
     aim(cam) { eye = cam.eye; VP = viewProj(cam.eye, cam.at, cam.fov, canvas.width / canvas.height, cam.sx, cam.sy); },
-    begin() { E.stats.draws = E.stats.tris = 0; gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); },
+    begin() { E.stats.draws = E.stats.tris = 0; gl.viewport(0, 0, Math.round(canvas.width * E.quality), Math.round(canvas.height * E.quality)); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); },
     // w = { roll: [4], front, walked, ink }
     land(id, z, w, size) {
       const r = rooms[id]; if (!r) return; const { u, p } = PS, h = r.h; gl.useProgram(p); gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.C, h.c); gl.uniform3fv(u.S, h.s); gl.uniform1f(u.Z, z); gl.uniform4fv(u.R, w.roll); gl.uniform1f(u.F, w.front); gl.uniform1f(u.K, w.walked); gl.uniform2fv(u.D, size); gl.uniform3fv(u.INK, w.ink);
@@ -142,4 +142,4 @@ export function createEngine(canvas, force) {
   return E;
 }
 // the same curve on the CPU, for things that stand on the paper
-export const riseAt = (R, z) => { const d = Math.min(1, Math.max(0, (z - R[0] - R[1]) / R[2])), u = d - 1, e = Math.min(1, Math.max(0, (R[3] - z) / 3)); return (1 + 2.4 * u * u * u + 1.4 * u * u) * e * e * (3 - 2 * e); };
+export const riseAt = (R, z) => { const d = Math.min(1, Math.max(0, (z - R[0] - R[1]) / R[2])), u = d - 1, e = Math.min(1, Math.max(0, (R[3] - z) / 2)); return (1 + 2.4 * u * u * u + 1.4 * u * u) * e; };

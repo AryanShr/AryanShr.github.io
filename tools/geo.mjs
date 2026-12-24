@@ -34,7 +34,7 @@ export function rng(seed) {
 }
 
 // Split long edges at shared midpoints so per-vertex light has enough detail.
-function tessellate(pos, nrm, idx, max) {
+export function tessellate(pos, nrm, idx, max) {
   const P = Array.from(pos), N = Array.from(nrm), out = [], stack = Array.from(idx), mids = new Map(), m2 = max * max * 1.0001;
   const l2 = (a, b) => { const x = P[a * 3] - P[b * 3], y = P[a * 3 + 1] - P[b * 3 + 1], z = P[a * 3 + 2] - P[b * 3 + 2]; return x * x + y * y + z * z; };
   const mid = (a, b) => {
@@ -80,14 +80,15 @@ const memo = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(
 export class Kit {
   constructor(name, tess = 0.6) {
     this.name = name; this.tess = tess;
-    this.P = []; this.N = []; this.A = []; this.Eon = []; this.Eoff = []; this.M = []; this.I = []; this.G = [];
+    this.P = []; this.N = []; this.A = []; this.Eon = []; this.Eoff = []; this.M = []; this.I = []; this.G = []; this.Z = [];
     this.lights = []; this.m = [new M4()];
   }
   get top() { return this.m[this.m.length - 1]; }
   at(x, y, z, fn, { ry = 0, rx = 0, rz = 0, s = 1 } = {}) {
     const k = Array.isArray(s) ? s : [s, s, s];
     const m = new M4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), new V3(...k));
-    this.m.push(this.top.clone().multiply(m)); fn(this); this.m.pop(); return this;
+    // a model rises from the paper as one piece, so every point remembers how far it is from the middle of its base
+    const own = this.m.length === 1 && this.az === undefined; if (own) this.az = z; this.m.push(this.top.clone().multiply(m)); fn(this); this.m.pop(); if (own) this.az = undefined; return this;
   }
   // Core: append a BufferGeometry. c = '#hex' or (p,n)=>[r,g,b] linear.
   add(geo, c, o = {}) {
@@ -111,7 +112,7 @@ export class Kit {
     for (let i = 0; i < n; i++) {
       const p = [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]], nn = [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]];
       this.P.push(...p); this.N.push(...nn); this.A.push(...(fc ? c(p, nn) : col)); this.M.push(mat);
-      this.Eon.push(...on); this.Eoff.push(...off);
+      this.Eon.push(...on); this.Eoff.push(...off); this.Z.push(this.az === undefined ? 128 : Math.max(1, Math.min(255, Math.round((this.az - p[2]) * 16) + 128)));
     }
     // glass and light panels do not block light
     const dst = mat === MAT.glass ? this.G : this.I, solid = mat !== MAT.glass && !o.ghost;
