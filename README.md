@@ -35,6 +35,6 @@ node tools/check.mjs                      # clicks through every demo, keyboard,
 
 Without WebGL, or with JavaScript off, the page shows the same words beside still pictures. Those come from `node tools/stills.mjs` while the dev server is running.
 
-The site before this one is kept as the tag `inside-job`, and the one before that as `agent-swarm`.
+The site before this one is kept as the tag `inside-job-v3`, and the one before that as `agent-swarm`.
 
 Fonts: Yatra One by Catherine Leigh Schmidt, drawn from the signs on Mumbai's local trains, and Anek Latin by Ek Type, both under the SIL Open Font License.
