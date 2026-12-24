@@ -91,11 +91,11 @@ export function createEngine(canvas, force) {
   };
   const PS = prog(VS_LAND, FS_LAND), PD = prog(VS_DYN, FS_DYN), PX = prog(VS_FX, FS_FX), aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   const mesh = ({ h, buf, I }) => {
-    const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
+    const vao = gl.createVertexArray(), bufs = [gl.createBuffer(), gl.createBuffer()]; gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, bufs[0]); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 20, 8);
     gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, h.table ? 4 : 3, gl.UNSIGNED_BYTE, true, 20, 12);
     if (!h.table) { gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.UNSIGNED_BYTE, true, 20, 16); }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, h };
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufs[1]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, h, bufs };
   };
   const picture = async (url) => {
     const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); const b = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), t = gl.createTexture();
@@ -108,7 +108,7 @@ export function createEngine(canvas, force) {
   const bucket = (k) => { let b = batch.get(k); if (!b) batch.set(k, (b = { d: new Float32Array(16 * 32), n: 0 })); return b; };
   const E = {
     gl, rooms, get vp() { return VP; }, stats: { draws: 0, tris: 0 },
-    async room(id, base, v = '') { const [d, lm, ln] = await Promise.all([unpack(`${base}${id}.bin${v}`), picture(`${base}${id}.webp${v}`), picture(`${base}${id}-day.webp${v}`)]), m = mesh(d), p = d.h.probes, on = [], off = []; for (let i = 0; i < p.length; i += 6) { on.push(p[i], p[i + 1], p[i + 2]); off.push(p[i + 3], p[i + 4], p[i + 5]); } rooms[id] = { ...m, lm, ln, on: new Float32Array(on), off: new Float32Array(off) }; },
+    async room(id, base, v = '') { const [d, lm, ln] = await Promise.all([unpack(`${base}${id}.bin${v}`), picture(`${base}${id}.webp${v}`), picture(`${base}${id}-day.webp${v}`)]), m = mesh(d), p = d.h.probes, on = [], off = []; for (let i = 0; i < p.length; i += 6) { on.push(p[i], p[i + 1], p[i + 2]); off.push(p[i + 3], p[i + 4], p[i + 5]); } rooms[id] = { ...m, lm, ln, drop() { for (const b of m.bufs) gl.deleteBuffer(b); gl.deleteVertexArray(m.vao); gl.deleteTexture(lm); gl.deleteTexture(ln); delete rooms[id]; }, on: new Float32Array(on), off: new Float32Array(off) }; },
     async parts(url) { parts = mesh(await unpack(url)); gl.bindVertexArray(parts.vao); gl.bindBuffer(gl.ARRAY_BUFFER, inst); for (let i = 4; i < 8; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null); },
     get ready() { return !!parts; },
     size(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } },

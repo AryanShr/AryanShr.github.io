@@ -61,5 +61,5 @@ export function initDemos({ st, S, say: speak, rub, room, height, url, wake, act
 
   // the edge of the map
   { const box = $('#d-draw'); $('button', box).addEventListener('click', rub); plays.edge = { box, run: () => { speak('What should I learn next?', 12); wake(8); } }; }
-  return { spots, auto, enter(id) { if (id === 'camp') speak('Come on, it’s this way.', 60); else if (st.s && !['jungle', 'city', 'edge'].includes(id)) S.say = null; if (id === 'stars') load(url('assets/data/anime.txt')).catch(() => {}); } };
+  return { spots, auto, enter(id) { if (id === 'camp') speak('Come on, it’s this way.', 60); else if (!['jungle', 'city', 'edge'].includes(id)) S.say = null; if (id === 'stars') load(url('assets/data/anime.txt')).catch(() => {}); } };
 }

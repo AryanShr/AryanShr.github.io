@@ -1,35 +1,40 @@
 # aryanshr.github.io
 
-**Inside Job**: a résumé you break into. Scrolling lowers a burglar down a cutaway bank, one floor per system I have built, and each floor tries to catch you. Live at https://aryanshr.github.io/
+**Here be robots**: a résumé on one long sheet of map paper. Scrolling unrolls it. Each of its thirteen chapters is a hurdle, what I did about it and what it taught me, and each one gives my robot a new part. I started out shooting robots in a college game. Now I build them. Live at https://aryanshr.github.io/
 
 - The plain version is [resume.html](https://aryanshr.github.io/resume.html), and it prints well.
-- The bank is fictional and its demos are toys built for the page. The jobs, numbers and awards are real. Client names are left out on purpose.
+- The places are made of paper. The projects, jobs, numbers and awards are real. Client names are left out on purpose.
 
 ## How it works
 
 | Part | Where |
 |---|---|
 | Words | `index.html`, `resume.html` |
-| Scroll, camera, page colour | `src/app.js`, `src/view.js` |
-| What moves on each floor | `src/floors.js`, `src/burglar.js` |
-| Demos: device check, one-payout button, anomaly score, lookup, push check | `src/demos.js`, `src/lib/` |
+| Chapters, their colours and the size of the sheet | `src/map.js` |
+| Scroll, the walk, the unrolling | `src/app.js`, `src/view.js` |
+| What moves in each chapter | `src/life.js`, `src/cast.js` |
+| Demos: assembler, recommender, payments, questions, push check, anomaly score, drawing | `src/demos.js`, `src/lib/` |
 | Renderer (WebGL2, no 3D library) | `src/engine.js` |
-| Models and their light | `tools/rooms.mjs`, `tools/parts.mjs`, `tools/bake.mjs`, `tools/trace.mjs` |
+| Landscapes and models | `tools/world.mjs`, `tools/land.mjs`, `tools/cast.mjs` |
+| Their light | `tools/bake.mjs`, `tools/trace.mjs` |
 
-The rooms are modelled in code. A small path tracer works out the light at every vertex twice, once with the lamps on and once with them off, and the page blends the two. That is why the torch works and why a whole floor is a single draw call.
+Every landscape starts as a function that gives a height for each point. It is cut into contour layers, the way a topographic map is, and each layer becomes a sheet of coloured card. A small path tracer then works out the light once in the mood of the chapter and once in plain daylight. Blank paper uses the second one, so the land can rise in white first and take on colour as the walk reaches it.
 
-The anomaly score is a real Isolation Forest. It trains in the tab on how the visitor moves and scrolls. Nothing is stored or sent.
+The small demos are real, if tiny: a two-pass SIC assembler, the genre recommender from my college project over the 2,400 best-known titles I scraped, and an Isolation Forest that trains in the tab on how the visitor moves. Nothing is stored or sent.
 
 ## Working on it
 
 ```
 npm install
-node tools/build.mjs --serve     # http://localhost:4173, rebuilds on save
-node tools/bake.mjs --spp 200    # only after changing tools/rooms.mjs or tools/parts.mjs
-node tools/build.mjs             # production build into assets/
-node tools/check.mjs             # clicks through every demo, keyboard, phone and fallback (needs Edge)
+node tools/build.mjs --serve              # http://localhost:4173, rebuilds on save
+node tools/bake.mjs --spp 24 --res 340    # quick light after changing a model
+node tools/bake.mjs --spp 72 --res 896    # final light, about 20 minutes, cached per chapter
+node tools/build.mjs                      # production build into assets/
+node tools/check.mjs                      # clicks through every demo, keyboard, phone and fallback (needs Edge)
 ```
 
 Without WebGL, or with JavaScript off, the page shows the same words beside still pictures. Those come from `node tools/stills.mjs` while the dev server is running.
 
-Fonts: Rozha One by Indian Type Foundry and Anek Latin by Ek Type, both under the SIL Open Font License.
+The site before this one is kept as the tag `inside-job`, and the one before that as `agent-swarm`.
+
+Fonts: Yatra One by Catherine Leigh Schmidt, drawn from the signs on Mumbai's local trains, and Anek Latin by Ek Type, both under the SIL Open Font License.

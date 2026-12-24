@@ -7,6 +7,7 @@ import { camera, roll, world } from './view.js';
 import { aryan, robot, stride, blend, VERMILION } from './cast.js';
 import { S, LIFE, PAINT, painter } from './life.js';
 import { initDemos } from './demos.js';
+import { initGame } from './game.js';
 
 const root = document.documentElement, $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const query = new URLSearchParams(location.search), cv = $('#stage'), secs = $$('.ch'), panels = secs.map((s) => $('.panel', s)), links = $$('.trail a');
@@ -37,7 +38,7 @@ function measure() {
   } else { view.yaw = -0.16; view.pitch = 0.76; view.x = 0; view.sx = 0; view.sy = 0; view.span = 16; const pad = 6; for (let n = 0; n < 5; n++) { E.aim(camera(0, view)); const a = at_(-5.7, 6)[0], b = at_(5.7, 6)[0]; view.span = Math.max(13, view.span * ((b - a) / (cw - pad * 2))); E.aim(camera(0, view)); view.sx += ((cw / 2 - (at_(-5.7, 6)[0] + at_(5.7, 6)[0]) / 2) / cw) * 2; view.sy = clamp(view.sy + ((ch * 0.65 - at_(0, 7.4)[1]) / ch) * -2, -0.5, 0.5); } }
   const Y = scrollY;
   if (desk) {
-    const top = 74, low = 22, gap = Math.round(vh * 0.3); let y = 0; stops = panels.map((p, i) => { const h = p.offsetHeight, fits = h <= vh - top - low, t = fits ? Math.max(top, (vh - h) / 2 + 14) : vh - low - h, up = i ? gap + Math.max(0, top - 20) : Math.max(t, top), down = i === LAST ? Math.max(60, vh * 0.28) : gap, hold = HOLD[i] * vh, H = Math.round(up + h + hold + down), sec = secs[i]; sec.style.height = H + 'px'; p.style.marginTop = Math.round(up) + 'px'; p.style.marginBottom = Math.round(down) + 'px'; p.style.setProperty('--t', Math.round(t) + 'px'); const o = { in: Math.max(0, y + up - Math.max(t, top)), out: y + H - down - h - t }; y += H; return o; });
+    const top = 74, low = 22, gap = Math.round(vh * 0.3); let y = 0; stops = panels.map((p, i) => { const h = p.offsetHeight, fits = h <= vh - top - low, t = fits ? i ? Math.max(top, (vh - h) / 2 + 14) : Math.max(top, (vh - h) / 2) : vh - low - h, up = i ? gap + Math.max(0, top - 20) : Math.max(t, top), down = i === LAST ? Math.max(60, vh * 0.28) : gap, hold = HOLD[i] * vh, H = Math.round(up + h + hold + down), sec = secs[i]; sec.style.height = H + 'px'; p.style.marginTop = Math.round(up) + 'px'; p.style.marginBottom = Math.round(down) + 'px'; p.style.setProperty('--t', Math.round(t) + 'px'); const o = { in: Math.max(0, y + up - Math.max(t, top)), out: y + H - down - h - t }; y += H; return o; });
   } else {
     panels.forEach((p, i) => { p.style.marginTop = p.style.marginBottom = secs[i].style.height = ''; });
     const tops = secs.map((e) => e.getBoundingClientRect().top + Y); stops = tops.map((t, i) => ({ in: i ? t - (ch < vh ? ch + (vh - ch) * 0.08 : vh * 0.3) : 0, out: i < LAST ? tops[i + 1] - vh * 0.93 : t + secs[LAST].offsetHeight - vh })); stops[LAST].out = Math.min(stops[LAST].out, stops[LAST].in + vh * 0.55); stops.forEach((q, i) => { if (q.out < q.in + 40) q.out = q.in + 40; if (i && q.in < stops[i - 1].out + 60) q.in = stops[i - 1].out + 60; });
@@ -63,12 +64,12 @@ const heightAt = (i, x, z) => { const l = E?.rooms[idOf(i)]?.h.lv; if (!l) retur
 
 // ---------- one frame ----------
 const played = new Set(), learned = new Map(); let beat = 1 / 60, fine = 0, tries = 0, since = 0, open = 9, last = 0, drawn = 0, slow = 0, lastY = 0, busy = 0, dirty = true, here = -1, look = [0, 0], tx = 0, ty = 0;
-let busyName = false; const me = { yaw: 0.2, step: 0, v: 0, go: 0, hop: 0, y: 0 }, bot = { x: 0, z: 0, yaw: 0.2, step: 0, k: 0, y: 0, born: 0 }, dot = { x: 0.3, z: -7, hx: 0, hz: -7 }, pen = { u: 0, at: 0, own: false, me: 0 };
+let busyName = false; const me = { yaw: 0.2, step: 0, v: 0, go: 0, hop: 0, y: 0 }, bot = { x: 0, z: 0, yaw: 0.2, step: 0, k: 0, y: 0, born: -9 }, dot = { x: 0.3, z: -7, hx: 0, hz: -7 }, pen = { u: 0, at: 0, own: false, me: 0 };
 export const poke = () => { busy = performance.now() + 5000; dirty = true; };
 const turn = (a, b, k, dt) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return a + d * (1 - Math.exp(-k * dt)); };
 
 function frame(now) {
-  if (!E) return; requestAnimationFrame(frame); const y = scrollY, moved = y !== lastY, dt = Math.min(0.05, (now - last) / 1000 || 0.016); if (moved) { poke(); lastY = y; }
+  if (!E) return; requestAnimationFrame(frame); if (st.away) { last = now; return; } const y = scrollY, moved = y !== lastY, dt = Math.min(0.05, (now - last) / 1000 || 0.016); if (moved) { poke(); lastY = y; }
   const awake = !st.paused || now < st.wake; if (!awake && !dirty) { last = now; return; } if (now > busy && (now - drawn < 30 || now > busy + 60000)) return; // 30 fps when nobody is doing anything, nothing at all after a minute
   if (awake) st.clock += dt; const T0 = st.clock, P = locate(y); last = now; drawn = now; dirty = false;
   const goalS = st.paused ? (P.f < 0.5 ? P.i : P.i + 1) : P.s, goalG = st.paused ? stop(goalS, 0.5) : P.f ? mix(stop(P.i, 1), stop(P.i + 1, 0), P.f) : stop(P.i, P.q), was = st.g;
@@ -134,7 +135,7 @@ function sketch(dt, stay) {
 }
 
 function sharpen(q) { quality = q; slow = fine = 0; dpr = Math.min(devicePixelRatio || 1, 2) * quality; E.size(Math.round(cw * dpr), Math.round(ch * dpr)); }
-function arrive(i) { here = i; st.react = null; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); $('meta[name=theme-color]').content = CHAPTERS[i].bg; cv.style.touchAction = i === LAST ? 'none' : ''; demos.enter(idOf(i)); poke(); }
+let tidy = () => {}; function arrive(i) { here = i; tidy(); st.react = null; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); $('meta[name=theme-color]').content = CHAPTERS[i].bg; cv.style.touchAction = i === LAST ? 'none' : ''; demos.enter(idOf(i)); poke(); }
 
 // ---------- words pinned to things on the map ----------
 const tags = $('#tags'), bubble = $('#bubble'), pool = [];
@@ -158,8 +159,11 @@ addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e);
 root.addEventListener('pointerleave', () => { ptr.on = false; dirty = true; });
 addEventListener('click', (e) => { if (!E || e.target.closest('.panel, .bar, .trail, footer, a, button, input, textarea')) return; if (e.pointerType === 'touch' || !ptr.on) { ptr.x = e.clientX; ptr.y = e.clientY; const on = ptr.on, seen = ptr.seen; ptr.on = true; ptr.blocked = false; ptr.seen = performance.now() / 1000; hover(performance.now()); ptr.on = on; ptr.seen = seen; } st.hot?.run?.(); poke(); });
 
+// a box that gets the focus is shown whole, also in a panel longer than the screen
+document.addEventListener('focusin', (e) => { if (!E || !e.target.closest?.('.panel') || e.target.classList.contains('panel')) return; setTimeout(() => { const low = e.target.getBoundingClientRect().bottom - innerHeight + 14; if (low > 0) scrollBy({ top: low, behavior: 'instant' }); }, 80); });
+
 // ---------- controls ----------
-const pause = $('#pause'), films = $$('.film video'), inView = new Set(), roll_ = () => films.forEach((v) => { if (inView.has(v) && !st.paused && !document.hidden) v.play?.().catch(() => {}); else if (!v.pause.held) v.pause(); });
+const pause = $('#pause'), films = $$('.film video'), inView = new Set(), roll_ = () => films.forEach((v) => { if (inView.has(v) && !st.paused && !st.away && !document.hidden) v.play?.().catch(() => {}); else if (!v.pause.held) v.pause(); });
 const setPaused = (p) => { st.paused = p; pause.dataset.paused = p; pause.setAttribute('aria-label', p ? 'Play motion' : 'Pause motion'); $('span', pause).textContent = p ? 'Play' : 'Pause'; films.forEach((v) => { v.controls = p; }); roll_(); dirty = true; };
 pause.addEventListener('click', () => setPaused(!st.paused)); calm.addEventListener('change', () => setPaused(calm.matches));
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target))); roll_(); }, { threshold: 0.35 }); films.forEach((v) => io.observe(v)); } document.addEventListener('visibilitychange', roll_);
@@ -170,6 +174,8 @@ menu.addEventListener('click', () => openMap(!trail.classList.contains('open')))
 
 // ---------- demos ----------
 const say = (text, sec = 6) => { S.say = text; S.sayAt = st.clock; S.sayFor = sec; }, demos = initDemos({ st, S, say, rub, room: (id) => E?.rooms[id]?.h, height: (id, x, z) => heightAt(CHAPTERS.findIndex((c) => c.id === id), x, z), url: (f) => f + (VERSION ? '?v=' + VERSION : ''), wake: (sec) => { st.wake = performance.now() + sec * 1000; poke(); }, act: (pose, sec) => { st.react = { pose, at: st.clock, until: st.clock + sec }; } }); spots = demos.spots;
+
+initGame({ url: (f) => f + (VERSION ? '?v=' + VERSION : ''), busy: (on) => { st.away = on; roll_(); poke(); }, over: () => say('Those were my cousins.', 6) });
 
 // ---------- remember the place, so reload and Back return to the same step ----------
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -198,7 +204,8 @@ async function start() {
   // new size: same step, new page. New words in a panel: hold the map still around them.
   let t = 0, turned = false; const again = (wait, size) => { turned ||= size; clearTimeout(t); t = setTimeout(() => { if (!E) return; const y0 = scrollY, P = locate(y0), a = stops[P.i].in; measure(); const b = stops[P.i], y = turned || P.f ? place([P.i, P.q, P.f]) : clamp(y0 + b.in - a, b.in, P.i < LAST ? b.out : Infinity); turned = false; if (Math.abs(y - scrollY) >= 1) scrollTo({ top: y, behavior: 'instant' }); poke(); }, wait); }, sum = () => panels.reduce((a, p) => a + p.offsetHeight, 0);
   let w0 = innerWidth, h0 = innerHeight; addEventListener('resize', () => { if (!wide.matches && innerWidth === w0 && Math.abs(innerHeight - h0) < 140) return; w0 = innerWidth; h0 = innerHeight; again(120, true); }); let was = sum(); panels.forEach((p) => new ResizeObserver(() => { const n = sum(); if (Math.abs(n - was) > 6) { was = n; again(0); } }).observe(p));
-  const miss = {}, work = async () => { while (left.length && E) { left.sort((a, b) => Math.abs(a - st.s - 0.6) - Math.abs(b - st.s - 0.6)); const i = left.shift(); try { await load(i); poke(); } catch { miss[i] = (miss[i] ?? 0) + 1; if (miss[i] < 5) { await new Promise((r) => setTimeout(r, 1000 * miss[i])); left.push(i); } } } }; await Promise.all([work(), work()]); root.dataset.ready = '1';
+  const miss = {}, keep = () => (wide.matches ? 99 : 3), want = new Set(left); let hands = 0; const near = (i) => Math.abs(i - st.s - 0.5), work = async () => { hands++; for (;;) { const i = [...want].filter((k) => near(k) <= keep() + 0.5).sort((x, y) => near(x) - near(y))[0]; if (i === undefined || !E) break; want.delete(i); try { await load(i); poke(); } catch { miss[i] = (miss[i] ?? 0) + 1; if (miss[i] < 5) { await new Promise((r) => setTimeout(r, 1000 * miss[i])); want.add(i); } } } hands--; };
+  tidy = () => { if (!E) return; for (let i = 0; i < N; i++) if (E.rooms[idOf(i)] && near(i) > keep() + 2) { E.rooms[idOf(i)].drop(); want.add(i); } if (want.size && hands < 2) work(); }; await Promise.all([work(), work()]); root.dataset.ready = '1';
 }
 start();
 if (query.has('debug')) window.map = { st, S, view, demos, learned, get E() { return E; }, get stops() { return stops; }, locate, measure, place };
