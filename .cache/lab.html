@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><style>html,body{margin:0;height:100%}canvas{position:fixed;inset:0;width:100%;height:100%}</style><canvas id=c></canvas>
+<script type=module>
+import { createEngine, riseAt } from '/src/engine.js'; import { CHAPTERS, W, L, T, at } from '/src/map.js'; import { camera, roll, world } from '/src/view.js'; import { aryan, robot, stride } from '/src/cast.js'; import { trs, clamp, mix } from '/src/math.js';
+const q = new URLSearchParams(location.search), s = +(q.get('s') ?? 1), n = CHAPTERS.length, c = document.getElementById('c'), E = createEngine(c, true); document.body.style.background = CHAPTERS[Math.round(s)].bg;
+E.size(innerWidth * devicePixelRatio, innerHeight * devicePixelRatio); await E.parts('/assets/world/parts.bin'); for (const i of [0, 1, 2, 3]) { const j = Math.round(s) - 1 + i; if (CHAPTERS[j]) await E.room(CHAPTERS[j].id, '/assets/world/').catch(() => {}); }
+const v = { span: +(q.get('span') ?? 15.5), sx: +(q.get('sx') ?? 0.36), sy: +(q.get('sy') ?? 0), pitch: +(q.get('pitch') ?? 0.74), yaw: +(q.get('yaw') ?? 0), x: +(q.get('x') ?? 0), z: +(q.get('z') ?? 9.4) };
+const route = (s) => { const i = Math.floor(s), r = E.rooms[CHAPTERS[i]?.id]?.h.trail; if (!r) return [0, 0, -(s - i) * L + at(i)]; const f = (s - i) * L; let k = 0; while (k < r.length - 2 && -r[k + 1][2] < f) k++; const a = r[k], b = r[k + 1], u = clamp((f + a[2]) / (a[2] - b[2] || 1)); return [mix(a[0], b[0], u), mix(a[1], b[1], u), mix(a[2], b[2], u) + at(i)]; };
+const t = 1.2, me = route(s + 0.55), wd = world(s, n, me[2]), R = wd.roll, rl = roll(s, n); E.aim(camera(s, v)); E.begin();
+E.glow(trs(0.5, -0.25, at(Math.floor(s)) - 30, -Math.PI / 2, 0, 0, W / 2 + 1.1, 60, 1), [0, 0, 0], 1, 3, 0.16, 0.02, 0.34); E.flushFx();
+for (let i = Math.max(0, Math.floor(s) - 1); i < s + 3 && i < n; i++) E.land(CHAPTERS[i].id, at(i), wd, [W, L]);
+E.glow(trs(0.3, 0.02, rl.z + 0.9, -Math.PI / 2, 0, 0, W / 2, 1.3, 1), [0.1, 0.14, 0.3], 1, 3, 0.1, 0.9, 0.35);
+E.put('roll', trs(0, rl.r, rl.z, -rl.z / rl.r, 0, 0, W, rl.r, rl.r)); E.flush(CHAPTERS[Math.round(s)].id, true);
+const bot = route(s + 0.47); for (const [p, r] of [[me, 0.55], [[bot[0] - 0.9, bot[1], bot[2]], 0.5]]) E.glow(trs(p[0] + 0.12, p[1] + 0.03, p[2], -Math.PI / 2, 0, 0, r, r * 0.8, 1), [0.02, 0.02, 0.06], 1, 0, 0.1, 0, 0.55); E.flushFx();
+aryan(E, { x: me[0], y: me[1] + 0.8, z: me[2], yaw: 0.5, pose: 'stand', t, look: [0.4, 0.2], s: 0.74, pack: s >= 7 }); robot(E, { x: bot[0] - 0.9, y: bot[1], z: bot[2], yaw: 0.35, t, n: +(q.get('n') ?? s), s: 0.86, look: [0.3, 0.3] }); E.flush(CHAPTERS[Math.round(s)].id);
+document.title = 'ok ' + JSON.stringify(E.stats);
+</script>

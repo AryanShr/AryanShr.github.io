@@ -1,6 +1,8 @@
-// The burglar (you). Bean body, noodle limbs, posed every frame from a few numbers.
-import { trs, mul, apply, rod, mix, clamp } from './math.js';
-const INK = [0.012, 0.01, 0.009], RED = [0.76, 0.06, 0.04];
+// The two walkers. Bean body and noodle limbs for Aryan, a small tin robot that
+// gains one part per chapter. Both are posed every frame from a few numbers.
+import { trs, mul, apply, rod, mix, clamp, hexLin } from './math.js';
+const INK = [0.055, 0.075, 0.2], YEL = hexLin('#ffc42e');
+export const VERMILION = hexLin('#f0442b');
 
 // Named poses: hands and feet in body space, tilt = how far he lies on his side
 const P = {
@@ -37,10 +39,10 @@ function limb(E, M, a, b, len, bend, r, c, endPart, endRot) {
 
 // o: { x,y,z, yaw, swing, pose, t, look:[x,y], fear 0..1, still, who }
 export function person(E, o) {
-  const who = o.who ?? 'bean', t = o.t, w = o.still ? 0 : 1, p = o.pose, wob = Math.sin(t * 2.1) * 0.06 * w * (0.4 + p.t);
+  const who = o.who ?? 'aryan', t = o.t, w = o.still ? 0 : 1, p = typeof o.pose === 'string' ? P[o.pose] : o.pose, wob = Math.sin(t * 2.1) * 0.06 * w * (0.4 + p.t);
   const M = mul(o.at ?? trs(o.x, o.y, o.z, 0, o.yaw ?? 0, (o.swing ?? 0)), trs(0, 0, 0, 0, 0, p.t + wob, o.s ?? 1));
   E.put(who, M);
-  const kick = (i, a) => Math.sin(t * 3.1 + i * 2.2) * a * w * (0.25 + p.t * 0.75 + (o.fear ?? 0) * 1.6), c = o.sleeve ?? INK;
+  const kick = (i, a) => Math.sin(t * 3.1 + i * 2.2) * a * w * (0.25 + p.t * 0.75 + (o.fear ?? 0) * 1.6), c = o.sleeve ?? YEL;
   for (const i of [0, 1]) {
     const s = i ? 1 : -1, h = p.h[i], f = p.f[i];
     limb(E, M, [0.37 * s, 0.06, 0.05], [h[0] + kick(i, 0.05), h[1] + kick(i + 3, 0.09), h[2]], 0.82, [0.35 * s, -0.8, -0.35], 0.085, c, o.hand ?? 'hand', [0, 0, i ? -0.5 : 0.5, s, 1, 1].slice(0, 3));
@@ -53,9 +55,19 @@ export function person(E, o) {
   }
   return M;
 }
-export function burglar(E, o) {
-  const M = person(E, { ...o, pose: o.pose });
-  E.put('sack', mul(M, trs(-0.44, -0.5, -0.24, 0.1, 0.5, -0.35 - o.pose.t * 0.5 + Math.sin(o.t * 1.7) * 0.05, 0.72)));
-  return { M, ring: apply(M, mix(0, -0.42, clamp(o.pose.t)), mix(1.02, -0.12, clamp(o.pose.t * 1.4)), mix(0, 0.02, o.pose.t)) };
+export function aryan(E, o) { const M = person(E, o); E.put(o.pack ? 'pack' : 'satchel', M); return M; }
+
+// o: { x, y, z, yaw, s, t, n: how many chapters it has learned, step, k: walking 0..1, look, paint, shut: eye closed 0..1, arms }
+export function robot(E, o) {
+  const t = o.t, k = o.k ?? 0, a = o.step ?? 0, n = o.n, c = o.paint ?? VERMILION, bob = Math.abs(Math.sin(a)) * 0.05 * k + (n ? Math.sin(t * 2.4) * 0.012 : 0), dead = n < 1;
+  const M = mul(trs(o.x, o.y, o.z, 0, o.yaw ?? 0, 0, o.s ?? 1), trs(0, 0.62 + bob, 0, 0, 0, Math.sin(a) * 0.05 * k));
+  for (const i of [0, 1]) { const s = i ? 1 : -1, q = Math.sin(a + i * Math.PI), f = [0.18 * s, -0.5 - bob + Math.max(0, Math.cos(a + i * Math.PI)) * 0.13 * k, q * 0.2 * k]; E.put('rod', mul(M, rod([0.17 * s, -0.24, 0], f, 0.06)), [0.1, 0.07, 0.065]); E.put('rfoot', mul(M, trs(f[0], f[1], f[2])), c); }
+  E.put('rbody', M, c); if (n >= 1) { const b = (t * 1.1) % 1, p = b < 0.12 ? b / 0.12 : b < 0.3 ? 1 - (b - 0.12) / 0.18 : 0; E.put('rheart', mul(M, trs(0, 0, 0, 0, 0, 0, 1 + p * 0.12)), [1, 1, 1], 0.2 + p); }
+  if (n >= 2) E.put('rcode', M); if (n >= 6) E.put('rscarf', M, [0.78, 0.03, 0.05]); if (n >= 7) E.put('rcrate', M); if (n >= 9) E.put('rbeads', M);
+  const L = o.look ?? [0, 0], hd = mul(M, trs(0, 0.36, 0, dead ? 0.42 : -clamp(L[1], -1, 1) * 0.16, clamp(L[0], -1, 1) * 0.42, dead ? 0.24 : Math.sin(t * 1.3) * 0.03)); E.put('rhead', hd, c);
+  if (n >= 3) { const bl = 1 - (o.shut ?? ((t * 0.27) % 1 > 0.965 ? 0.9 : 0)); E.put('reye', mul(hd, trs(0, 0.3 * (1 - bl), 0, 0, 0, 0, 1, bl, 1))); E.put('pupil', mul(hd, trs(clamp(L[0], -1, 1) * 0.075, 0.3 + clamp(L[1], -1, 1) * 0.06, 0.41, 0, 0, 0, 0.075, 0.075 * bl, 0.02))); } else E.put('rcross', hd);
+  if (n >= 4) E.put('rstar', hd, [1, 1, 1], 0.1 + 0.1 * Math.sin(t * 3)); if (n >= 10) E.put('rvoice', mul(hd, trs(0, 0, 0, 0, 0, 0, 1, 1 + (o.talk ?? 0) * 0.5 * Math.sin(t * 19), 1)), [1, 1, 1], 0.1); if (n >= 12) E.put('rears', hd);
+  if (n >= 8) for (const i of [0, 1]) { const s = i ? 1 : -1, w = o.arms?.[i] ?? [0.56 * s, -0.24, 0.14 + Math.sin(a + i * Math.PI) * 0.2 * k], m = [0.5 * s, (w[1] + 0.12) / 2 - 0.02, w[2] / 2 - 0.06]; E.put('rod', mul(M, rod([0.38 * s, 0.12, 0], m, 0.05)), [0.1, 0.07, 0.065]); E.put('rod', mul(M, rod(m, w, 0.05)), [0.1, 0.07, 0.065]); E.put('rhand', mul(M, trs(w[0], w[1], w[2], 0, 0, s * 0.2)), c); }
+  return M;
 }
-export { P as POSES, RED };
+export { P as POSES };

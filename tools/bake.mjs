@@ -22,7 +22,7 @@ async function main() {
   const spp = +arg('--spp', 192), only = arg('--only', '')?.split(',').filter(Boolean);
   const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '..'), outDir = path.join(root, 'assets/world'), cacheDir = path.join(root, '.cache');
   fs.mkdirSync(outDir, { recursive: true }); fs.mkdirSync(cacheDir, { recursive: true });
-  const { rooms } = await import('./rooms.mjs'), { parts } = await import('./parts.mjs');
+  const { rooms } = await import('./world.mjs'), { parts } = await import('./cast.mjs'), { raster } = await import('./land.mjs'), res = +arg('--res', 1024), pics = [];
   const pool = Array.from({ length: Math.max(2, os.cpus().length - 3) }, () => new Worker(fileURLToPath(import.meta.url), { workerData: 1 }));
   const shared = (a, T = Float32Array) => { const s = new T(new SharedArrayBuffer(a.length * T.BYTES_PER_ELEMENT)); s.set(a); return s; };
 
@@ -42,12 +42,20 @@ async function main() {
     if (only.length && !only.includes(room.id)) continue;
     const t0 = Date.now(), k = room.build(), n = k.P.length / 3;
     // three tries per probe, because one of them may land inside a prop
-    const probes = []; for (const [dx, y, z] of [[0, 2.4, -1.9], [-0.5, 3.4, -1.3], [0.2, 1.5, -0.9]]) for (const x of [-3.2, 0, 3.2]) for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) probes.push([x + dx * Math.sign(x), y, z, ...d]);
-    const P = Float32Array.from([...k.P, ...probes.flatMap((p) => p.slice(0, 3))]), N = Float32Array.from([...k.N, ...probes.flatMap((p) => p.slice(3))]);
+    const probes = []; for (const [dx, y, z] of [[0, 2.6, -7.5], [-0.5, 3.4, -9], [0.2, 2.2, -5.5]]) for (const x of [-3.2, 0, 3.2]) for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) probes.push([x + dx * Math.sign(x), y, z, ...d]);
+    // only the upright parts need light per vertex: list those, then the probes, then the texels
+    const up = k.M.flatMap((m, i) => (m < 4 ? [i] : [])), tw = res, th = Math.round((res * k.land.L) / k.land.W), lay = raster(k.land, tw, th), head = up.length + probes.length, P = new Float32Array((head + tw * th) * 3), N = new Float32Array(P.length);
+    up.forEach((v, i) => { for (let c = 0; c < 3; c++) { P[i * 3 + c] = k.P[v * 3 + c]; N[i * 3 + c] = k.N[v * 3 + c]; } }); probes.forEach((p, i) => { P.set(p.slice(0, 3), (up.length + i) * 3); N.set(p.slice(3), (up.length + i) * 3); });
+    for (let j = 0; j < th; j++) for (let i = 0; i < tw; i++) { const q = (head + j * tw + i) * 3; P[q] = ((i + 0.5) / tw - 0.5) * k.land.W; P[q + 1] = lay[j * tw + i] * k.land.T + 0.002; P[q + 2] = -((j + 0.5) / th) * k.land.L; N[q + 1] = 1; }
     const lights = k.lights.map((l) => ({ ...l, max: Math.max(...l.on, ...l.off) }));
     const sun = room.sun && (() => { const v = room.sun.dir, l = Math.hypot(...v), pts = []; for (let i = 0; i < 12; i++) { const a = i * 2.399963, r = room.sun.soft * Math.sqrt((i + 0.5) / 12), d = [v[0] / l + r * Math.cos(a), v[1] / l + r * Math.sin(a) * 0.6, v[2] / l + r * Math.sin(a)], q = Math.hypot(...d); pts.push(d[0] / q, d[1] / q, d[2] / q); } return { pts, on: room.sun.on, off: room.sun.off }; })();
     const key = hash(P, N, k.A, k.I, k.solid, JSON.stringify([lights.map((l) => [...l.pts, l.area, l.on, l.off]), room.env, sun, spp, 'v1']));
-    const L = await cached(`${room.id}-${key}`, () => run({ bvh: buildBVH(k.P, k.I, k.solid, k.A), lights, env: room.env, sun, spp }, P, N));
+    const Z = await cached(`${room.id}-${key}`, () => run({ bvh: buildBVH(k.P, k.I, k.solid, k.A), lights, env: room.env, sun, spp }, P, N));
+    const L = new Float32Array((n + probes.length) * 6); up.forEach((v, i) => L.set(Z.subarray(i * 6, i * 6 + 6), v * 6)); L.set(Z.subarray(up.length * 6, head * 6), n * 6);
+    const ex = room.exposure ?? 1, sq = (x) => Math.round(255 * Math.sqrt(Math.min(1, (ex * Math.max(0, x)) / 2.5))), lit = Buffer.alloc(tw * th * 4, 255), day = Buffer.alloc((tw >> 1) * (th >> 1) * 4, 255);
+    for (let i = 0; i < tw * th; i++) for (let c = 0; c < 3; c++) lit[i * 4 + c] = sq(Z[(head + i) * 6 + c]);
+    for (let j = 0; j < th >> 1; j++) for (let i = 0; i < tw >> 1; i++) { let s = 0; for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) for (let c = 0; c < 3; c++) s += Z[(head + (j * 2 + b) * tw + i * 2 + a) * 6 + 3 + c]; const v = sq(s / 12); for (let c = 0; c < 3; c++) day[(j * (tw >> 1) + i) * 4 + c] = v; }
+    pics.push([`${room.id}.webp`, tw, th, lit, 0.86], [`${room.id}-day.webp`, tw >> 1, th >> 1, day, 0.8]);
     const bytes = write(path.join(outDir, room.id + '.bin'), k, L, room, n, probes.length); total += bytes;
     console.log(`${room.id.padEnd(10)} ${String(n).padStart(6)} verts ${String((k.I.length + k.G.length) / 3).padStart(6)} tris ${(bytes / 1024).toFixed(0).padStart(5)} KB  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   }
@@ -62,7 +70,13 @@ async function main() {
     const bytes = writeParts(path.join(outDir, 'parts.bin'), all, table); total += bytes;
     console.log(`parts      ${String(all.P.length / 3).padStart(6)} verts ${String(all.I.length / 3).padStart(6)} tris ${(bytes / 1024).toFixed(0).padStart(5)} KB  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   }
-  console.log(`written ${(total / 1024).toFixed(0)} KB`); for (const w of pool) w.terminate();
+  for (const w of pool) w.terminate();
+  if (pics.length) { // the browser is the only WebP encoder around
+    const { chromium } = await import('playwright-core'), b = await chromium.launch({ channel: 'msedge' }), p = await b.newPage();
+    for (const [name, w, h, raw, q] of pics) { const z = Buffer.from(await p.evaluate(async ([s, w, h, q]) => { const u = Uint8ClampedArray.from(atob(s), (c) => c.charCodeAt(0)), c = new OffscreenCanvas(w, h); c.getContext('2d').putImageData(new ImageData(u, w, h), 0, 0); const o = new Uint8Array(await (await c.convertToBlob({ type: 'image/webp', quality: q })).arrayBuffer()); let t = ''; for (let i = 0; i < o.length; i += 8192) t += String.fromCharCode(...o.subarray(i, i + 8192)); return btoa(t); }, [raw.toString('base64'), w, h, q]), 'base64'); fs.writeFileSync(path.join(outDir, name), z); total += z.length; console.log(name.padEnd(18), (z.length / 1024).toFixed(0) + ' KB'); }
+    await b.close();
+  }
+  console.log(`written ${(total / 1024).toFixed(0)} KB`);
 }
 
 // ---- encoding: quantise, delta, split into byte planes, gzip ----------------
@@ -85,10 +99,10 @@ function normals(N, n) { const o = []; for (let a = 0; a < 3; a++) { const v = n
 function write(file, k, L, room, n, np) {
   if (n > 65535) throw new Error(`${room.id}: ${n} vertices, the limit is 65535`);
   const ex = room.exposure ?? 1, q = quant(k.P, n), ch = Array.from({ length: 6 }, () => new Int32Array(n));
-  for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { ch[c][i] = enc(ex * (k.A[i * 3 + c] * L[i * 6 + c] + k.Eon[i * 3 + c])); ch[3 + c][i] = enc(ex * (k.A[i * 3 + c] * L[i * 6 + 3 + c] + k.Eoff[i * 3 + c])); }
+  for (let i = 0; i < n; i++) { const day = (0.93 * (L[i * 6 + 3] + L[i * 6 + 4] + L[i * 6 + 5])) / 3; for (let c = 0; c < 3; c++) { ch[c][i] = k.M[i] > 3 ? Math.round(255 * Math.min(1, k.A[i * 3 + c]) ** (1 / 2.2)) : enc(ex * (k.A[i * 3 + c] * L[i * 6 + c] + k.Eon[i * 3 + c])); ch[3 + c][i] = enc(ex * day); } }
   // drop the darkest of the three tries for each of the 3 positions, average the rest
   const probes = []; for (let x = 0; x < 3; x++) { const tries = [0, 1, 2].map((a) => { const at = (n + a * 18 + x * 6) * 6, v = Array.from(L.slice(at, at + 36)); return { v, sum: v.reduce((p, q) => p + q, 0) }; }).sort((a, b) => b.sum - a.sum); for (let i = 0; i < 36; i++) probes.push(+(((tries[0].v[i] + tries[1].v[i]) / 2) * ex).toFixed(4)); }
-  return pack(file, { v: n, i: k.I.length, g: k.G.length, c: q.c, s: q.s, probes }, [...q.out, ...normals(k.N, n), plane8(k.M), ...col3(ch[0], ch[1], ch[2]), ...col3(ch[3], ch[4], ch[5]), ...planes16([...k.I, ...k.G])]);
+  return pack(file, { v: n, i: k.I.length, g: k.G.length, c: q.c, s: q.s, probes, trail: k.trail, spots: k.spots }, [...q.out, ...normals(k.N, n), plane8(k.M), ...col3(ch[0], ch[1], ch[2]), ...col3(ch[3], ch[4], ch[5]), ...planes16([...k.I, ...k.G])]);
 }
 function writeParts(file, k, table) {
   const n = k.P.length / 3, q = quant(k.P, n), ch = Array.from({ length: 3 }, () => new Int32Array(n)), ao = new Int32Array(n); if (n > 65535) throw new Error('parts need <= 65535 vertices, got ' + n);
