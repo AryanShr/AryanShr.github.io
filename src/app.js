@@ -82,7 +82,7 @@ const heightAt = (i, x, z) => { const l = E?.rooms[idOf(i)]?.h.lv; if (!l) retur
 
 // ---------- one frame ----------
 const played = new Set(), learned = new Map(); let beat = 1 / 60, fine = 0, tries = 0, since = 0, open = 9, last = 0, drawn = 0, slow = 0, lastY = 0, busy = 0, dirty = true, here = -1, look = [0, 0], tx = 0, ty = 0;
-const where = $('#where'), heads = panels.map((p, i) => (i ? $('h2', p) : null)); const films_ = panels.map((p) => $('.film', p)); let boom = 0; const partsAt = {}; let busyName = -1, nameOff = false, bandOf = -1; const me = { yaw: 0.2, step: 0, v: 0, go: 0, hop: 0, y: 0, sx: 0, side: true }, bot = { x: 0, z: 0, yaw: 0.2, step: 0, k: 0, y: 0, born: -9 }, dot = { x: 0.3, z: -7, hx: 0, hz: -7 }, pen = { u: 0, at: 0, own: false, me: 0 };
+const where = $('#where'), heads = panels.map((p, i) => (i ? $('h2', p) : null)); const films_ = panels.map((p) => $('.film', p)); let boom = 0, nearWas = -1; const partsAt = {}; let busyName = -1, nameOff = false, bandOf = -1; const me = { yaw: 0.2, step: 0, v: 0, go: 0, hop: 0, y: 0, sx: 0, side: true }, bot = { x: 0, z: 0, yaw: 0.2, step: 0, k: 0, y: 0, born: -9 }, dot = { x: 0.3, z: -7, hx: 0, hz: -7 }, pen = { u: 0, at: 0, own: false, me: 0 };
 export const poke = () => { busy = performance.now() + 5000; dirty = true; };
 const turn = (a, b, k, dt) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return a + d * (1 - Math.exp(-k * dt)); };
 
@@ -92,7 +92,7 @@ function frame(now) {
   if (awake) st.clock += dt; const T0 = st.clock, held = turned || root.clientWidth !== vw, P = held ? { s: seat[0] + seat[2], i: seat[0], q: seat[1], f: seat[2] } : locate(y); if (!held) seat = [P.i, P.q, P.f]; if (P.hid) { st.s = P.s; st.g = mix(stop(P.i, 1), stop(P.i + 1, 0), P.f); last = now; drawn = now; dirty = false; follow(0, true); if (!root.classList.contains('covered')) root.classList.add('covered', 'plain-page'); root.classList.remove('where', 'under'); busyName = -1; nameOff = false; roll_(); return; } root.classList.remove('covered', 'plain-page'); last = now; drawn = now; dirty = false;
   const goalS = st.paused ? (P.f < 0.5 ? P.i : P.i + 1) : P.s, goalG = st.paused ? stop(goalS, 0.5) : P.f ? mix(stop(P.i, 1), stop(P.i + 1, 0), P.f) : stop(P.i, P.q), was = st.g;
   if (st.paused || Math.abs(goalG - st.g) > L * 2.5) { st.s = goalS; st.g = goalG; } else { st.s = Math.abs(goalS - st.s) < 0.0004 ? goalS : damp(st.s, goalS, 9, dt); st.g = Math.abs(goalG - st.g) < 0.002 ? goalG : damp(st.g, goalG, 9, dt); if (st.g !== goalG) dirty = true; }
-  st.i = P.i; st.q = st.paused && P.f >= 0.5 ? 0 : P.q; const s = st.s, near = clamp(Math.round(s), 0, LAST), id = idOf(near), rest = Math.abs(s - near) < 0.05; if (!rest) since = T0; const stay = st.paused ? 9 : T0 - since;
+  st.i = P.i; st.q = st.paused && P.f >= 0.5 ? 0 : P.q; const s = st.s, near = clamp(Math.round(s), 0, LAST), id = idOf(near), rest = Math.abs(s - near) < 0.05; if (!rest || near !== nearWas) { since = T0; nearWas = near; } const stay = st.paused ? 9 : T0 - since;
   follow(near, false); if (near !== here) arrive(near); if (rest && !st.paused && stay > 0.9 && open > 1 && !played.has(near)) { played.add(near); demos.auto(id); }
   if (open < 1) open = st.paused ? 9 : open + (dt / 2.6) * (st.s > 0.03 ? 6 : 1); const op = open < 1 ? 1 - (1 - smooth(0, 1, open)) ** 1.6 : 1;
   if (!wide.matches || cw < vw) { const i = clamp(Math.floor(s), 0, LAST), f = smooth(0.35, 0.65, s - i), a = PAL[i], b = PAL[Math.min(LAST, i + 1)]; cv.style.backgroundColor = `rgb(${a.map((v, k) => Math.round(mix(v, b[k], f) * 255)).join(' ')})`; }
@@ -191,7 +191,7 @@ addEventListener('click', (e) => { if (!E || e.target.closest('.panel, .bar, .tr
 document.addEventListener('focusin', (e) => { if (!E || !e.target.closest?.('.panel') || e.target.classList.contains('panel')) return; setTimeout(() => { const low = e.target.getBoundingClientRect().bottom - innerHeight + 14; if (low > 0) scrollBy({ top: low, behavior: 'instant' }); }, 80); });
 
 // ---------- controls ----------
-const pause = $('#pause'), films = $$('.film video'), inView = new Set(), roll_ = () => films.forEach((v) => { if (inView.has(v) && !st.paused && !st.away && !document.hidden) v.play?.().catch(() => {}); else if (!v.pause.held) v.pause(); });
+const pause = $('#pause'), films = $$('.film video'), inView = new Set(), roll_ = () => films.forEach((v) => { if (inView.has(v) && !st.paused && !st.away && !document.hidden) v.play?.().catch(() => {}); else if (!v.paused) v.pause(); });
 const setPaused = (p) => { st.paused = p; pause.dataset.paused = p; pause.setAttribute('aria-label', p ? 'Play motion' : 'Pause motion'); $('span', pause).textContent = p ? 'Play' : 'Pause'; films.forEach((v) => { v.controls = p; }); roll_(); dirty = true; };
 pause.addEventListener('click', () => setPaused(!st.paused)); calm.addEventListener('change', () => setPaused(calm.matches));
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target))); roll_(); }, { threshold: 0.35 }); films.forEach((v) => io.observe(v)); } document.addEventListener('visibilitychange', roll_);
