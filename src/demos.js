@@ -5,11 +5,11 @@ import { watch, typical } from './lib/behaviour.js';
 import { train, score } from './lib/iforest.js';
 import { ask } from './lib/ask.js';
 import { inspect } from './lib/winsec.js';
-import { CHAPTERS } from './map.js';
+import { CHAPTERS, L } from './map.js';
 
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-export function initDemos({ st, S, say: speak, rub, room, height, url, wake, act: move }) {
-  const spots = [], T = () => st.clock, spot = (o) => spots.push({ ...o, key: o.at + spots.length }), here = (box) => CHAPTERS[Math.round(st.s)].id === box.closest('.ch').id, act = (box, ...a) => { if (here(box)) move(...a); };
+export function initDemos({ st, S, say: speak, rub, mail, partsAt, room, height, url, wake, act: move }) {
+  const spots = [], T = () => st.clock, spot = (o) => spots.push({ ...o, key: o.at + spots.length }), on = (id) => CHAPTERS[Math.round(st.s)]?.id === id, here = (box) => on(box.closest('.ch').dataset.place), act = (box, ...a) => { if (here(box)) move(...a); };
   const say = (box, text) => { $('.say', box).textContent = text; }, after = (box, ms, fn) => { clearTimeout(box.wait); box.wait = setTimeout(fn, ms); };
   // each demo plays itself once on arrival, silently for screen readers, unless somebody got there first
   const plays = {}, used = new Set(), see = (el) => requestAnimationFrame(() => { const low = el.getBoundingClientRect().bottom - innerHeight + 14; if (low > 0) scrollBy({ top: low + 20, behavior: st.paused ? 'instant' : 'smooth' }); }), mine = (id, box) => { used.add(id); const o = $('.say', box); if (o) { o.setAttribute('aria-live', 'polite'); see(o); } };
@@ -30,12 +30,12 @@ export function initDemos({ st, S, say: speak, rub, room, height, url, wake, act
     plays.stars = { box, run: () => run(input.placeholder, true) }; box.addEventListener('submit', (e) => { e.preventDefault(); run(input.value.trim() || input.placeholder); }); input.addEventListener('focus', get, { once: true }); const Q = ['Haikyuu!!', 'Kimi no Na wa.', 'Death Note', 'Cowboy Bebop']; for (let i = 0; i < 12; i++) spot({ at: 'stars', p: () => room('stars')?.spots?.stars?.[i], r: 0.5, tip: 'Pick another', run: () => { input.value = Q[turn++ % Q.length]; run(input.value); } }); }
 
   // the chameleon tries on a new colour now and then, or when you ask
-  { const next = () => { S.cham++; S.chamAt = T(); wake(1.5); }; setInterval(() => { if (Math.round(st.s) === 5 && !st.paused && T() - S.chamAt > 3.2) next(); }, 400); spot({ at: 'swamp', p: () => room('swamp')?.spots?.cham, r: 1.5, tip: 'Try another colour', run: next }); }
+  { const next = () => { S.cham++; S.chamAt = T(); wake(1.5); }; setInterval(() => { if (on('swamp') && !st.paused && T() - S.chamAt > 3.2) next(); }, 400); spot({ at: 'swamp', p: () => room('swamp')?.spots?.cham, r: 1.5, tip: 'Try another colour', run: next }); }
 
   // Flag Ridge: rows and flags light each other up; scrolling walks along them
   { const rows = $$('#d-flags li'); S.flagText = rows.map((r) => r.dataset.tip); const ORDER = [1, 0, 2, 3, 5, 6, 4]; let held = -1, tour = 0; const light = (i) => { S.flag = ORDER[i]; rows.forEach((r, k) => r.classList.toggle('on', k === i)); }; S.flagText = ORDER.reduce((o, f, i) => { o[f] = rows[i].dataset.tip; return o; }, []);
     rows.forEach((r, i) => { r.addEventListener('pointerenter', () => { held = i; light(i); wake(1.5); }); r.addEventListener('pointerleave', () => { held = -1; }); }); ORDER.forEach((f, i) => spot({ at: 'ridge', p: () => room('ridge')?.spots?.flags?.[f], r: 1.0, over: (on) => { held = on ? i : -1; if (on) light(i); wake(1.5); } })); plays.ridge = { box: $('#d-flags'), run: () => { tour = T(); } };
-    setInterval(() => { if (Math.abs(st.s - 6) < 0.5) { if (held < 0) light(st.paused ? 0 : Math.floor(Math.max(0, T() - tour) / 2.2) % rows.length); } else rows.forEach((r) => r.classList.remove('on')); }, 150); }
+    setInterval(() => { if (on('ridge')) { light(held >= 0 ? held : st.paused ? 0 : Math.floor(Math.max(0, T() - tour) / 2.2) % rows.length); } else rows.forEach((r) => r.classList.remove('on')); }, 150); }
 
   // Storm Pass: one press, a line that keeps dropping, one payment
   { const box = $('#d-pay'), P = S.pay, n = { sent: 0, paid: 0, dup: 0 }, later = (sec, fn) => setTimeout(fn, sec * 1000), show = () => { $('#p-sent').textContent = n.sent; $('#p-paid').textContent = n.paid; $('#p-dup').textContent = n.dup; Object.assign(P, n); }; let any = false, again = 0; const flash = (t, k) => { P.flashText = [t, k]; clearTimeout(box.f); box.f = setTimeout(() => { P.flashText = null; }, 1700); };
@@ -57,7 +57,16 @@ export function initDemos({ st, S, say: speak, rub, room, height, url, wake, act
   // the city: a real model, trained on this visit
   const bee = watch(); { const box = $('#d-odd'), num = $('#score'), bar = $('.meter i i', box), note = $('#trained'); let model = null, shown = 0.4, mood = '', since = 0;
     const learn = () => { const need = Math.max(24, 160 - bee.own); model = train([...bee.rows, ...typical(need)], { trees: 64, sample: 64 }); note.textContent = `A real Isolation Forest, trained just now in this tab on ${bee.own > 2 ? `${bee.own} of your moves and ${need} typical ones` : `${need} typical moves`}. Nothing is stored or sent.`; }; plays.city = { box, run: () => { speak(shown > 0.6 ? 'You move a little oddly.' : 'You move like a person. I checked.', 6); wake(6); } };
-    setInterval(() => { if (document.hidden) return; const x = bee.tick(), on = Math.round(st.s) === 12; if (on && !model) learn(); if (!on) { model = null; S.odd = 0.4; return; } const v = score(model, x); shown += (v - shown) * 0.3; S.odd = shown; num.textContent = shown.toFixed(2); bar.style.transform = `scaleX(${shown.toFixed(3)})`; const m = shown > 0.62 ? 'odd' : shown > 0.54 ? 'jumpy' : 'calm'; if (m !== mood && performance.now() - since > 900) { mood = m; since = performance.now(); box.classList.toggle('odd', m === 'odd'); say(box, { calm: 'Moving like a person so far.', jumpy: 'A little jumpy. One ear is up.', odd: 'People don’t usually move like that. It noticed.' }[m]); } }, 100); }
+    setInterval(() => { if (document.hidden) return; const x = bee.tick(), city = on('city'); if (city && !model) learn(); if (!city) { model = null; S.odd = 0.4; return; } const v = score(model, x); shown += (v - shown) * 0.3; S.odd = shown; num.textContent = shown.toFixed(2); bar.style.transform = `scaleX(${shown.toFixed(3)})`; const m = shown > 0.62 ? 'odd' : shown > 0.54 ? 'jumpy' : 'calm'; if (m !== mood && performance.now() - since > 900) { mood = m; since = performance.now(); box.classList.toggle('odd', m === 'odd'); say(box, { calm: 'Moving like a person so far.', jumpy: 'A little jumpy. One ear is up.', odd: 'People don’t usually move like that. It noticed.' }[m]); } }, 100); }
+
+  // the workbench: rows and parts light each other up, one after the other
+  { const box = $('#d-parts'), rows = $$('li', box); let held = -1, from = 0, now = -1; const light = (i) => { if (i === now) return; now = i; S.part = i < 0 ? null : rows[i].dataset.part; S.partText = i < 0 ? '' : $('b', rows[i]).textContent; rows.forEach((r, k) => r.classList.toggle('on', k === i)); wake(1); };
+    rows.forEach((r, i) => { r.addEventListener('pointerenter', () => { held = i; light(i); }); r.addEventListener('pointerleave', () => { held = -1; from = T() - i * 1.9; }); r.addEventListener('focusin', () => { held = i; light(i); }); r.addEventListener('focusout', () => { held = -1; }); spot({ at: 'bench', p: () => { const q = partsAt[r.dataset.part]; return q && [q[0], q[1], q[2] + CHAPTERS.findIndex((c) => c.id === 'bench') * L]; }, r: 0.55, over: (o) => { held = o ? i : -1; if (o) light(i); } }); }); plays.bench = { box, run: () => { from = T(); } };
+    setInterval(() => { if (!on('bench')) { if (now >= 0) light(-1); return; } light(held >= 0 ? held : st.paused ? 0 : Math.floor(Math.max(0, T() - from) / 1.9) % rows.length); }, 150); }
+
+  // writing to him: the subject follows what it is about
+  { const box = $('#d-write'), links = $$('[data-mail]'), subject = (t) => links.forEach((a) => { a.href = `mailto:${mail}?subject=${encodeURIComponent(t)}`; }), btns = $$('[data-s]', box); btns.forEach((b) => b.addEventListener('click', () => { btns.forEach((o) => o.setAttribute('aria-pressed', o === b)); subject(b.dataset.s); })); subject('Hello from your site');
+    const copy = $('#copy'); copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(mail); copy.textContent = 'Copied'; } catch { copy.textContent = mail; } setTimeout(() => { copy.textContent = 'Copy my address'; }, 2600); }); }
 
   // the edge of the map
   { const box = $('#d-draw'); $('button', box).addEventListener('click', rub); plays.edge = { box, run: () => { speak('What should I learn next?', 12); wake(8); } }; }

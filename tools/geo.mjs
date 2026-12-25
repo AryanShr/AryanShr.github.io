@@ -216,7 +216,9 @@ export class Kit {
     for (const q of f.getPath(str, 0, 0, size).commands) { if (q.type === 'M') path.moveTo(q.x, -q.y); else if (q.type === 'L') path.lineTo(q.x, -q.y); else if (q.type === 'Q') path.quadraticCurveTo(q.x1, -q.y1, q.x, -q.y); else if (q.type === 'C') path.bezierCurveTo(q.x1, -q.y1, q.x2, -q.y2, q.x, -q.y); }
     this.add(new THREE.ShapeGeometry(path.toShapes(false), 5), c, { tess: 0, ghost: true, m: this.tr(o.left ? x : x - tw / 2, 0.006, -w, { rx: -Math.PI / 2 }) }); for (let i = b; i < this.M.length; i++) this.M[i] = 5; return this;
   }
-  flatRect(x, w, a, b, c) { const n = this.M.length; this.raw([x - a / 2, 0.006, -w + b / 2, x + a / 2, 0.006, -w + b / 2, x + a / 2, 0.006, -w - b / 2, x - a / 2, 0.006, -w - b / 2], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 2, 0, 2, 3], c, { ghost: true }); for (let i = n; i < this.M.length; i++) this.M[i] = 5; return this; }
+  // a printed circle, r0 to r1, lying at height y
+  flatRing(x, w, r0, r1, c, y = 0.006, seg = 64) { const n = this.M.length, P = [], N = [], I = []; for (let i = 0; i < seg; i++) { const a = (i / seg) * TAU; P.push(x + Math.cos(a) * r0, y, -w - Math.sin(a) * r0, x + Math.cos(a) * r1, y, -w - Math.sin(a) * r1); N.push(0, 1, 0, 0, 1, 0); const p = i * 2, q = ((i + 1) % seg) * 2; I.push(p, p + 1, q + 1, p, q + 1, q); } this.raw(P, N, I, c, { ghost: true }); for (let i = n; i < this.M.length; i++) this.M[i] = 5; return this; }
+  flatRect(x, w, a, b, c, y = 0.006) { const n = this.M.length; this.raw([x - a / 2, y, -w + b / 2, x + a / 2, y, -w + b / 2, x + a / 2, y, -w - b / 2, x - a / 2, y, -w - b / 2], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 2, 0, 2, 3], c, { ghost: true }); for (let i = n; i < this.M.length; i++) this.M[i] = 5; return this; }
   // flat grid: origin o, edges u and v (arrays), cell size step; skip(u,v) in metres
   grid(o0, u, v, step, c, o = {}) {
     const U = new V3(...u), W = new V3(...v), lu = U.length(), lv = W.length(), nu = Math.max(1, Math.round(lu / step)), nv = Math.max(1, Math.round(lv / step));

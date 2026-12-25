@@ -51,7 +51,7 @@ const hand = (k, x, w, s, c, fingers, o = {}) => k.at(x, o.y ?? on(k, x, w), -w,
 // title and frame printed on the white paper between the pictures
 function print(k, ch, i) {
   const ink = { font: 'yatra', mat: LINE };
-  const x0 = -W / 2 + 1.0; if (i > 0) { k.print(ch.name, x0, 0.72, 0.6, INK, { ...ink, left: 1 }); k.print(i === CHAPTERS.length - 1 ? 'Not drawn yet' : `Chapter ${i}`, x0, 1.46, 0.25, RED, { ...ink, font: 'anek', left: 1 }); }
+  const x0 = -W / 2 + 1.0; if (i > 0) { k.print(ch.name, x0, 0.72, 0.6, INK, { ...ink, left: 1 }); k.print(ch.tag ?? `Chapter ${i}`, x0, 1.46, 0.25, RED, { ...ink, font: 'anek', left: 1 }); }
   for (const s of [-1, 1]) for (let q = 0; q < (i === CHAPTERS.length - 1 ? 3 : 10); q++) k.flatRect(s * (W / 2 - 0.3), q * 1.5 + 0.75, 0.1, 1.5, q % 2 ? INK : '#c9d0da');
 }
 
@@ -211,6 +211,18 @@ const PANELS = {
     k.at(-4.0, on(k, -4.0, 5.2), -5.2, () => { k.cyl(0, 0, 0, 0.62, 0.3, '#16335f', { seg: 14 }); for (let q = 0; q < 4; q++) k.cyl(0, 0.3 + q * 0.52, 0, 0.4 - q * 0.055, 0.52, q % 2 ? RED : '#fff6ea', { r2: 0.345 - q * 0.055, b: 0.005, seg: 18, tess: 0.3 }); k.cyl(0, 2.38, 0, 0.3, 0.06, '#16335f', { seg: 16 }); k.cyl(0, 2.44, 0, 0.16, 0.34, '#fff0c4', { seg: 14, mat: 'glow', on: [3, 2.4, 1.3], off: [0.8, 0.8, 0.7] }); k.lathe(0, 2.78, 0, [[0, 0], [0.26, 0], [0, 0.3]], RED, { seg: 16 }); }); k.bulb(-4.0, on(k, -4.0, 5.2) + 2.6, -5.2, 0.16, [6, 4.6, 2.2], [0.2, 0.2, 0.2], { hidden: true });
     for (let q = 0; q < 9; q++) { const [x, z] = [mix(2.9, 0.9, q / 8) + (q % 2 ? 0.72 : -0.72), 3.6 + q * 1.05], y = on(k, x, z); k.cyl(x, y, -z, 0.025, 0.7, '#9fc0ea', { seg: 5, tess: 0 }); k.sph(x, y + 0.75, -z, 0.075, '#ffe2a0', { seg: 8, mat: 'glow', on: [2.4, 1.7, 0.8], off: [0.6, 0.6, 0.55], ghost: true }); if (q % 2 === 0) k.bulb(x, y + 0.75, -z, 0.06, [3.4, 2.3, 1.0], [0.1, 0.1, 0.1], { hidden: true }); }
     k.spots = { light: [-4.0, +(on(k, -4.0, 5.2) + 2.6).toFixed(2), -5.2] }; return k;
+  },
+  bench: () => { // the robot is taken apart here; the site floats its parts above the round table
+    const k = new Kit('bench', 0.45), walk = curve([IN, [3.6, 2.6], [2.9, 4.4], [2.6, 6.4], [3.1, 8.8], [2.9, 11.4], [3.4, 13.4], [3.9, 14.6], OUT]), C = [-1.1, 7.9];
+    land(k, { W, L, T, ramp: ['#ffffff', '#8a3f06', '#b8590a', '#dd7711', '#f79d1e', '#ffbb4d', '#ffd489', '#ffe8bd', '#fff6e2'],
+      h: (x, w) => { const d = distTo(walk, x, w), m = edge(x, w, 131, 5.6, 2.6), c = Math.hypot(x - C[0], w - C[1]); let h = 3.6 + fbm(x * 0.4, w * 0.4, 133) * 1.8 + bump(x, w, -4.4, 12.6, 1.6, 1.2, 4) + bump(x, w, 4.9, 11.8, 0.9, 1.6, 3); h = mix(4, h, sm(0.5, 1.4, d)); h = mix(6, mix(5, h, sm(3.0, 3.5, c)), sm(2.5, 2.7, c)); return h * m + (m > 0.02 ? 0.4 : 0); } });
+    trail(k, walk); const y = 6 * T + 0.012, B = '#1f6fb2'; k.flatRing(C[0], C[1], 0, 2.32, '#2b6fb8', y - 0.004); for (const r of [0.8, 1.5, 2.12]) k.flatRing(C[0], C[1], r, r + 0.03, '#dcecff', y); for (const a of [0, PI / 2]) k.flatRect(C[0], C[1], a ? 0.03 : 4.2, a ? 4.2 : 0.03, '#dcecff', y); for (let i = 0; i < 24; i++) { const a = (i / 24) * PI * 2; k.flatRing(C[0] + Math.cos(a) * 2.22, C[1] + Math.sin(a) * 2.22, 0, i % 6 ? 0.025 : 0.05, '#dcecff', y, 8); }
+    const gear = (x, w, r, n, h, c, o = {}) => k.at(x, (o.y ?? on(k, x, w)) + 0.02, -w, () => { const p = []; for (let i = 0; i < n * 4; i++) { const q = i % 4, a = ((i + (q === 1 || q === 2 ? 0 : 0)) / (n * 4)) * PI * 2, z = q === 1 || q === 2 ? r : r * 0.8; p.push([Math.cos(a) * z, Math.sin(a) * z]); } k.poly(p, h, 0, 0, 0, c, { rx: -PI / 2, tess: 0.35 }); k.cyl(0, h, 0, r * 0.32, 0.05, '#7a3d08', { seg: 16 }); }, { rx: o.rx ?? 0, ry: o.ry ?? 0 });
+    gear(-4.2, 4.5, 0.85, 11, 0.2, '#e2583e'); gear(-3.1, 3.75, 0.5, 8, 0.2, '#ffe8bd'); gear(4.6, 9.2, 0.7, 10, 0.2, '#ffe8bd'); gear(0.9, 12.3, 0.95, 12, 0.22, '#e2583e'); gear(2.1, 13.0, 0.5, 8, 0.22, '#fff6e2');
+    k.at(-4.3, on(k, -4.3, 10.2), -10.2, () => { k.box(0, 0, 0, 1.5, 0.75, 0.8, '#d63a24', { r: 0.06, tess: 0.3 }); k.box(0, 0.7, 0, 1.56, 0.12, 0.86, '#a62a17', { r: 0.04 }); k.tube([[-0.4, 0.82, 0], [-0.4, 1.12, 0], [0.4, 1.12, 0], [0.4, 0.82, 0]], 0.05, '#33211f', { bend: 0.12 }); k.box(0, 0.42, 0.42, 0.3, 0.16, 0.06, '#ffd35a', { r: 0.02 }); }, { ry: 0.5 }); // toolbox
+    k.at(-0.4, on(k, -0.4, 4.0) + 0.13, -4.0, () => { k.cyl(0, 0, 0, 0.14, 0.95, '#1f6fb2', { rz: PI / 2, seg: 12 }); k.cyl(-0.95, 0, 0, 0.05, 1.1, '#cfd6e2', { rz: PI / 2, seg: 8 }); }, { ry: 0.35 }); // screwdriver
+    k.at(-4.9, on(k, -4.9, 7.4), -7.4, () => { k.cyl(0, 0, 0, 0.42, 0.14, '#33211f', { seg: 18 }); k.tube([[0, 0.1, 0], [-0.25, 1.5, 0], [1.05, 3.1, 0.1]], 0.055, '#33211f', { bend: 0.12 }); k.lathe(1.1, 3.1, 0.1, [[0.16, 0.1], [0.5, -0.36]], '#d63a24', { rz: 0.42, seg: 20, tess: 0.3 }); k.lathe(1.1, 3.1, 0.1, [[0.49, -0.358], [0.155, 0.098]], '#fff0d0', { rz: 0.42, seg: 20, tess: 0.3 }); k.bulb(1.24, 2.86, 0.1, 0.12, [9, 6.2, 3], [0.3, 0.3, 0.2]); }, { ry: -0.1 }); // desk lamp
+    k.spots = { table: [C[0], +(6 * T).toFixed(2), -C[1]] }; return k;
   },
   edge: () => {
     const k = new Kit('edge', 0.4); land(k, { W, L, T, ramp: ['#ffffff'], h: () => -1 }); trail(k, curve([IN, [3.6, 1.6], [2.2, 3.0], [1.0, 4.2], [0.6, 4.9]])); k.print('Draw here', -5.3, 6.5, 1.8, '#d3d9e2', { font: 'yatra', left: 1 });

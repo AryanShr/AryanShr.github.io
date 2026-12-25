@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block;width:900px;height:900px}</style><canvas id="c" width="1800" height="1800"></canvas>
+<script type="module">
+// the portrait on the About page: the two walkers, waving, on nothing
+import { createEngine } from '/src/engine.js'; import { aryan, robot } from '/src/cast.js'; import { trs } from '/src/math.js';
+const E = createEngine(document.getElementById('c'), true); await E.parts('/assets/world/parts.bin'); await E.room('camp', '/assets/world/');
+E.aim({ at: [0, 1.12, 0], eye: [-1.6, 3.0, 13], fov: 0.262, sx: 0, sy: 0 }); E.begin();
+for (const [x, z, r] of [[0.78, 0, 0.8], [-0.82, 0.25, 0.86]]) E.glow(trs(x + 0.14, 0.01, z, -Math.PI / 2, 0, 0, r, r * 0.72, 1), [0.05, 0.07, 0.18], 1, 0, 0.1, 0, 0.55); E.flushFx();
+aryan(E, { x: 0.78, y: 1.085, z: 0, yaw: -0.12, pose: { t: 0, h: [[-0.6, -0.3, 0.2], [0.74, 0.78, 0.2]], f: [[-0.21, -0.98, 0.04], [0.21, -0.98, 0.04]] }, t: 1.2, look: [-0.3, 0.05], s: 1, pack: true, flag: true });
+robot(E, { x: -0.82, y: 0, z: 0.25, yaw: 0.16, t: 0.14, n: 12, s: 1.2, look: [0.35, 0.05], arms: [[-0.62, 0.42, 0.2], [0.56, -0.24, 0.14]] }); E.flush('camp', true); document.title = 'ok';
+</script>
