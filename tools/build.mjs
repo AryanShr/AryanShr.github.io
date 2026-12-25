@@ -10,7 +10,7 @@ for (const [a, b] of [['@fontsource/yatra-one/files/yatra-one-latin-400-normal.w
 // one version for every asset, so a deploy never mixes old and new files
 function stamp() { const h = crypto.createHash('sha1'), dirs = ['assets/world', 'assets/data', 'assets/game']; for (const d of dirs) for (const x of fs.readdirSync(path.join(root, d)).sort()) h.update(fs.readFileSync(path.join(root, d, x))); return h.digest('hex').slice(0, 8); }
 const opts = { absWorkingDir: root, entryPoints: { app: 'src/app.js', style: 'src/app.css', resume: 'src/resume.css' }, bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari16.4'], outdir: 'assets', external: ['*.woff2', 'contours.svg'], logLevel: 'info', legalComments: 'none', define: { VERSION: JSON.stringify(process.argv.includes('--serve') ? '' : stamp()) } };
-if (process.argv.includes('--serve')) { const c = await esbuild.context({ ...opts, sourcemap: 'inline', minify: false }); await c.watch(); const s = await c.serve({ servedir: root, port: 4173 }); console.log('http://localhost:' + s.port); }
+if (process.argv.includes('--serve')) { const c = await esbuild.context({ ...opts, sourcemap: 'inline', minify: false, write: false }); const s = await c.serve({ servedir: root, port: 4173 }); console.log('http://localhost:' + s.port); }
 else {
   await esbuild.build(opts);
   // stamp the pages, so returning visitors never pair new words with an old script

@@ -66,7 +66,7 @@ export function initDemos({ st, S, say: speak, rub, mail, partsAt, room, height,
 
   // writing to him: the subject follows what it is about
   { const box = $('#d-write'), links = $$('[data-mail]'), subject = (t) => links.forEach((a) => { a.href = `mailto:${mail}?subject=${encodeURIComponent(t)}`; }), btns = $$('[data-s]', box); btns.forEach((b) => b.addEventListener('click', () => { btns.forEach((o) => o.setAttribute('aria-pressed', o === b)); subject(b.dataset.s); })); subject('Hello from your site');
-    const copy = $('#copy'); copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(mail); copy.textContent = 'Copied'; } catch { copy.textContent = mail; } setTimeout(() => { copy.textContent = 'Copy my address'; }, 2600); }); }
+    const copy = $('#copy'), say_ = (t) => { copy.replaceChildren(t); }; say_('Copy ' + mail); copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(mail); say_('Copied'); } catch { say_(mail); } setTimeout(() => say_('Copy ' + mail), 2600); }); }
 
   // the edge of the map
   { const box = $('#d-draw'); $('button', box).addEventListener('click', rub); plays.edge = { box, run: () => { speak('What should I learn next?', 12); wake(8); } }; }
