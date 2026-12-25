@@ -1,5 +1,5 @@
 @font-face { font-family: Yatra; src: url(fonts/yatra.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Anek; src: url(fonts/anek.woff2) format("woff2"); font-display: swap; font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: Anek; src: url(fonts/anek.woff2) format("woff2"); font-display: swap; font-weight: 100 800; }
 :root { --paper: #f3f5f7; --dark: #1a2238; --red: #f0442b; --yellow: #ffc42e; --bg: #2b3fd6; --ink: #fff; --scene: 46svh; --pad: clamp(56px, 5.2vw, 104px); --col: clamp(350px, 31vw, 480px);
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22c60-14 110-16 170-6s90 18 160 8 120-22 200-14 90 18 160 16 110-20 180-20 90 16 150 18 120 12 180-2V40z'/%3E%3C/svg%3E");
   --waved: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0V22c60-14 110-16 170-6s90 18 160 8 120-22 200-14 90 18 160 16 110-20 180-20 90 16 150 18 120 12 180-2V0z'/%3E%3C/svg%3E"); }
